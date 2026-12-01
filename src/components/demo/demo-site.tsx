@@ -187,7 +187,7 @@ export function DemoSite({ slug }: { slug: DemoSlug }) {
                       <div className="flex items-start justify-between gap-4">
                         {Icon
                           ? <span className={`flex size-12 items-center justify-center bg-[var(--accent)] text-[var(--accent-fg)] transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 ${round ? 'rounded-2xl' : ''}`}><Icon className="size-6" strokeWidth={1.75} /></span>
-                          : <span className={`text-5xl text-transparent transition duration-500 [-webkit-text-stroke:1.5px_currentColor] group-hover:text-[var(--accent)] group-hover:[-webkit-text-stroke:0] ${display}`}>{String(i + 1).padStart(2, '0')}</span>}
+                          : <span className={`text-5xl text-transparent transition duration-500 [-webkit-text-stroke:1.5px_var(--band-fg)] group-hover:text-[var(--accent)] group-hover:[-webkit-text-stroke:0] ${display}`}>{String(i + 1).padStart(2, '0')}</span>}
                         {'price' in sv && sv.price && <span className={`text-2xl ${display}`}>{sv.price}</span>}
                       </div>
                       <h3 className={`mt-6 text-xl ${loud ? 'font-bold uppercase tracking-wide [font-family:var(--demo-body)]' : display}`}>{sv.name}</h3>
@@ -249,7 +249,7 @@ export function DemoSite({ slug }: { slug: DemoSlug }) {
                 <Stagger className="mt-12 grid gap-10 md:grid-cols-3" gap={0.15}>
                   {s.steps.map((st, i) => (
                     <StaggerItem key={st.title} as="li" className="relative list-none border-t-2 border-current pt-6">
-                      <span className={`absolute -top-1 right-0 text-7xl leading-none text-transparent opacity-40 [-webkit-text-stroke:1.5px_currentColor] ${display}`}>{i + 1}</span>
+                      <span className={`absolute -top-1 right-0 text-7xl leading-none text-transparent opacity-40 [-webkit-text-stroke:1.5px_var(--accent-fg)] ${display}`}>{i + 1}</span>
                       <span className="text-xs font-bold uppercase tracking-[0.2em] opacity-80">Paso {i + 1}</span>
                       <h3 className={`mt-2 text-2xl sm:text-3xl ${h}`}>{st.title}</h3>
                       <p className="mt-3 font-medium opacity-90">{st.text}</p>
