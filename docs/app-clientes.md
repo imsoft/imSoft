@@ -67,6 +67,31 @@ notificaciones push y modo sin conexión. Se agregan cuando se vea qué usan los
   como no optimizada (emulador `Tablet_imSoft`, Pixel Tablet con Android 16). Las capturas
   con sesión se toman con `pnpm app:code` y las variables de depuración de arriba.
 
+## Asistente con IA (8-dic-2026)
+
+- **Pestaña "Asistente" en las dos apps:** el mismo chat de la portada del sitio (precios,
+  tiempos, proceso, ejemplos, y pasa el contacto al CRM si la persona lo pide). No ve los
+  proyectos, documentos ni pagos del cliente; si le preguntan por eso, manda a las otras
+  pestañas o a Mensajes.
+- **Servidor:** usa `POST /api/assistant` del sitio, sin sesión, con `source: "app"`. Con eso
+  el prompt agrega la sección "Estás en la app de clientes" (`systemPrompt(lang, 'app')` en
+  `src/lib/site-assistant.ts`), el contacto se guarda con origen "App de clientes - asistente"
+  y etiqueta `app-assistant`, y el uso se cuenta aparte (columna `source` de
+  `assistant_requests`, migración `20261209_assistant_requests_source.sql`). Los límites de
+  uso son los mismos del sitio.
+- **En las apps:** `data/Assistant.kt` y `Data/Assistant.swift` (límites, cuerpo de la
+  petición y qué ligas se vuelven tocables: las mismas reglas que `site-assistant-text.ts`),
+  `ui/Assistant.kt` y `Views/AssistantView.swift` (la pantalla). La conversación vive en
+  `AppState` mientras la app está abierta; no se guarda en el teléfono.
+- **La cuenta ya no es pestaña:** la barra admite cinco. Se abre con el ícono de persona de
+  arriba en cada pestaña (pantalla con regreso en Android, hoja en iOS). Los avisos push que
+  apuntan a "account" siguen llegando ahí.
+- **Capturas en iOS:** `IMSOFT_DEBUG_ASK="pregunta"` abre el chat ya con esa pregunta enviada
+  (junto con `IMSOFT_DEBUG_TAB=4`). La cuenta es `IMSOFT_DEBUG_TAB=5` (en Android, extra `tab 5`).
+- **Antes de publicar:** el sitio tiene que estar desplegado con la ruta del asistente, y las
+  fichas de las tiendas deben declarar que los mensajes del chat se envían a un proveedor de
+  IA (sección 17 del aviso de privacidad).
+
 ## Avisos push, cotizaciones y acceso con Google/Apple (5-oct-2026)
 
 - **Avisos:** la app registra su token en `app_devices` (migración `20261006_app_devices.sql`).

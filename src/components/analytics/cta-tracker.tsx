@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
-import { ctaEventFor, leadEvent, LEAD_EVENT, type CtaEvent } from '@/lib/cta-events';
+import { assistantEvent, ASSISTANT_EVENT, ctaEventFor, leadEvent, LEAD_EVENT, type CtaEvent } from '@/lib/cta-events';
 
 declare global {
   interface Window {
@@ -26,7 +26,7 @@ function sendEvent(event: CtaEvent) {
 
 /**
  * Logs WhatsApp, phone, email and "Agenda una llamada" clicks, plus successful
- * form submissions, to GA4 and Vercel Analytics. A single listener on the
+ * form submissions and the first message to the home page assistant, to GA4 and Vercel Analytics. A single listener on the
  * document: no need to touch each button.
  */
 export function CtaTracker() {
@@ -44,12 +44,15 @@ export function CtaTracker() {
       if (event) sendEvent(event);
     };
     const onLead = () => sendEvent(leadEvent(pathname));
+    const onAssistant = () => sendEvent(assistantEvent(pathname));
 
     document.addEventListener('click', onClick, { capture: true });
     window.addEventListener(LEAD_EVENT, onLead);
+    window.addEventListener(ASSISTANT_EVENT, onAssistant);
     return () => {
       document.removeEventListener('click', onClick, { capture: true });
       window.removeEventListener(LEAD_EVENT, onLead);
+      window.removeEventListener(ASSISTANT_EVENT, onAssistant);
     };
   }, [pathname]);
 

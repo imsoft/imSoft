@@ -440,7 +440,7 @@
         {
           "number": "01",
           "title": "Llamada de diagnóstico",
-          "description": "30 minutos para entender tu negocio, tus procesos actuales y lo que quieres lograr. Sin costo, sin compromiso y sin presentaciones de ventas."
+          "description": "15 minutos para entender tu negocio, tus procesos actuales y lo que quieres lograr. Sin costo, sin compromiso y sin presentaciones de ventas."
         },
         {
           "number": "02",
@@ -531,11 +531,11 @@
     "description": "Estamos aquí para ayudarte. Si tienes alguna pregunta, necesitas más información sobre nuestros servicios o quieres discutir un proyecto, no dudes en contactarnos. Nuestro equipo está listo para responder a todas tus consultas.",
     "address": {
       "label": "Dirección",
-      "value": "545 Mavis Island\nChicago, IL 99191"
+      "value": "Guadalajara, Jalisco, México"
     },
     "phone": {
       "label": "Teléfono",
-      "value": "+1 (555) 234-5678"
+      "value": "+52 33 2536 5558"
     },
     "email": {
       "label": "Email",
@@ -867,7 +867,9 @@
       "s15P": "Si tiene preguntas, comentarios, inquietudes o solicitudes relacionadas con este Aviso de Privacidad o nuestras prácticas de privacidad, puede contactarnos a través de nuestra página de contacto. Nos comprometemos a responder a sus consultas de manera oportuna y a trabajar con usted para resolver cualquier preocupación que pueda tener sobre el tratamiento de sus datos personales.",
       "s16Title": "16. Aplicación móvil para clientes",
       "s16P": "La aplicación \"imSoft\" para iPhone y Android es el portal de clientes en el teléfono. Para funcionar trata estos datos: su correo electrónico y, si entra con Apple o Google, el nombre y correo que esos servicios nos comparten; un identificador técnico del dispositivo (token de notificaciones) cuando usted acepta recibir avisos sobre el avance y los pagos de sus proyectos; y los datos de sus proyectos, cotizaciones y pagos que ya tratamos como parte del servicio. No usamos estos datos para publicidad ni para rastrearlo en otras aplicaciones o sitios, y no los compartimos con terceros salvo los proveedores necesarios para operar el servicio (Supabase para la base de datos y el acceso; Apple y Google para entregar las notificaciones; Stripe si decide pagar con tarjeta). Puede desactivar los avisos desde los ajustes de su teléfono y puede eliminar su cuenta desde la pantalla \"Cuenta\" de la aplicación: con ello se borra su acceso y el identificador de su dispositivo; los registros de proyectos y pagos se conservan el tiempo que exige la ley fiscal mexicana.",
-      "lastUpdated": "Última actualización: octubre de 2026. Al utilizar nuestros servicios, usted reconoce que ha leído, entendido y acepta las prácticas descritas en este Aviso de Privacidad."
+      "s17Title": "17. Asistente con inteligencia artificial del sitio y de la app",
+      "s17P": "El chat de la página de inicio y la pestaña «Asistente» de la app de clientes son un asistente automático con inteligencia artificial, no una persona. Los mensajes que usted escribe ahí se envían a Anthropic, PBC (Estados Unidos), el proveedor del modelo de lenguaje, únicamente para generar la respuesta; no escriba en el chat datos sensibles, contraseñas ni datos de pago. imSoft no guarda el texto de la conversación. Si usted pide que lo contacten y escribe su nombre y su número de WhatsApp, guardamos esos dos datos, el nombre o giro de su negocio si lo mencionó y un resumen de lo que necesita, en nuestro sistema de clientes (alojado en Supabase), para que un asesor le escriba; puede pedir que los eliminemos en cualquier momento por los medios de la sección de contacto. Además, por cada mensaje guardamos un registro técnico sin su contenido: la fecha y hora, el idioma, un identificador aleatorio de la conversación y un código irreversible derivado de su dirección IP. Lo usamos para evitar abusos del servicio y para saber cuántas conversaciones terminan en una solicitud de contacto, y lo conservamos hasta 12 meses. Las respuestas del asistente pueden contener errores: el precio y las condiciones que valen son los de su cotización.",
+      "lastUpdated": "Última actualización: diciembre de 2026. Al utilizar nuestros servicios, usted reconoce que ha leído, entendido y acepta las prácticas descritas en este Aviso de Privacidad."
     },
     "cookiePolicy": {
       "title": "Política de Cookies",

@@ -3,16 +3,16 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from '@/components/ui/image'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Check, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AnimatedGroup } from '@/components/animations/animated-group'
 import { cn } from '@/lib/utils'
 import { Variants } from 'motion/react'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { ModeToggle } from '@/components/mode-toggle'
-import Magnet from '@/components/ui/magnet'
 import type { HeroSectionProps, HeroHeaderProps } from '@/types/components'
 import { WhatsAppCtaLink } from '@/components/ui/whatsapp-cta-link'
+import { HeroAssistant } from '@/components/blocks/hero-assistant'
 
 const transitionVariants: { item: Variants } = {
     item: {
@@ -34,49 +34,35 @@ const transitionVariants: { item: Variants } = {
     },
 }
 
-export function HeroSection({ dict, lang, companies = [], portfolioProjects = [], blogTitles = [] }: HeroSectionProps) {
-    // Filter valid (non-empty) titles with useMemo to avoid needless recalculation
-    const validTitles = React.useMemo(() => {
-        return blogTitles.filter(t => t.title && t.title.trim() !== '');
-    }, [blogTitles]);
-    
-    // The initial title is the first one, same on server and client: picking it at random here
-    // gave a different text on each side and React failed hydration. The randomness goes in the effect.
-    const [randomBlogTitle, setRandomBlogTitle] = useState<{ title: string; slug: string } | null>(null);
+/** Hero copy around the assistant. The h1 comes from the dictionary, as before. */
+const HERO_COPY = {
+    es: {
+        eyebrow: 'Páginas web, tiendas, apps y sistemas',
+        highlight: 'a la medida',
+        lead: 'Cuéntale a nuestro asistente qué negocio tienes y te dice qué te conviene, cuánto cuesta y en cuánto tiempo queda.',
+        callMessage: 'Hola imSoft, me interesa agendar la llamada gratuita de diagnóstico para iniciar mi proyecto digital.',
+        trust: ['Cotización en 24 horas', 'Precio fijo', 'Primera llamada gratis'],
+        carousel: 'Proyectos que ya construimos',
+    },
+    en: {
+        eyebrow: 'Websites, stores, apps and systems',
+        highlight: 'Custom software',
+        lead: 'Tell our assistant about your business and it will tell you what fits, what it costs and how the work goes.',
+        callMessage: "Hi imSoft, I'm interested in scheduling the free diagnostic call to start my digital project.",
+        trust: ['Quote within 24 hours', 'Fixed price', 'First call is free'],
+        carousel: 'Projects we have built',
+    },
+} as const
 
-    useEffect(() => {
-        if (validTitles.length > 0) {
-            // Always pick an initial title (to make sure it shows)
-            const randomIndex = Math.floor(Math.random() * validTitles.length);
-            setRandomBlogTitle({
-                title: validTitles[randomIndex].title,
-                slug: validTitles[randomIndex].slug,
-            });
-
-            // Change the title every 5 seconds
-            const interval = setInterval(() => {
-                const newRandomIndex = Math.floor(Math.random() * validTitles.length);
-                setRandomBlogTitle({
-                    title: validTitles[newRandomIndex].title,
-                    slug: validTitles[newRandomIndex].slug,
-                });
-            }, 5000);
-
-            return () => clearInterval(interval);
-        } else {
-            // If there are no valid titles, clear the state
-            setRandomBlogTitle(null);
-        }
-    }, [validTitles]);
-
-    // Only show the announcement if there are valid blog titles available
-    // If there are valid titles but the state isn't ready yet, use the first valid title
-    const hasValidTitles = validTitles.length > 0;
-    const announcementText = randomBlogTitle?.title || (hasValidTitles ? validTitles[0]?.title : '');
-    const announcementLink = randomBlogTitle 
-        ? `/${lang}/blog/${randomBlogTitle.slug}` 
-        : (hasValidTitles ? `/${lang}/blog/${validTitles[0]?.slug}` : `/${lang}/blog`);
-
+/**
+ * The hero is the assistant: a short headline, the chat and nothing competing with it.
+ * The blog announcement pill and the two large buttons that used to sit here made the
+ * top of the page crowded once the chat arrived (2026-12-08).
+ */
+export function HeroSection({ dict, lang, portfolioProjects = [] }: HeroSectionProps) {
+    const copy = HERO_COPY[lang === 'en' ? 'en' : 'es']
+    // The title comes from the dictionary; the highlighted phrase is painted if it is still in it.
+    const [before, after] = dict.hero.title.includes(copy.highlight) ? dict.hero.title.split(copy.highlight) : [dict.hero.title, null]
 
     return (
         <>
@@ -90,95 +76,74 @@ export function HeroSection({ dict, lang, companies = [], portfolioProjects = []
                     <div className="h-[80rem] -translate-y-[350px] absolute left-0 top-0 w-56 -rotate-45 bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.04)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)]" />
                 </div>
                 <section>
-                    <div className="relative pt-24 md:pt-36">
+                    <div className="relative pt-28 sm:pt-32 md:pt-40 lg:pt-44">
                         <div aria-hidden className="absolute inset-0 -z-10 size-full [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--background)_75%)]" />
+                        {/* Blurred lights of the brand color that drift slowly behind the hero (see globals.css). */}
+                        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[44rem] overflow-hidden">
+                            <div className="hero-light hero-light-a bg-primary/20 absolute -top-24 left-[8%] size-[34rem] rounded-full blur-3xl" />
+                            <div className="hero-light hero-light-b absolute top-10 right-[4%] size-[30rem] rounded-full bg-sky-400/15 blur-3xl" />
+                            <div className="hero-light hero-light-c bg-primary/15 absolute top-56 left-[38%] size-[26rem] rounded-full blur-3xl" />
+                        </div>
                         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-                            <div className="text-center sm:mx-auto lg:mr-auto lg:mt-0">
-                                {hasValidTitles && announcementText && announcementText.trim() !== '' && (
-                                    <div className="mb-4 px-2">
+                            {/*
+                              * From lg up: headline and links on the left, the chat on the right,
+                              * spanning both rows. Below lg everything stacks in reading order:
+                              * headline, chat, links.
+                              */}
+                            <div className="grid grid-cols-[minmax(0,1fr)] text-center lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:items-center lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:text-left xl:gap-x-24">
+                                <div className="lg:self-end">
+                                    <p className="text-muted-foreground bg-background/60 mx-auto mb-6 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium tracking-wide backdrop-blur-sm sm:text-sm lg:mx-0">
+                                        <span aria-hidden className="bg-primary size-1.5 rounded-full" />
+                                        {copy.eyebrow}
+                                    </p>
+                                    {/*
+                                      * The h1 is the home page's LCP element and is NOT animated.
+                                      * Wrapped in AnimatedGroup it left the server with
+                                      * `opacity:0; filter:blur(12px)` and wasn't painted until
+                                      * the motion bundle downloaded and hydrated:
+                                      * 6.5s of render delay on a 7.2s LCP. The text is
+                                      * now visible on first paint.
+                                      */}
+                                    <h1 className="mx-auto max-w-3xl text-balance text-[2.25rem] leading-[1.08] font-semibold tracking-tight sm:text-5xl lg:mx-0 lg:text-6xl xl:text-7xl">
+                                        {before}
+                                        {after !== null && (
+                                            <>
+                                                <span className="from-primary bg-linear-to-r to-sky-300 bg-clip-text text-transparent">{copy.highlight}</span>
+                                                {after}
+                                            </>
+                                        )}
+                                    </h1>
+                                    <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-balance text-base sm:text-lg lg:mx-0 lg:text-xl">{copy.lead}</p>
+                                </div>
+                                <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                                    <HeroAssistant lang={lang} />
+                                </div>
+                                <div className="text-muted-foreground mt-10 flex flex-col items-center gap-5 text-sm sm:mt-12 lg:mt-9 lg:items-start lg:self-start">
+                                    <div className="flex flex-col items-center justify-center gap-x-6 gap-y-2 min-[400px]:flex-row">
+                                        <a
+                                            href={`https://wa.me/523325365558?text=${encodeURIComponent(copy.callMessage)}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-foreground inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
+                                            {dict.hero.startBuilding}
+                                            <ArrowRight className="size-3.5" />
+                                        </a>
                                         <Link
-                                            href={announcementLink}
-                                            className="hover:bg-background dark:hover:border-t-border bg-muted group mx-auto flex max-w-full w-fit items-center gap-2 sm:gap-4 rounded-full border p-1.5 sm:p-1 pl-3 sm:pl-4 pr-2 sm:pr-1 shadow-md shadow-black/5 transition-all duration-300 dark:border-t-white/5 dark:shadow-zinc-950">
-                                            <span className="text-foreground text-xs sm:text-sm transition-opacity duration-500 line-clamp-1 sm:line-clamp-none">{announcementText}</span>
-                                            <span className="dark:border-background hidden sm:block h-4 w-0.5 border-l bg-border shrink-0"></span>
-                                            <span className="text-foreground text-xs sm:text-sm font-medium whitespace-nowrap shrink-0">{dict.hero.announcementLink}</span>
-
-                                            <div className="bg-background group-hover:bg-muted size-5 sm:size-6 overflow-hidden rounded-full duration-500 shrink-0">
-                                                <div className="flex w-10 sm:w-12 -translate-x-1/2 duration-500 ease-in-out group-hover:translate-x-0">
-                                                    <span className="flex size-5 sm:size-6">
-                                                        <ArrowRight className="m-auto size-2.5 sm:size-3" />
-                                                    </span>
-                                                    <span className="flex size-5 sm:size-6">
-                                                        <ArrowRight className="m-auto size-2.5 sm:size-3" />
-                                                    </span>
-                                                </div>
-                                            </div>
+                                            href={`/${lang}/portfolio`}
+                                            className="text-foreground inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
+                                            {dict.hero.requestDemo}
+                                            <ArrowRight className="size-3.5" />
                                         </Link>
                                     </div>
-                                )}
-                                {/*
-                                  * The h1 is the home page's LCP element and is NOT animated.
-                                  * Wrapped in AnimatedGroup it left the server with
-                                  * `opacity:0; filter:blur(12px)` and wasn't painted until
-                                  * the motion bundle downloaded and hydrated:
-                                  * 6.5s of render delay on a 7.2s LCP. The text is
-                                  * now visible on first paint.
-                                  */}
-                                <h1
-                                    className="mt-8 max-w-4xl mx-auto text-balance text-4xl sm:text-5xl md:text-7xl lg:mt-16 xl:text-[5.25rem]">
-                                    {dict.hero.title}
-                                </h1>
-                                <p
-                                    className="mx-auto mt-8 max-w-2xl text-balance text-lg">
-                                    {dict.hero.description}
-                                </p>
-
-                                <AnimatedGroup
-                                    variants={{
-                                        container: {
-                                            visible: {
-                                                transition: {
-                                                    staggerChildren: 0.05,
-                                                    delayChildren: 0.75,
-                                                },
-                                            },
-                                        },
-                                        ...transitionVariants,
-                                    }}
-                                    className="mt-12 flex flex-col items-center justify-center gap-2 md:flex-row">
-                                    <Magnet padding={50} disabled={false} magnetStrength={10}>
-                                        <Button
-                                            key={1}
-                                            asChild
-                                            size="lg"
-                                            className="rounded-xl px-5 text-base">
-                                            <a href={`https://wa.me/523325365558?text=${encodeURIComponent(
-                                                lang === 'es'
-                                                    ? 'Hola imSoft, me interesa agendar la llamada gratuita de diagnóstico para iniciar mi proyecto digital.'
-                                                    : "Hi imSoft, I'm interested in scheduling the free diagnostic call to start my digital project."
-                                            )}`} target="_blank" rel="noopener noreferrer">
-                                                <span className="text-nowrap">{dict.hero.startBuilding}</span>
-                                            </a>
-                                        </Button>
-                                    </Magnet>
-                                    <Magnet padding={50} disabled={false} magnetStrength={10}>
-                                        <Button
-                                            key={2}
-                                            asChild
-                                            size="lg"
-                                            variant="ghost"
-                                            className="h-10.5 rounded-xl px-5">
-                                            <Link href={`/${lang}/portfolio`}>
-                                                <span className="text-nowrap">{dict.hero.requestDemo}</span>
-                                            </Link>
-                                        </Button>
-                                    </Magnet>
-                                </AnimatedGroup>
-                                <p className="mt-6 text-sm text-muted-foreground">
-                                    {lang === 'es'
-                                        ? 'Cotización con precio fijo en 24 horas · Transferencia, meses sin intereses o plan mensual · La primera llamada es gratis'
-                                        : 'Fixed-price quote within 24 hours · Bank transfer, interest-free months or a monthly plan · The first call is free'}
-                                </p>
+                                    <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
+                                        {copy.trust.map((item) => (
+                                            <li key={item} className="inline-flex items-center gap-1.5">
+                                                <Check aria-hidden className="text-primary size-4" />
+                                                {item}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
                             </div>
                         </div>
 
@@ -194,7 +159,10 @@ export function HeroSection({ dict, lang, companies = [], portfolioProjects = []
                                 },
                                 ...transitionVariants,
                             }}>
-                            <div className="relative mt-8 overflow-hidden px-2 sm:mt-12 md:mt-20">
+                            <p className="text-muted-foreground mt-20 text-center text-xs font-medium tracking-[0.2em] uppercase md:mt-28">
+                                {copy.carousel}
+                            </p>
+                            <div className="relative mt-6 overflow-hidden px-2">
                                 <div
                                     aria-hidden
                                     className="bg-linear-to-b to-background absolute inset-0 z-10 from-transparent from-35%"

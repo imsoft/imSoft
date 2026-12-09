@@ -7,7 +7,7 @@
  */
 
 export interface CtaEvent {
-  name: 'contact_whatsapp' | 'contact_phone' | 'contact_email' | 'cta_contact_page' | 'contact_form_sent';
+  name: 'contact_whatsapp' | 'contact_phone' | 'contact_email' | 'cta_contact_page' | 'contact_form_sent' | 'assistant_started';
   params: Record<string, string>;
 }
 
@@ -45,4 +45,11 @@ export const LEAD_EVENT = 'imsoft:lead';
 
 export function leadEvent(pathname: string): CtaEvent {
   return { name: 'contact_form_sent', params: { page: pathname, cta_text: 'form' } };
+}
+
+/** The home page chat fires this DOM event when a visitor sends their first message. */
+export const ASSISTANT_EVENT = 'imsoft:assistant-started';
+
+export function assistantEvent(pathname: string): CtaEvent {
+  return { name: 'assistant_started', params: { page: pathname, cta_text: 'assistant' } };
 }

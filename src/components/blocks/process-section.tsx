@@ -11,7 +11,7 @@ const steps = {
       icon: Phone,
       number: '01',
       title: 'Llamada de descubrimiento',
-      description: 'Agendas una llamada gratis de 30 min. Platicamos tu idea, tus objetivos y cualquier duda. Sin compromiso.',
+      description: 'Agendas una llamada gratis de 15 min. Platicamos tu idea, tus objetivos y cualquier duda. Sin compromiso.',
     },
     {
       icon: FileText,
@@ -37,7 +37,7 @@ const steps = {
       icon: Phone,
       number: '01',
       title: 'Discovery call',
-      description: 'Book a free 30-min call. We talk through your idea, goals and any questions you have. No commitment.',
+      description: 'Book a free 15-min call. We talk through your idea, goals and any questions you have. No commitment.',
     },
     {
       icon: FileText,
