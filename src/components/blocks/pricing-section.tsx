@@ -121,7 +121,7 @@ export function PricingSection({ dict, lang }: PricingSectionProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {tiers.map((tier, i) => (
-            <ScrollReveal key={tier.slug} direction="up" delay={i * 0.08}>
+            <ScrollReveal key={tier.name} direction="up" delay={i * 0.08}>
               <div
                 className={`group relative rounded-2xl border p-8 flex flex-col gap-6 h-full transition-all duration-300 ease-out cursor-pointer ${
                   tier.highlight
@@ -215,8 +215,8 @@ export function PricingSection({ dict, lang }: PricingSectionProps) {
           )}
           <p className="text-center text-sm text-primary-foreground/60 max-w-2xl">
             {isEs
-              ? '* Los precios son referencias orientativas. Cada proyecto recibe una propuesta con precio fijo en 24 horas. Pagando por transferencia, 5 % de descuento; con tarjeta, hasta 12 meses sin intereses con bancos participantes; en software y apps, también plan mensual con hosting y soporte incluidos.'
-              : '* Prices are indicative references. Every project receives a fixed-price proposal within 24 hours. 5 % off when paying by bank transfer; Mexican credit cards can pay in up to 12 interest-free installments; software and apps can also go on a monthly plan with hosting and support included.'}
+              ? '* Precios en pesos con IVA incluido. Son referencias orientativas. Cada proyecto recibe una propuesta con precio fijo en 24 horas. Pagando por transferencia, 5 % de descuento; con tarjeta, hasta 12 meses sin intereses con bancos participantes.'
+              : '* Prices in USD, before taxes. They are indicative references. Every project receives a fixed-price proposal within 24 hours. 5 % off when paying by bank transfer; Mexican credit cards can pay in up to 12 interest-free installments.'}
           </p>
         </ScrollReveal>
       </div>

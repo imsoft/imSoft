@@ -100,12 +100,12 @@ describe('city + service landings', () => {
   });
 
   it('"from" prices are the ones published on the site', () => {
-    const published = ['Desde $5,000 MXN', 'Desde $15,000 MXN', 'Desde $60,000 MXN', 'Desde $150,000 MXN', 'Desde $9,999 MXN'];
+    const published = ['Desde $5,999 MXN', 'Desde $18,999 MXN', 'Desde $73,499 MXN', 'Desde $183,999 MXN', 'Desde $11,999 MXN'];
     for (const { c } of pages) {
       for (const item of c.pricing?.items ?? []) expect(published).toContain(item.price);
     }
-    // Online stores: $9,999 minimum set by Brandon (2026-09-28) for a basic store.
-    for (const { c, slug } of pages) if (slug === 'tiendas-en-linea') expect(c.pricing?.items.map((i) => i.price)).toEqual(['Desde $9,999 MXN']);
+    // Online stores: $11,999 minimum set by Brandon (2026-09-28) for a basic store.
+    for (const { c, slug } of pages) if (slug === 'tiendas-en-linea') expect(c.pricing?.items.map((i) => i.price)).toEqual(['Desde $11,999 MXN']);
   });
 
   it('every page has FAQs and the business hours match the schema', () => {

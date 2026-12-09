@@ -25,16 +25,16 @@ describe('main services on the home page', () => {
   it('each card shows the price floor from the single source, in pesos or dollars', () => {
     const startingPrices = Object.fromEntries(MAIN_SERVICES.map((s) => [s.slug, startingPriceOf(s, 'es')]))
     // List price with the card fee included (2026-10-31); by transfer, 5 % less.
-    expect(startingPrices['web-pages']).toBe('Desde $16,000 MXN')
-    expect(startingPrices['tiendas-en-linea']).toBe('Desde $32,000 MXN')
-    expect(startingPrices['software-a-medida']).toBe('Desde $63,000 MXN')
-    expect(startingPrices['aplicaciones-moviles']).toBe('Desde $95,000 MXN')
-    expect(startingPrices['desarrollo-de-mvp']).toBe('Desde $63,000 MXN')
-    expect(startingPriceOf(MAIN_SERVICES[0], 'en')).toBe('From $3,400 USD')
-    expect(withTransferDiscount(PRICE_FLOORS['software-a-medida'].mxn)).toBe(59850)
+    expect(startingPrices['web-pages']).toBe('Desde $18,999 MXN')
+    expect(startingPrices['tiendas-en-linea']).toBe('Desde $37,499 MXN')
+    expect(startingPrices['software-a-medida']).toBe('Desde $73,499 MXN')
+    expect(startingPrices['aplicaciones-moviles']).toBe('Desde $110,999 MXN')
+    expect(startingPrices['desarrollo-de-mvp']).toBe('Desde $73,499 MXN')
+    expect(startingPriceOf(MAIN_SERVICES[0], 'en')).toBe('From $3,179 USD')
+    expect(withTransferDiscount(PRICE_FLOORS['software-a-medida'].netMxn)).toBe(59850)
     // Custom software no longer starts at the level of full platforms.
     expect(PRICE_FLOORS['software-a-medida'].mxn).toBeLessThan(PRICE_FLOORS['plataforma-completa'].mxn)
-    expect(startingPriceLabel('plataforma-completa', 'es')).toBe('Desde $158,000 MXN')
+    expect(startingPriceLabel('plataforma-completa', 'es')).toBe('Desde $183,999 MXN')
   })
 
   it('takes the case image from the portfolio and does not break if the project is missing', () => {

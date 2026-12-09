@@ -7,6 +7,6 @@
 export const ONLINE_STORE_PRICE = {
   title: 'Cuánto cuesta una tienda en línea',
   description: 'Precio de referencia publicado; el precio final se fija por escrito antes de empezar.',
-  items: [{ name: 'Tienda en línea básica', price: 'Desde $9,999 MXN', includes: 'Tienda básica con plantilla personalizada: catálogo por categorías, carrito, pago en línea y panel para administrar productos y pedidos.' }],
-  note: 'Con más productos, diseño propio o integraciones, el precio sube: las tiendas completas que hemos entregado van de $19,000 a $60,000 MXN.',
+  items: [{ name: 'Tienda en línea básica', price: 'Desde $11,999 MXN', includes: 'Tienda básica con plantilla personalizada: catálogo por categorías, carrito, pago en línea y panel para administrar productos y pedidos.' }],
+  note: 'Con más productos, diseño propio o integraciones, el precio sube: las tiendas completas que hemos entregado van de $22,049 a $69,609 MXN.',
 };

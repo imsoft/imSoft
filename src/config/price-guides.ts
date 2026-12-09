@@ -25,10 +25,10 @@ export const PRICE_GUIDES: Record<PriceGuideSlug, CityServiceContent> = {
   'software-a-la-medida': {
     seoTitle: '¿Cuánto cuesta un software a la medida para una empresa?',
     seoDescription:
-      'Cuánto cuesta un software para una empresa en México: primer sistema desde $60,000 y plataforma a la medida desde $150,000 MXN. Precio fijo, código tuyo.',
+      'Cuánto cuesta un software para una empresa en México: primer sistema desde $73,499 y plataforma a la medida desde $183,999 MXN. Precio fijo, código tuyo.',
     h1: '¿Cuánto cuesta un software a la medida para una empresa?',
     heroSubtitle:
-      'Con nosotros, un primer sistema para tu operación cuesta desde $60,000 MXN y una plataforma a la medida desde $150,000 MXN, a precio fijo. Aquí te explicamos cómo se forma ese precio, cómo compararlo contra pagar licencias cada mes y cómo empezar sin arriesgar todo el presupuesto.',
+      'Con nosotros, un primer sistema para tu operación cuesta desde $73,499 MXN y una plataforma a la medida desde $183,999 MXN, a precio fijo. Aquí te explicamos cómo se forma ese precio, cómo compararlo contra pagar licencias cada mes y cómo empezar sin arriesgar todo el presupuesto.',
     audience: {
       title: 'Qué define el costo de un software a la medida',
       items: [
@@ -94,8 +94,8 @@ export const PRICE_GUIDES: Record<PriceGuideSlug, CityServiceContent> = {
       title: 'Nuestros precios de referencia',
       description: 'Precios publicados, en pesos mexicanos. El precio de cada etapa se fija por escrito antes de empezar.',
       items: [
-        { name: 'Primer sistema o MVP', price: 'Desde $60,000 MXN', includes: 'Un proceso resuelto de punta a punta en 6 a 8 semanas, con usuarios, panel y el primer mes de soporte.' },
-        { name: 'Plataforma a la medida', price: 'Desde $150,000 MXN', includes: 'Varios procesos, roles e integraciones, arquitectura propia y plan de etapas.' },
+        { name: 'Primer sistema o MVP', price: 'Desde $73,499 MXN', includes: 'Un proceso resuelto de punta a punta en 6 a 8 semanas, con usuarios, panel y el primer mes de soporte.' },
+        { name: 'Plataforma a la medida', price: 'Desde $183,999 MXN', includes: 'Varios procesos, roles e integraciones, arquitectura propia y plan de etapas.' },
       ],
       note: 'Para comparar contra un software de licencia, suma lo que pagarías en mensualidades durante tres a cinco años por todos tus usuarios, más lo que cuesta adaptarlo.',
     },
@@ -148,10 +148,10 @@ export const PRICE_GUIDES: Record<PriceGuideSlug, CityServiceContent> = {
   'tienda-en-linea': {
     seoTitle: '¿Cuánto cuesta una tienda en línea en México? Precios 2026',
     seoDescription:
-      'Cuánto cuesta una tienda en línea en México: desde $9,999 MXN. Qué sube el precio, comisiones, envíos y cuándo conviene Shopify o una tienda propia.',
+      'Cuánto cuesta una tienda en línea en México: desde $11,999 MXN. Qué sube el precio, comisiones, envíos y cuándo conviene Shopify o una tienda propia.',
     h1: '¿Cuánto cuesta una tienda en línea en México?',
     heroSubtitle:
-      'Con nosotros, una tienda en línea básica cuesta desde $9,999 MXN, a precio fijo, y las tiendas completas que hemos entregado van de $19,000 a $60,000 MXN según el tamaño del catálogo y lo que tienen que hacer. Aquí te explicamos qué mueve ese precio, qué gastos tiene una tienda cuando ya está vendiendo y cómo decidir entre una plataforma de renta y una tienda propia.',
+      'Con nosotros, una tienda en línea básica cuesta desde $11,999 MXN, a precio fijo, y las tiendas completas que hemos entregado van de $22,049 a $69,609 MXN según el tamaño del catálogo y lo que tienen que hacer. Aquí te explicamos qué mueve ese precio, qué gastos tiene una tienda cuando ya está vendiendo y cómo decidir entre una plataforma de renta y una tienda propia.',
     audience: {
       title: 'Qué hace que una tienda en línea cueste más o menos',
       items: [
@@ -217,9 +217,9 @@ export const PRICE_GUIDES: Record<PriceGuideSlug, CityServiceContent> = {
       title: 'Nuestros precios de referencia',
       description: 'Precio publicado, en pesos mexicanos. El precio final se fija por escrito antes de empezar.',
       items: [
-        { name: 'Tienda en línea básica', price: 'Desde $9,999 MXN', includes: 'Tienda básica con plantilla personalizada: catálogo por categorías, carrito, pago en línea y panel para administrar productos y pedidos.' },
+        { name: 'Tienda en línea básica', price: 'Desde $11,999 MXN', includes: 'Tienda básica con plantilla personalizada: catálogo por categorías, carrito, pago en línea y panel para administrar productos y pedidos.' },
       ],
-      note: 'Las tiendas completas que hemos entregado van de $19,000 a $60,000 MXN. Lo que más sube el precio es el tamaño del catálogo, un diseño propio en lugar de plantilla, vender a empresas y conectar la tienda con tu inventario o tu facturación.',
+      note: 'Las tiendas completas que hemos entregado van de $22,049 a $69,609 MXN. Lo que más sube el precio es el tamaño del catálogo, un diseño propio en lugar de plantilla, vender a empresas y conectar la tienda con tu inventario o tu facturación.',
     },
     proof: {
       title: 'Tiendas en línea que hicimos',

@@ -74,7 +74,7 @@ const GUADALAJARA: Record<CityServiceSlug, CityServiceContent> = {
   'paginas-web': {
     seoTitle: 'Páginas web en Guadalajara para empresas y PyMEs | imSoft',
     seoDescription:
-      'Diseño y desarrollo de páginas web en Guadalajara: sitios rápidos, con SEO local y panel para editarlos tú. Precio fijo desde $15,000 MXN. Cotización en 24 h.',
+      'Diseño y desarrollo de páginas web en Guadalajara: sitios rápidos, con SEO local y panel para editarlos tú. Precio fijo desde $18,999 MXN. Cotización en 24 h.',
     h1: 'Páginas Web en Guadalajara',
     heroSubtitle:
       'Diseñamos y desarrollamos páginas web para empresas de Guadalajara que necesitan aparecer en Google y convertir visitas en llamadas, cotizaciones o citas. Precio fijo acordado antes de empezar, el sitio queda a tu nombre y lo editas sin depender de nadie.',
@@ -138,8 +138,8 @@ const GUADALAJARA: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta una página web en Guadalajara',
       description: 'Trabajamos a precio fijo: sabes el costo antes de empezar y no cambia durante el proyecto.',
       items: [
-        { name: 'Landing page', price: 'Desde $5,000 MXN', includes: 'Una página, formulario de contacto y entrega en una semana. Para validar una idea o una campaña.' },
-        { name: 'Sitio web corporativo', price: 'Desde $15,000 MXN', includes: 'Varias secciones, diseño responsive, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
+        { name: 'Landing page', price: 'Desde $5,999 MXN', includes: 'Una página, formulario de contacto y entrega en una semana. Para validar una idea o una campaña.' },
+        { name: 'Sitio web corporativo', price: 'Desde $18,999 MXN', includes: 'Varias secciones, diseño responsive, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
       ],
       note: 'El precio final depende del número de secciones y de si necesitas catálogo, blog o integraciones. Te lo decimos en 24 horas después de una llamada de 15 minutos.',
     },
@@ -254,8 +254,8 @@ const GUADALAJARA: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta desarrollar software a la medida en Guadalajara',
       description: 'Referencia publicada de nuestros precios. Cada proyecto se cotiza con alcance cerrado.',
       items: [
-        { name: 'MVP o primer sistema', price: 'Desde $60,000 MXN', includes: 'Producto funcional en 6 a 8 semanas con acceso de usuarios, pagos y panel de administración.' },
-        { name: 'Software a la medida', price: 'Desde $150,000 MXN', includes: 'Plataformas, SaaS y sistemas empresariales con arquitectura propia, integraciones y roadmap.' },
+        { name: 'MVP o primer sistema', price: 'Desde $73,499 MXN', includes: 'Producto funcional en 6 a 8 semanas con acceso de usuarios, pagos y panel de administración.' },
+        { name: 'Software a la medida', price: 'Desde $183,999 MXN', includes: 'Plataformas, SaaS y sistemas empresariales con arquitectura propia, integraciones y roadmap.' },
       ],
       note: 'Un sistema de inventario o pedidos para una PyME suele quedar en el primer rango; una plataforma con varios roles, facturación e integraciones, en el segundo.',
     },
@@ -473,8 +473,8 @@ const GUADALAJARA: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta desarrollar una app en Guadalajara',
       description: 'Referencia publicada de nuestros precios; el precio cerrado sale después de definir el alcance.',
       items: [
-        { name: 'MVP o app para tu operación', price: 'Desde $60,000 MXN', includes: 'Producto funcional en 6 a 8 semanas con acceso de usuarios, pagos y panel de administración.' },
-        { name: 'Plataforma o producto completo', price: 'Desde $150,000 MXN', includes: 'Varios roles, integraciones, arquitectura propia y roadmap de versiones.' },
+        { name: 'MVP o app para tu operación', price: 'Desde $73,499 MXN', includes: 'Producto funcional en 6 a 8 semanas con acceso de usuarios, pagos y panel de administración.' },
+        { name: 'Plataforma o producto completo', price: 'Desde $183,999 MXN', includes: 'Varios roles, integraciones, arquitectura propia y roadmap de versiones.' },
       ],
       note: 'Una app nativa para iOS y Android suele costar más que una aplicación web con las mismas funciones. Por eso lo primero que revisamos es cuál necesitas de verdad.',
     },
@@ -528,7 +528,7 @@ const MONTERREY: Record<CityServiceSlug, CityServiceContent> = {
   'paginas-web': {
     seoTitle: 'Páginas web en Monterrey para empresas | imSoft',
     seoDescription:
-      'Páginas web para empresas de Monterrey: sitios corporativos que dan confianza a compradores industriales y captan clientes. Precio fijo desde $15,000 MXN.',
+      'Páginas web para empresas de Monterrey: sitios corporativos que dan confianza a compradores industriales y captan clientes. Precio fijo desde $18,999 MXN.',
     h1: 'Páginas Web en Monterrey',
     heroSubtitle:
       'Desarrollamos páginas web para empresas de Monterrey y su área metropolitana que venden a otras empresas: proveedores industriales, servicios corporativos y negocios de San Pedro, Apodaca o Santa Catarina que necesitan un sitio serio, rápido y que aparezca cuando un comprador los busca. Precio fijo y el sitio a tu nombre.',
@@ -592,8 +592,8 @@ const MONTERREY: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta una página web en Monterrey',
       description: 'Precio fijo, acordado antes de empezar. Trabajamos a distancia con empresas de todo México.',
       items: [
-        { name: 'Landing page', price: 'Desde $5,000 MXN', includes: 'Una sola página con formulario, lista en una semana. Útil para una línea de producto o una campaña.' },
-        { name: 'Sitio web corporativo', price: 'Desde $15,000 MXN', includes: 'Secciones de empresa, capacidades y contacto, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
+        { name: 'Landing page', price: 'Desde $5,999 MXN', includes: 'Una sola página con formulario, lista en una semana. Útil para una línea de producto o una campaña.' },
+        { name: 'Sitio web corporativo', price: 'Desde $18,999 MXN', includes: 'Secciones de empresa, capacidades y contacto, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
       ],
       note: 'Catálogos extensos, versión en inglés para clientes de Estados Unidos o integraciones con tu CRM se cotizan aparte. Te damos el precio cerrado en 24 horas.',
     },
@@ -703,8 +703,8 @@ const MONTERREY: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta un desarrollo a la medida para Monterrey',
       description: 'Referencia publicada. El precio cerrado sale del alcance que definimos juntos.',
       items: [
-        { name: 'Primer sistema o MVP', price: 'Desde $60,000 MXN', includes: 'Un proceso completo funcionando en 6 a 8 semanas, con usuarios, roles y panel de administración.' },
-        { name: 'Plataforma a la medida', price: 'Desde $150,000 MXN', includes: 'Varios módulos, integraciones con ERP o facturación, múltiples sedes y roadmap por fases.' },
+        { name: 'Primer sistema o MVP', price: 'Desde $73,499 MXN', includes: 'Un proceso completo funcionando en 6 a 8 semanas, con usuarios, roles y panel de administración.' },
+        { name: 'Plataforma a la medida', price: 'Desde $183,999 MXN', includes: 'Varios módulos, integraciones con ERP o facturación, múltiples sedes y roadmap por fases.' },
       ],
       note: 'Un portal de proveedores o un control de mantenimiento suelen quedar en el primer rango; una plataforma multi-planta con integraciones, en el segundo.',
     },
@@ -916,8 +916,8 @@ const MONTERREY: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta desarrollar una app para Monterrey',
       description: 'Referencia publicada; el precio cerrado sale después de definir el alcance por videollamada.',
       items: [
-        { name: 'MVP o app de operación', price: 'Desde $60,000 MXN', includes: 'Aplicación funcional en 6 a 8 semanas con usuarios, roles, panel y, si aplica, pagos.' },
-        { name: 'Plataforma o producto completo', price: 'Desde $150,000 MXN', includes: 'Varios roles, integraciones con tus sistemas, modo sin conexión y roadmap de versiones.' },
+        { name: 'MVP o app de operación', price: 'Desde $73,499 MXN', includes: 'Aplicación funcional en 6 a 8 semanas con usuarios, roles, panel y, si aplica, pagos.' },
+        { name: 'Plataforma o producto completo', price: 'Desde $183,999 MXN', includes: 'Varios roles, integraciones con tus sistemas, modo sin conexión y roadmap de versiones.' },
       ],
       note: 'Una app nativa para iOS y Android cuesta más que una web app con las mismas funciones. Por eso lo primero que revisamos es cuál necesitas de verdad.',
     },
@@ -965,7 +965,7 @@ const CDMX: Partial<Record<CityServiceSlug, CityServiceContent>> = {
   'paginas-web': {
     seoTitle: 'Páginas web en CDMX para empresas y despachos | imSoft',
     seoDescription:
-      'Páginas web para empresas, despachos y negocios de la Ciudad de México: sitios rápidos que posicionan en Google y convierten. Precio fijo desde $15,000 MXN.',
+      'Páginas web para empresas, despachos y negocios de la Ciudad de México: sitios rápidos que posicionan en Google y convierten. Precio fijo desde $18,999 MXN.',
     h1: 'Páginas Web en CDMX',
     heroSubtitle:
       'Desarrollamos páginas web para empresas de la Ciudad de México que compiten en el mercado más saturado del país: despachos, consultoras, agencias, clínicas y negocios de Polanco, Santa Fe, Roma o Insurgentes que necesitan destacar en Google y convertir la visita en contacto. Precio fijo y el sitio a tu nombre.',
@@ -1029,8 +1029,8 @@ const CDMX: Partial<Record<CityServiceSlug, CityServiceContent>> = {
       title: 'Cuánto cuesta una página web en CDMX',
       description: 'Precio fijo, acordado antes de empezar. Trabajamos a distancia desde Guadalajara con clientes de todo el país.',
       items: [
-        { name: 'Landing page', price: 'Desde $5,000 MXN', includes: 'Una página con formulario, lista en una semana. Para una campaña o un servicio específico.' },
-        { name: 'Sitio web corporativo', price: 'Desde $15,000 MXN', includes: 'Secciones por servicio, diseño responsive, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
+        { name: 'Landing page', price: 'Desde $5,999 MXN', includes: 'Una página con formulario, lista en una semana. Para una campaña o un servicio específico.' },
+        { name: 'Sitio web corporativo', price: 'Desde $18,999 MXN', includes: 'Secciones por servicio, diseño responsive, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
       ],
       note: 'Sitios con varias sedes, agenda de citas en línea o blog se cotizan con módulos adicionales. Precio cerrado en 24 horas.',
     },
@@ -1140,8 +1140,8 @@ const CDMX: Partial<Record<CityServiceSlug, CityServiceContent>> = {
       title: 'Cuánto cuesta un desarrollo a la medida para CDMX',
       description: 'Referencia publicada. El precio cerrado sale del alcance definido.',
       items: [
-        { name: 'Primer sistema o MVP', price: 'Desde $60,000 MXN', includes: 'Un proceso completo en producción en 6 a 8 semanas, con usuarios, roles, pagos si aplica y panel de administración.' },
-        { name: 'Plataforma o SaaS', price: 'Desde $150,000 MXN', includes: 'Varios módulos, suscripciones, integraciones y roadmap por fases.' },
+        { name: 'Primer sistema o MVP', price: 'Desde $73,499 MXN', includes: 'Un proceso completo en producción en 6 a 8 semanas, con usuarios, roles, pagos si aplica y panel de administración.' },
+        { name: 'Plataforma o SaaS', price: 'Desde $183,999 MXN', includes: 'Varios módulos, suscripciones, integraciones y roadmap por fases.' },
       ],
       note: 'Un sistema de expedientes o un portal de clientes suele quedar en el primer rango; un SaaS con suscripciones y varios roles, en el segundo.',
     },
@@ -1291,7 +1291,7 @@ const QUERETARO: Record<CityServiceSlug, CityServiceContent> = {
   'paginas-web': {
     seoTitle: 'Páginas web en Querétaro para empresas | imSoft',
     seoDescription:
-      'Páginas web para empresas de Querétaro: proveedores industriales, servicios y negocios de Juriquilla o El Marqués. SEO local y precio fijo desde $15,000.',
+      'Páginas web para empresas de Querétaro: proveedores industriales, servicios y negocios de Juriquilla o El Marqués. SEO local y precio fijo desde $18,999.',
     h1: 'Páginas Web en Querétaro',
     heroSubtitle:
       'Desarrollamos páginas web para empresas de Querétaro que crecen con la industria y los corporativos que llegan a la ciudad: proveedores de los parques industriales, servicios profesionales en Juriquilla y Centro Sur, y negocios que atienden a una población que no deja de crecer. Precio fijo y el sitio a tu nombre.',
@@ -1355,8 +1355,8 @@ const QUERETARO: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta una página web en Querétaro',
       description: 'Precio fijo, acordado antes de empezar. Trabajamos a distancia desde Guadalajara, a dos horas y media de Querétaro.',
       items: [
-        { name: 'Landing page', price: 'Desde $5,000 MXN', includes: 'Una página con formulario, lista en una semana. Para un servicio o una campaña.' },
-        { name: 'Sitio web corporativo', price: 'Desde $15,000 MXN', includes: 'Secciones por servicio y zona, diseño responsive, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
+        { name: 'Landing page', price: 'Desde $5,999 MXN', includes: 'Una página con formulario, lista en una semana. Para un servicio o una campaña.' },
+        { name: 'Sitio web corporativo', price: 'Desde $18,999 MXN', includes: 'Secciones por servicio y zona, diseño responsive, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
       ],
       note: 'Versión en inglés, catálogo o integración con tu CRM se cotizan como módulos. Precio cerrado en 24 horas.',
     },
@@ -1466,8 +1466,8 @@ const QUERETARO: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta un desarrollo a la medida para Querétaro',
       description: 'Referencia publicada; el precio cerrado sale del alcance definido en el descubrimiento.',
       items: [
-        { name: 'Primer sistema o MVP', price: 'Desde $60,000 MXN', includes: 'Un proceso completo en producción en 6 a 8 semanas, con usuarios, roles y panel de administración.' },
-        { name: 'Plataforma a la medida', price: 'Desde $150,000 MXN', includes: 'Varios módulos, integraciones con ERP o calidad, varias sedes y roadmap por fases.' },
+        { name: 'Primer sistema o MVP', price: 'Desde $73,499 MXN', includes: 'Un proceso completo en producción en 6 a 8 semanas, con usuarios, roles y panel de administración.' },
+        { name: 'Plataforma a la medida', price: 'Desde $183,999 MXN', includes: 'Varios módulos, integraciones con ERP o calidad, varias sedes y roadmap por fases.' },
       ],
       note: 'Un sistema de trazabilidad para un proveedor mediano o un portal de clientes suele quedar en el primer rango.',
     },
@@ -1679,8 +1679,8 @@ const QUERETARO: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta desarrollar una app para Querétaro',
       description: 'Referencia publicada; el precio cerrado sale al definir el alcance por videollamada.',
       items: [
-        { name: 'MVP o app de operación', price: 'Desde $60,000 MXN', includes: 'Aplicación funcional en 6 a 8 semanas con usuarios, roles, panel y pagos si aplica.' },
-        { name: 'Plataforma o producto completo', price: 'Desde $150,000 MXN', includes: 'Varios roles, integraciones, modo sin conexión y roadmap de versiones.' },
+        { name: 'MVP o app de operación', price: 'Desde $73,499 MXN', includes: 'Aplicación funcional en 6 a 8 semanas con usuarios, roles, panel y pagos si aplica.' },
+        { name: 'Plataforma o producto completo', price: 'Desde $183,999 MXN', includes: 'Varios roles, integraciones, modo sin conexión y roadmap de versiones.' },
       ],
       note: 'Una app nativa para iOS y Android cuesta más que una web app equivalente. Lo primero que revisamos es cuál necesitas de verdad.',
     },
@@ -1728,7 +1728,7 @@ const PUEBLA: Record<CityServiceSlug, CityServiceContent> = {
   'paginas-web': {
     seoTitle: 'Páginas web en Puebla para empresas y negocios | imSoft',
     seoDescription:
-      'Páginas web para empresas de Puebla: proveedores automotrices, negocios de Angelópolis y Cholula, escuelas y clínicas. SEO local y precio fijo desde $15,000.',
+      'Páginas web para empresas de Puebla: proveedores automotrices, negocios de Angelópolis y Cholula, escuelas y clínicas. SEO local y precio fijo desde $18,999.',
     h1: 'Páginas Web en Puebla',
     heroSubtitle:
       'Desarrollamos páginas web para empresas y negocios de Puebla: proveedores del clúster automotriz, comercios y restaurantes del centro y de Cholula, escuelas, clínicas y servicios profesionales de Angelópolis. Sitios rápidos, que aparecen en Google y llevan al contacto. Precio fijo y el sitio a tu nombre.',
@@ -1792,8 +1792,8 @@ const PUEBLA: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta una página web en Puebla',
       description: 'Precio fijo, acordado antes de empezar. Trabajamos a distancia desde Guadalajara con clientes de todo el país.',
       items: [
-        { name: 'Landing page', price: 'Desde $5,000 MXN', includes: 'Una página con formulario, lista en una semana. Para una campaña o un servicio.' },
-        { name: 'Sitio web corporativo', price: 'Desde $15,000 MXN', includes: 'Secciones por servicio, diseño responsive, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
+        { name: 'Landing page', price: 'Desde $5,999 MXN', includes: 'Una página con formulario, lista en una semana. Para una campaña o un servicio.' },
+        { name: 'Sitio web corporativo', price: 'Desde $18,999 MXN', includes: 'Secciones por servicio, diseño responsive, SEO técnico, dominio, hosting y SSL. Entrega en 2 a 3 semanas.' },
       ],
       note: 'Reservaciones, agenda de citas, catálogo o versión en inglés se cotizan como módulos. Precio cerrado en 24 horas.',
     },
@@ -1903,8 +1903,8 @@ const PUEBLA: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta un desarrollo a la medida para Puebla',
       description: 'Referencia publicada; el precio cerrado sale del alcance definido.',
       items: [
-        { name: 'Primer sistema o MVP', price: 'Desde $60,000 MXN', includes: 'Un proceso completo en producción en 6 a 8 semanas, con usuarios, roles y panel de administración.' },
-        { name: 'Plataforma a la medida', price: 'Desde $150,000 MXN', includes: 'Varios módulos, integraciones, varias sedes y roadmap por fases.' },
+        { name: 'Primer sistema o MVP', price: 'Desde $73,499 MXN', includes: 'Un proceso completo en producción en 6 a 8 semanas, con usuarios, roles y panel de administración.' },
+        { name: 'Plataforma a la medida', price: 'Desde $183,999 MXN', includes: 'Varios módulos, integraciones, varias sedes y roadmap por fases.' },
       ],
       note: 'Un control escolar básico o un portal de clientes suele quedar en el primer rango; una plataforma multi-sede con cobranza e integraciones, en el segundo.',
     },
@@ -2116,8 +2116,8 @@ const PUEBLA: Record<CityServiceSlug, CityServiceContent> = {
       title: 'Cuánto cuesta desarrollar una app para Puebla',
       description: 'Referencia publicada; el precio cerrado sale al definir el alcance por videollamada.',
       items: [
-        { name: 'MVP o app de operación', price: 'Desde $60,000 MXN', includes: 'Aplicación funcional en 6 a 8 semanas con usuarios, roles, panel y pagos si aplica.' },
-        { name: 'Plataforma o producto completo', price: 'Desde $150,000 MXN', includes: 'Varios roles, integraciones, notificaciones, modo sin conexión y roadmap.' },
+        { name: 'MVP o app de operación', price: 'Desde $73,499 MXN', includes: 'Aplicación funcional en 6 a 8 semanas con usuarios, roles, panel y pagos si aplica.' },
+        { name: 'Plataforma o producto completo', price: 'Desde $183,999 MXN', includes: 'Varios roles, integraciones, notificaciones, modo sin conexión y roadmap.' },
       ],
       note: 'Un portal para padres o pacientes suele resolverse con una web app en el primer rango. Una app nativa para iOS y Android cuesta más que su equivalente web.',
     },

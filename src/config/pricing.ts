@@ -17,20 +17,36 @@
  * forbid. Installments and the monthly plan are quoted separately, with their total shown.
  *
  * Keys are the service slugs used across the site (public URL slugs), so they stay as is.
+ *
+ * Since 2026-12-08 the published peso price (`mxn`) includes VAT, in round figures Brandon
+ * chose; `netMxn` is the price before VAT, the one the quote breaks down and the one the
+ * USD price is computed from, because clients abroad are not charged Mexican VAT.
+ *
+ * USD prices are not set by hand: they are the peso price before VAT at MXN_PER_USD, rounded up to the
+ * next amount ending in 9 (Brandon's rule of 2026-12-08: $6,499 MXN at 327.43 reads $329 USD).
  */
+
+/** Exchange rate behind the USD prices. Update it when the peso moves enough to matter. */
+export const MXN_PER_USD = 19.85
+
+/** A peso price in dollars, rounded up to the next amount ending in 9. */
+export function usdPrice(mxn: number): number {
+  return Math.ceil((mxn / MXN_PER_USD - 9) / 10) * 10 + 9
+}
+
 export const PRICE_FLOORS = {
   /** One-page landing (below the installments minimum; no surcharge). */
-  landing: { mxn: 5_000, usd: 299 },
-  'web-pages': { mxn: 16_000, usd: 850 },
-  'tiendas-en-linea': { mxn: 32_000, usd: 1_700 },
+  landing: { mxn: 5_999, netMxn: 5_000, usd: usdPrice(5_000) },
+  'web-pages': { mxn: 18_999, netMxn: 16_000, usd: usdPrice(16_000) },
+  'tiendas-en-linea': { mxn: 37_499, netMxn: 32_000, usd: usdPrice(32_000) },
   /** System for the operation: users, roles, client portal. */
-  'software-a-medida': { mxn: 63_000, usd: 3_400 },
+  'software-a-medida': { mxn: 73_499, netMxn: 63_000, usd: usdPrice(63_000) },
   /** Own app (orders, points, promotions) published in the stores. */
-  'aplicaciones-moviles': { mxn: 95_000, usd: 5_000 },
+  'aplicaciones-moviles': { mxn: 110_999, netMxn: 95_000, usd: usdPrice(95_000) },
   /** Digital product or MVP with sign-up, payments and admin. */
-  'desarrollo-de-mvp': { mxn: 63_000, usd: 3_200 },
+  'desarrollo-de-mvp': { mxn: 73_499, netMxn: 63_000, usd: usdPrice(63_000) },
   /** SaaS or enterprise system with several roles and modules. */
-  'plataforma-completa': { mxn: 158_000, usd: 8_400 },
+  'plataforma-completa': { mxn: 183_999, netMxn: 158_000, usd: usdPrice(158_000) },
 } as const
 
 /** Discount for paying by bank transfer (equal to the card fee the list price already includes). */

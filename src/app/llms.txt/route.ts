@@ -87,8 +87,8 @@ imSoft (also written as imsoft) is a software development company based in Guada
 ## Core services
 
 - [Páginas Web / Web Pages](${SITE_URL}/es/services/web-pages): Professional websites with responsive design, technical SEO, domain, hosting and SSL included. Delivery in 2–3 weeks. From $800 USD.
-- [Desarrollo de MVP](${SITE_URL}/es/services/desarrollo-de-mvp): Launch your product to market fast and validate with real users. Auth, payments and admin included. Architecture that scales without rewriting. From $3,000 USD.
-- [Software a Medida / Custom Software](${SITE_URL}/es/services/software-a-medida): Complex platforms, SaaS and enterprise systems. 100% your code, no licenses. Dedicated roadmap and team. From $8,000 USD.
+- [Desarrollo de MVP](${SITE_URL}/es/services/desarrollo-de-mvp): Launch your product to market fast and validate with real users. Auth, payments and admin included. Architecture that scales without rewriting. From $3,179 USD.
+- [Software a Medida / Custom Software](${SITE_URL}/es/services/software-a-medida): Complex platforms, SaaS and enterprise systems. 100% your code, no licenses. Dedicated roadmap and team. From $7,969 USD.
 - [Aplicaciones Web / Web Applications](${SITE_URL}/es/services/aplicaciones-web): Custom web apps tailored to business processes.
 - [Aplicaciones Móviles / Mobile Applications](${SITE_URL}/es/services/aplicaciones-moviles): iOS and Android apps for businesses.
 - [Consultoría Tecnológica / Technology Consulting](${SITE_URL}/es/services/consultoria-tecnologica): Strategic technology guidance to help businesses make better decisions.
@@ -118,18 +118,18 @@ ${blogSection}
 
 All projects receive a fixed-price proposal within 24 hours. No surprise charges.
 
-- Web pages: From $16,000 MXN / $850 USD
-- Online stores: From $32,000 MXN / $1,700 USD
-- Custom software: From $63,000 MXN / $3,400 USD
-- Mobile apps: From $95,000 MXN / $5,000 USD
-- MVP / Product launch: From $63,000 MXN / $3,200 USD
-- Full platform / SaaS: From $158,000 MXN / $8,400 USD
-- 5 % off when paying by bank transfer; up to 12 interest-free months with Mexican credit cards; software and apps can also go on a monthly plan (deposit + monthly fee with hosting and support, code transferred once paid off).
+- Web pages: From $18,999 MXN (VAT included) / $809 USD
+- Online stores: From $37,499 MXN (VAT included) / $1,619 USD
+- Custom software: From $73,499 MXN (VAT included) / $3,179 USD
+- Mobile apps: From $110,999 MXN (VAT included) / $4,789 USD
+- MVP / Product launch: From $73,499 MXN (VAT included) / $3,179 USD
+- Full platform / SaaS: From $183,999 MXN (VAT included) / $7,969 USD
+- 5 % off when paying by bank transfer; up to 12 interest-free months with Mexican credit cards.
 
 ## Frequently asked questions
 
 **¿Cuánto cuesta hacer una página web con imSoft? / How much does a website cost with imSoft?**
-Web pages start at $15,000 MXN / $800 USD. Price includes domain, hosting, SSL, responsive design and basic SEO. Fixed price, no surprises.
+Web pages start at $18,999 MXN (VAT included) / $809 USD. Price includes domain, hosting, SSL, responsive design and basic SEO. Fixed price, no surprises.
 
 **¿Cuánto tiempo tarda un proyecto? / How long does a project take?**
 Web pages: 2–3 weeks. Web applications and MVPs: 6–12 weeks. Custom software and SaaS: 3–6 months. Timelines are agreed upfront in the proposal.

@@ -25,15 +25,15 @@ describe('"cuanto cuesta" guides', () => {
   });
 
   it('only use prices published on the site, and the hero ones are in the table', () => {
-    const published = ['Desde $5,000 MXN', 'Desde $15,000 MXN', 'Desde $60,000 MXN', 'Desde $150,000 MXN', 'Desde $9,999 MXN'];
+    const published = ['Desde $5,999 MXN', 'Desde $18,999 MXN', 'Desde $73,499 MXN', 'Desde $183,999 MXN', 'Desde $11,999 MXN'];
     for (const { slug, g } of guides) {
       for (const item of g.pricing!.items) expect(published, slug).toContain(item.price);
       // Every figure in the main text is in the table or in the pricing note (the top of the range goes in the note).
       for (const figure of g.heroSubtitle.match(/\$[\d,]+/g) ?? []) expect(g.pricing!.items.some((i) => i.price.includes(figure)) || (g.pricing!.note ?? '').includes(figure), `${slug}: ${figure}`).toBe(true);
     }
     // Store: the range in the note comes from what the three portfolio stores were charged.
-    expect(priceGuide('tienda-en-linea')!.pricing!.note).toContain('van de $19,000 a $60,000 MXN');
-    expect(priceGuide('tienda-en-linea')!.pricing!.items[0].price).toBe('Desde $9,999 MXN');
+    expect(priceGuide('tienda-en-linea')!.pricing!.note).toContain('van de $22,049 a $69,609 MXN');
+    expect(priceGuide('tienda-en-linea')!.pricing!.items[0].price).toBe('Desde $11,999 MXN');
   });
 
   it('the projects cited exist in the portfolio', () => {
