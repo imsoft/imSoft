@@ -70,19 +70,19 @@ export function HeroSection({ dict, lang, portfolioProjects = [] }: HeroSectionP
             <main className="overflow-x-hidden">
                 <div
                     aria-hidden
-                    className="z-[2] absolute inset-0 pointer-events-none isolate opacity-50 contain-strict hidden lg:block overflow-hidden">
-                    <div className="w-[35rem] h-[80rem] -translate-y-[350px] absolute left-0 top-0 -rotate-45 rounded-full bg-[radial-gradient(68.54%_68.72%_at_55.02%_31.46%,hsla(0,0%,85%,.08)_0,hsla(0,0%,55%,.02)_50%,hsla(0,0%,45%,0)_80%)]" />
-                    <div className="h-[80rem] absolute left-0 top-0 w-56 -rotate-45 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.06)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)] [translate:5%_-50%]" />
-                    <div className="h-[80rem] -translate-y-[350px] absolute left-0 top-0 w-56 -rotate-45 bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.04)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)]" />
+                    className="z-2 absolute inset-0 pointer-events-none isolate opacity-50 contain-strict hidden lg:block overflow-hidden">
+                    <div className="w-140 h-320 -translate-y-87.5 absolute left-0 top-0 -rotate-45 rounded-full bg-[radial-gradient(68.54%_68.72%_at_55.02%_31.46%,hsla(0,0%,85%,.08)_0,hsla(0,0%,55%,.02)_50%,hsla(0,0%,45%,0)_80%)]" />
+                    <div className="h-320 absolute left-0 top-0 w-56 -rotate-45 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.06)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)] [translate:5%_-50%]" />
+                    <div className="h-320 -translate-y-87.5 absolute left-0 top-0 w-56 -rotate-45 bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.04)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)]" />
                 </div>
                 <section>
                     <div className="relative pt-28 sm:pt-32 md:pt-40 lg:pt-44">
                         <div aria-hidden className="absolute inset-0 -z-10 size-full [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--background)_75%)]" />
                         {/* Blurred lights of the brand color that drift slowly behind the hero (see globals.css). */}
-                        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[44rem] overflow-hidden">
-                            <div className="hero-light hero-light-a bg-primary/20 absolute -top-24 left-[8%] size-[34rem] rounded-full blur-3xl" />
-                            <div className="hero-light hero-light-b absolute top-10 right-[4%] size-[30rem] rounded-full bg-sky-400/15 blur-3xl" />
-                            <div className="hero-light hero-light-c bg-primary/15 absolute top-56 left-[38%] size-[26rem] rounded-full blur-3xl" />
+                        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-176 overflow-hidden">
+                            <div className="hero-light hero-light-a bg-primary/20 absolute -top-24 left-[8%] size-136 rounded-full blur-3xl" />
+                            <div className="hero-light hero-light-b absolute top-10 right-[4%] size-120 rounded-full bg-sky-400/15 blur-3xl" />
+                            <div className="hero-light hero-light-c bg-primary/15 absolute top-56 left-[38%] size-104 rounded-full blur-3xl" />
                         </div>
                         <div className="mx-auto max-w-7xl px-4 sm:px-6">
                             {/*
@@ -320,7 +320,7 @@ const PortfolioCarousel = ({ portfolioProjects }: { portfolioProjects: Array<{ i
         return (
             <>
                 <Image
-                    className="bg-background aspect-[16/9] relative hidden rounded-2xl dark:block"
+                    className="bg-background aspect-video relative hidden rounded-2xl dark:block"
                     src="https://tailark.com//_next/image?url=%2Fmail2.png&w=3840&q=75"
                     alt="app screen"
                     width={1280}
@@ -328,7 +328,7 @@ const PortfolioCarousel = ({ portfolioProjects }: { portfolioProjects: Array<{ i
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1280px"
                 />
                 <Image
-                    className="z-2 border-border/25 aspect-[16/9] relative rounded-2xl border dark:hidden"
+                    className="z-2 border-border/25 aspect-video relative rounded-2xl border dark:hidden"
                     src="https://tailark.com/_next/image?url=%2Fmail2-light.png&w=3840&q=75"
                     alt="app screen"
                     width={1280}
@@ -340,7 +340,7 @@ const PortfolioCarousel = ({ portfolioProjects }: { portfolioProjects: Array<{ i
     }
 
     return (
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
+        <div className="relative aspect-video overflow-hidden rounded-2xl">
             {images.map((image, index) => {
                 const isActive = index === currentIndex
 

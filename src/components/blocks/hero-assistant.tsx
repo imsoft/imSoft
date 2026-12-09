@@ -377,7 +377,7 @@ export function HeroAssistant({ lang }: { lang: string }) {
           aria-hidden
           onClick={collapse}
           style={{ transitionDuration: `${RESIZE_MS}ms` }}
-          className={cn('bg-background/80 fixed inset-0 z-[60] backdrop-blur-md transition-opacity', lit ? 'opacity-100' : 'opacity-0')}
+          className={cn('bg-background/80 fixed inset-0 z-60 backdrop-blur-md transition-opacity', lit ? 'opacity-100' : 'opacity-0')}
         />
       )}
 
@@ -389,7 +389,7 @@ export function HeroAssistant({ lang }: { lang: string }) {
         style={box ? panelStyle(box) : undefined}
         className={cn(
           'relative',
-          expanded && 'fixed z-[61] flex flex-col',
+          expanded && 'fixed z-61 flex flex-col',
           // Settled as a dialog, CSS places it, so it follows the window if it is resized.
           expanded && !box && 'inset-2 mx-auto max-w-4xl sm:inset-5 lg:inset-y-8',
         )}>
