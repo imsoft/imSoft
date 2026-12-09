@@ -156,6 +156,11 @@ describe('quotes', () => {
     expect(op[3].summary).toBe('12 pagos de $1,992.30; $23,907.60 en total');
     // Below the installments minimum, or without installments, only transfer and card.
     expect(paymentOptions({ ...q, items: [{ name: 'x', quantity: 1, price: 5000 }] }).map((o) => o.key)).toEqual(['transfer', 'card']);
+    // Without bank transfer, the option and its discount disappear.
+    const noTransfer = { ...q, payment: { ...q.payment, offer_transfer: false } };
+    expect(paymentOptions(noTransfer).map((o) => o.key)).toEqual(['card', 'installments_6', 'installments_12']);
+    expect(paymentTermsText(noTransfer).some((l) => l.includes('descuento'))).toBe(false);
+    expect(paymentTermsText(noTransfer).at(-1)).toMatch(/^Con tarjeta mediante enlace de pago seguro/);
     // A valid plan shows up; an invalid one does not.
     expect(paymentOptions({ ...q, payment: { ...q.payment, plan: { months: 24, deposit_pct: 30, surcharge_pct: 40 } } }).at(-1)?.key).toBe('plan');
     expect(paymentOptions({ ...q, payment: { ...q.payment, plan: { months: 2, deposit_pct: 30, surcharge_pct: 40 } } }).some((o) => o.key === 'plan')).toBe(false);

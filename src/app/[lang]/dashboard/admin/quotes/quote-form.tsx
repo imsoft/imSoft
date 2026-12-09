@@ -13,7 +13,7 @@ import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { Trash2, Plus } from 'lucide-react'
 import { DEFAULT_TERMS } from '@/config/issuer'
-import { MAX_RECOMMENDED_DISCOUNT_PCT, DEFAULT_PLAN, PROMOTIONS, transferDiscountPct, validateDiscount, planAmounts, monthlyPaymentCount, validatePlan, monthlyPaymentsText, totalWithInstallments, type MonthlyPlan, validateFeatures, dateAfterDays, generateToken, validateMilestones, itemsFromPrice, formatMoney, deliveryTerm, discountPct, projectPrice, nextNumber, quoteTotals, type Milestone, type QuoteDiscount, type QuoteTerms } from '@/lib/quotes'
+import { MAX_RECOMMENDED_DISCOUNT_PCT, DEFAULT_PLAN, PROMOTIONS, transferDiscountPct, offersTransfer, validateDiscount, planAmounts, monthlyPaymentCount, validatePlan, monthlyPaymentsText, totalWithInstallments, type MonthlyPlan, validateFeatures, dateAfterDays, generateToken, validateMilestones, itemsFromPrice, formatMoney, deliveryTerm, discountPct, projectPrice, nextNumber, quoteTotals, type Milestone, type QuoteDiscount, type QuoteTerms } from '@/lib/quotes'
 import type { Quote } from '@/types/quotes'
 import { retainerText, type AssistOutput, type Priority } from '@/lib/quote-assist'
 import { Badge } from '@/components/ui/badge'
@@ -54,6 +54,7 @@ export function QuoteForm({ lang, quote }: { lang: string; quote?: Quote }) {
   const [milestones, setMilestones] = useState<Milestone[]>(quote?.payment?.milestones ?? DEFAULT_TERMS.milestones.map((h) => ({ ...h })))
   const [cardInstallments, setCardInstallments] = useState(quote?.payment?.card_installments ?? DEFAULT_TERMS.card_installments)
   const [transferDiscount, setTransferDiscount] = useState<number>(quote?.payment ? transferDiscountPct(quote.payment) : transferDiscountPct({}))
+  const [offerTransfer, setOfferTransfer] = useState(quote?.payment ? offersTransfer(quote.payment) : true)
   const [plan, setPlan] = useState<MonthlyPlan | null>(quote?.payment?.plan ?? null)
   const [terms, setTerms] = useState<QuoteTerms>(quote?.terms ?? {
     warranty_days: DEFAULT_TERMS.warranty_days,
@@ -174,7 +175,7 @@ export function QuoteForm({ lang, quote }: { lang: string; quote?: Quote }) {
       currency: 'MXN',
       apply_iva: applyIva,
       discount: hasDiscount ? { reason: discount.reason.trim(), type: discount.type, value: Number(discount.value) } : null,
-      payment: { milestones: milestones.map((h) => ({ label: h.label.trim(), pct: Number(h.pct), ...(monthlyPaymentCount(h) > 1 ? { monthly_payments: monthlyPaymentCount(h) } : {}) })), card_installments: cardInstallments, transfer_discount_pct: transferDiscount, plan },
+      payment: { milestones: milestones.map((h) => ({ label: h.label.trim(), pct: Number(h.pct), ...(monthlyPaymentCount(h) > 1 ? { monthly_payments: monthlyPaymentCount(h) } : {}) })), card_installments: cardInstallments, transfer_discount_pct: transferDiscount, ...(offerTransfer ? {} : { offer_transfer: false }), plan },
       terms: { ...terms, warranty_days: Number(terms.warranty_days), daily_penalty: Number(terms.daily_penalty), delivery_weeks: term.weeks, deadline: terms.deadline || term.deadline },
       notes: notes.trim() || null,
       valid_until: validUntil,
@@ -354,6 +355,13 @@ export function QuoteForm({ lang, quote }: { lang: string; quote?: Quote }) {
             </div>
             <div className="flex items-center justify-between gap-3">
               <div>
+                <Label htmlFor="q-offer-transfer">{es ? 'Ofrecer pago por transferencia' : 'Offer bank transfer'}</Label>
+                <p className="text-xs text-muted-foreground">{es ? 'Apagado, la cotización solo muestra el pago con tarjeta.' : 'When off, the quote only shows card payment.'}</p>
+              </div>
+              <Switch id="q-offer-transfer" className={sw} checked={offerTransfer} onCheckedChange={setOfferTransfer} />
+            </div>
+            <div className={`flex items-center justify-between gap-3 ${offerTransfer ? '' : 'hidden'}`}>
+              <div>
                 <Label htmlFor="q-transfer-discount">{es ? 'Descuento por transferencia' : 'Bank-transfer discount'}</Label>
                 <p className="text-xs text-muted-foreground">{es ? 'El precio de lista ya trae la comisión de tarjeta; por transferencia se descuenta. 0 para no ofrecerlo.' : 'List price already includes the card fee; bank transfers get it back. 0 to disable.'}</p>
               </div>
@@ -424,7 +432,7 @@ export function QuoteForm({ lang, quote }: { lang: string; quote?: Quote }) {
           })}
           <div className="border-t pt-2 space-y-1 text-xs text-muted-foreground">
             <p className="font-medium text-foreground">{es ? 'Lo que ve el cliente' : 'What the client sees'}</p>
-            {transferDiscount > 0 && <div className="flex justify-between"><span>{es ? `Transferencia (−${transferDiscount} %)` : `Bank transfer (−${transferDiscount} %)`}</span><span className="font-mono tabular-nums">{formatMoney(t.total * (1 - transferDiscount / 100))}</span></div>}
+            {offerTransfer && transferDiscount > 0 && <div className="flex justify-between"><span>{es ? `Transferencia (−${transferDiscount} %)` : `Bank transfer (−${transferDiscount} %)`}</span><span className="font-mono tabular-nums">{formatMoney(t.total * (1 - transferDiscount / 100))}</span></div>}
             <div className="flex justify-between"><span>{es ? 'Tarjeta, una exhibición' : 'Card, one payment'}</span><span className="font-mono tabular-nums">{formatMoney(t.total)}</span></div>
             {cardInstallments && <div className="flex justify-between"><span>6 MSI</span><span className="font-mono tabular-nums">{formatMoney(totalWithInstallments(t.total, 6))}</span></div>}
             {cardInstallments && <div className="flex justify-between"><span>12 MSI</span><span className="font-mono tabular-nums">{formatMoney(totalWithInstallments(t.total, 12))}</span></div>}

@@ -42,6 +42,8 @@ export interface QuotePayment {
   card_installments: boolean;
   /** Bank-transfer discount (%). When missing, the one in src/config/pricing.ts. */
   transfer_discount_pct?: number;
+  /** False hides bank transfer as a payment option (and its discount). Missing = offered. */
+  offer_transfer?: boolean;
   /** Monthly plan offered; null or missing = not offered. */
   plan?: MonthlyPlan | null;
 }
@@ -64,7 +66,12 @@ export function validatePlan(plan: MonthlyPlan | null | undefined): string | nul
   return null;
 }
 
-export function transferDiscountPct(p: Pick<QuotePayment, 'transfer_discount_pct'>): number {
+export function offersTransfer(p: Pick<QuotePayment, 'offer_transfer'>): boolean {
+  return p.offer_transfer !== false;
+}
+
+export function transferDiscountPct(p: Pick<QuotePayment, 'transfer_discount_pct' | 'offer_transfer'>): number {
+  if (!offersTransfer(p)) return 0;
   const v = Number(p.transfer_discount_pct);
   return Number.isFinite(v) && v >= 0 && v <= 20 ? v : TRANSFER_DISCOUNT_PCT;
 }
@@ -93,7 +100,7 @@ export function paymentOptions(q: Pick<QuoteLike, 'items' | 'apply_iva' | 'payme
   const discountPct = transferDiscountPct(q.payment);
   const out: PaymentOption[] = [];
   const transferTotal = round2(total * (1 - discountPct / 100));
-  out.push({ key: 'transfer', title: 'Transferencia bancaria', total: transferTotal, summary: discountPct > 0 ? `${discountPct} % de descuento: ${formatMoney(transferTotal, c)} en total` : `${formatMoney(total, c)} en total` });
+  if (offersTransfer(q.payment)) out.push({ key: 'transfer', title: 'Transferencia bancaria', total: transferTotal, summary: discountPct > 0 ? `${discountPct} % de descuento: ${formatMoney(transferTotal, c)} en total` : `${formatMoney(total, c)} en total` });
   out.push({ key: 'card', title: 'Tarjeta en una sola exhibición', total, summary: `${formatMoney(total, c)} en total, por enlace de pago seguro` });
   if (q.payment.card_installments && c === 'MXN' && total >= INSTALLMENTS_MIN_MXN) {
     for (const m of [6, 12] as const) {
@@ -363,7 +370,7 @@ export function paymentTermsText(q: Pick<QuoteLike, 'items' | 'apply_iva' | 'pay
     const { deposit, planTotal, monthlyFee } = planAmounts(total, q.payment.plan);
     lines.push(`Plan mensual a ${q.payment.plan.months} meses: anticipo de ${formatMoney(deposit, q.currency)} y ${q.payment.plan.months} mensualidades de ${formatMoney(monthlyFee, q.currency)} (${formatMoney(planTotal, q.currency)} en total), con hosting y soporte incluidos; el sistema opera en infraestructura de imSoft y el código se transfiere al cubrir la última mensualidad.`);
   }
-  lines.push(`Por transferencia bancaria o con tarjeta mediante enlace de pago seguro (Stripe). Se emite CFDI por cada pago; dudas de facturación a ${ISSUER.billingEmail}.`);
+  lines.push(`${offersTransfer(q.payment) ? 'Por transferencia bancaria o con tarjeta' : 'Con tarjeta'} mediante enlace de pago seguro (Stripe). Se emite CFDI por cada pago; dudas de facturación a ${ISSUER.billingEmail}.`);
   return lines;
 }
 
