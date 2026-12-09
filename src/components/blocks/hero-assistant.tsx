@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
-import { ArrowUp, Maximize2, Minimize2 } from 'lucide-react'
+import { ArrowUp, Maximize2, Minimize2, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ASSISTANT_EVENT } from '@/lib/cta-events'
@@ -27,6 +27,9 @@ const COPY: Record<
     person: string
     personLink: string
     disclaimer: string
+    /** Small link under the latest reply, and the message WhatsApp opens with. */
+    whatsappReply: string
+    whatsappText: string
   }
 > = {
   es: {
@@ -57,6 +60,8 @@ const COPY: Record<
     person: '¿Prefieres hablar con una persona?',
     personLink: 'Habla con un asesor por WhatsApp',
     disclaimer: 'El asistente puede equivocarse: el precio final es el de tu cotización.',
+    whatsappReply: 'Seguir por WhatsApp con un asesor',
+    whatsappText: 'Hola, vengo del asistente de imsoft.io y quiero más información.',
   },
   en: {
     starters: [
@@ -85,6 +90,8 @@ const COPY: Record<
     person: 'Would you rather talk to a person?',
     personLink: 'Chat with an advisor on WhatsApp',
     disclaimer: 'The assistant can make mistakes: the final price is the one in your quote.',
+    whatsappReply: 'Continue on WhatsApp with an advisor',
+    whatsappText: 'Hi, I come from the assistant on imsoft.io and would like more information.',
   },
 }
 
@@ -428,7 +435,7 @@ export function HeroAssistant({ lang }: { lang: string }) {
                 aria-live="polite"
                 className={cn('space-y-3 overflow-y-auto px-4 pt-4 sm:px-5 sm:pt-5', expanded ? 'min-h-0 flex-1' : 'max-h-[min(24rem,55svh)]')}>
                 {messages.map((m, i) => (
-                  <div key={i} className={cn('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
+                  <div key={i} className={cn('flex flex-col', m.role === 'user' ? 'items-end' : 'items-start')}>
                     <div
                       className={cn(
                         'rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap',
@@ -437,6 +444,17 @@ export function HeroAssistant({ lang }: { lang: string }) {
                       )}>
                       {m.content ? <Reply text={m.content} /> : <span className="text-muted-foreground animate-pulse">{copy.typing}</span>}
                     </div>
+                    {/* The way to a person, right under the latest reply: few visitors read the note below the chat. */}
+                    {m.role === 'assistant' && i === messages.length - 1 && !pending && m.content && !m.content.includes('wa.me/') && (
+                      <a
+                        href={`${WHATSAPP_URL}?text=${encodeURIComponent(copy.whatsappText)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground mt-1.5 ml-1 inline-flex items-center gap-1.5 text-xs font-medium underline-offset-4 hover:underline">
+                        <MessageCircle className="size-3.5" aria-hidden />
+                        {copy.whatsappReply}
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
