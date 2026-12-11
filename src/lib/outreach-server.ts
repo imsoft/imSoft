@@ -147,9 +147,8 @@ export async function createDraftForContact(db: SupabaseClient, contactId: strin
     const first = (previous ?? []).find((r) => r.step === 1) ?? (previous ?? [])[0]
     const hook = hookFromNotes(first?.hook as string | null) ?? hookFromNotes(c.notes) ?? (await hookWithAI(c as MinContact))
     const r = renderOutreach(status.nextStep, { name: firstNameOf(c), company: c.company ?? '', hook, segment: segmentOf(c.tags) })
-    const { data, error } = await db.from('outreach_emails').insert({ contact_id: c.id, step: status.nextStep, status: 'draft', campaign: first?.campaign ?? segmentOf(c.tags), hook, subject: r.subject, html: r.html, text: r.text, scheduled_for: localToday() }).select('id').single()
-    if (error) throw new Error(error.message)
-    return { id: data.id as string, existing: false, followUp: status.nextStep - 1, early: status.dueOn > localToday() ? status.dueOn : null }
+    const id = await saveDraft(db, previous ?? [], { contact_id: c.id, step: status.nextStep, status: 'draft', campaign: first?.campaign ?? segmentOf(c.tags), hook, subject: r.subject, html: r.html, text: r.text, scheduled_for: localToday() })
+    return { id, existing: false, followUp: status.nextStep - 1, early: status.dueOn > localToday() ? status.dueOn : null }
   }
   const { data: c } = await db.from('contacts').select(CONTACT_COLUMNS).eq('id', contactId).maybeSingle()
   if (!c) throw new Error('Contacto no encontrado')
@@ -158,9 +157,25 @@ export async function createDraftForContact(db: SupabaseClient, contactId: strin
   if (await discardIfUndeliverable(db, c as MinContact)) throw new Error(isNonSalesMailbox(c.email) ? `${c.email} es un buzón de privacidad, facturación, RH o legal, no de ventas. Lo marqué como correo inválido; escríbele por redes si tiene.` : `El dominio de ${c.email} no existe o no recibe correo. Lo marqué como correo inválido; escríbele por redes si tiene.`)
   const hook = hookFromNotes(c.notes) ?? (await hookWithAI(c as MinContact))
   const r = renderOutreach(1, { name: firstNameOf(c), company: c.company ?? '', hook, segment: segmentOf(c.tags) })
-  const { data, error } = await db.from('outreach_emails').insert({ contact_id: c.id, step: 1, status: 'draft', campaign: segmentOf(c.tags), hook, subject: r.subject, html: r.html, text: r.text, scheduled_for: localToday() }).select('id').single()
+  const id = await saveDraft(db, previous ?? [], { contact_id: c.id, step: 1, status: 'draft', campaign: segmentOf(c.tags), hook, subject: r.subject, html: r.html, text: r.text, scheduled_for: localToday() })
+  return { id, existing: false }
+}
+
+/**
+ * Stores a draft for a contact and step. A draft skipped earlier still holds that pair
+ * (unique on contact_id + step), so asking again for the same step brings that row back
+ * with the new content instead of inserting a second one.
+ */
+async function saveDraft(db: SupabaseClient, previous: Array<{ id: string; step: number; status: string }>, fields: { contact_id: string; step: number } & Record<string, unknown>): Promise<string> {
+  const skipped = previous.find((r) => r.step === fields.step && r.status === 'skipped')
+  if (skipped) {
+    const { error } = await db.from('outreach_emails').update({ ...fields, updated_at: new Date().toISOString() }).eq('id', skipped.id)
+    if (error) throw new Error(error.message)
+    return skipped.id
+  }
+  const { data, error } = await db.from('outreach_emails').insert(fields).select('id').single()
   if (error) throw new Error(error.message)
-  return { id: data.id as string, existing: false }
+  return data.id as string
 }
 
 /** Sends a draft through Gmail, records it in the CRM and schedules the next step. */

@@ -127,9 +127,11 @@ describe('draft for a specific contact', () => {
   /** Minimal Supabase: the contact's previous emails, the contact and the draft insert. */
   function db(previous: Array<Record<string, unknown>>) {
     const inserts: Array<Record<string, unknown>> = []
+    const updates: Array<Record<string, unknown>> = []
     const from = (table: string) => {
       const q: Record<string, unknown> = {
         select: () => q,
+        update: (v: Record<string, unknown>) => { updates.push(v); return q },
         eq: () => q,
         order: () => q,
         maybeSingle: async () => ({ data: table === 'contacts' ? { id: 'c1', first_name: 'Laura', email: 'laura@x.mx', company: 'Ferretería X', notes: null, tags: ['hardware-stores'] } : null }),
@@ -138,7 +140,7 @@ describe('draft for a specific contact', () => {
       }
       return q
     }
-    return { db: { from } as never, inserts }
+    return { db: { from } as never, inserts, updates }
   }
   const sent = { id: 'e1', step: 1, status: 'sent', sent_at: '2026-09-24T19:14:00Z', hook: 'Las cotizaciones se arman a mano.', campaign: 'hardware-stores' }
 
@@ -160,5 +162,13 @@ describe('draft for a specific contact', () => {
     expect(await createDraftForContact(db([sent, { id: 'e2', step: 2, status: 'draft', sent_at: null }]).db, 'c1', { followUp: true })).toEqual({ id: 'e2', existing: true })
     await expect(createDraftForContact(db([{ ...sent, status: 'replied' }]).db, 'c1', { followUp: true })).rejects.toThrow('ya respondió')
     await expect(createDraftForContact(db([{ ...sent, status: 'closed' }]).db, 'c1', { followUp: true })).rejects.toThrow('no hay más seguimientos')
+  })
+
+  it('a draft skipped earlier is brought back instead of inserting a second row for the same step', async () => {
+    const { db: d, inserts, updates } = db([sent, { id: 'e2', step: 2, status: 'skipped', sent_at: null }])
+    const r = await createDraftForContact(d, 'c1', { followUp: true })
+    expect(r).toMatchObject({ id: 'e2', existing: false, followUp: 1 })
+    expect(inserts).toEqual([])
+    expect(updates[0]).toMatchObject({ contact_id: 'c1', step: 2, status: 'draft' })
   })
 })
