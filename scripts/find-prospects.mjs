@@ -10,7 +10,7 @@
  * GOOGLE_PLACES_API_KEY.
  *
  * Usage:
- *   node --env-file=.env --experimental-strip-types scripts/find-prospects.mjs [--max 80] [--searches 15] [--industries jewelry,wholesale-market] [--dry-run]
+ *   node --env-file=.env --experimental-strip-types scripts/find-prospects.mjs [--max 80] [--searches 15] [--industries jewelry,wholesale-market] [--areas chapalita,belenes] [--dry-run]
  *   node --env-file=.env --experimental-strip-types scripts/find-prospects.mjs --market us [--max 80] [--dry-run]
  *
  * --market us runs the US pilot searches (usSearches in the JSON: Hispanic businesses in
@@ -20,8 +20,9 @@
  * it after the Mexican searches.
  *
  * --industries runs every search of those industries instead of today's slice (to try a
- * new industry without waiting for the rotation). The old flags --giros and --busquedas
- * still work.
+ * new industry without waiting for the rotation). --areas does the same for the searches of
+ * those areas (keys of MUNICIPALITIES) and can be combined with --industries. The old flags
+ * --giros and --busquedas still work.
  */
 import { readFileSync } from 'node:fs'
 import { createClient } from '@supabase/supabase-js'
@@ -51,8 +52,9 @@ const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABA
 const run = runNumber()
 const industriesArg = args.industries ?? args.giros
 const onlyIndustries = typeof industriesArg === 'string' ? industriesArg.split(',') : null
+const onlyAreas = typeof args.areas === 'string' ? args.areas.split(',') : null
 const usMarket = args.market === 'us'
-const searches = usMarket ? searchSlice(config.usSearches, run, Number(args.searches ?? args.busquedas) || 10) : onlyIndustries ? config.searches.filter((s) => onlyIndustries.includes(s.industry)) : searchSlice(config.searches, run, SEARCHES_PER_RUN)
+const searches = usMarket ? searchSlice(config.usSearches, run, Number(args.searches ?? args.busquedas) || 10) : onlyIndustries || onlyAreas ? config.searches.filter((s) => (!onlyIndustries || onlyIndustries.includes(s.industry)) && (!onlyAreas || onlyAreas.includes(s.municipality))) : searchSlice(config.searches, run, SEARCHES_PER_RUN)
 console.log(usMarket ? `Piloto EE. UU., corrida ${run}: ${searches.length} busquedas de ${config.usSearches.length}` : `Corrida ${run}: ${searches.length} busquedas de ${config.searches.length}${onlyIndustries ? ` (solo ${onlyIndustries.join(', ')})` : ''}`)
 
 const today = new Date().toISOString().slice(0, 10)

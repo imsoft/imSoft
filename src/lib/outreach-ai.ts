@@ -117,6 +117,8 @@ export function openerPrompt(i: OpenerInput): string {
       ? 'como llevan el inventario de autos y el seguimiento a los interesados que les escriben por Marketplace, WhatsApp o su pagina'
       : (i.segment ?? '').startsWith('academies')
       ? 'como llevan inscripciones, pagos mensuales y alumnos que dejan de venir'
+      : (i.segment ?? '').startsWith('manufacturing')
+      ? 'como arman las cotizaciones y como siguen los pedidos de sus clientes (Excel, correo, sistema viejo)'
       : 'el proceso que probablemente llevan a mano o en Excel (agenda y confirmaciones, cotizaciones, seguimiento de pedidos, avance de obra, prospectos)';
   return `Escribes el primer mensaje de WhatsApp o Instagram que imSoft (software a la medida, Guadalajara) le manda en frío a un negocio local. El mensaje NO vende: abre conversación. Después de tu texto se agrega, en otra línea, "Soy Brandon, de imSoft; hacemos …", así que no te presentes ni menciones imSoft.
 
@@ -151,6 +153,7 @@ export function defaultQuestion(segment?: string | null, offer?: 'app' | 'store'
   if (g.startsWith('bakeries-florists')) return '¿Los pedidos con fecha de entrega les llegan por WhatsApp o ya tienen tienda en línea?';
   if (g.startsWith('used-cars')) return '¿El seguimiento a los interesados lo lleva cada vendedor por su cuenta o ya tienen un sistema?';
   if (g.startsWith('academies')) return '¿Las inscripciones y los pagos de cada mes los llevan en Excel o ya tienen un sistema?';
+  if (g.startsWith('manufacturing')) return '¿Las cotizaciones y el seguimiento de pedidos los llevan en Excel o ya tienen un sistema?';
   return '¿Lo que llevan a mano o en Excel hoy, ya tienen algo que lo ordene o siguen así?';
 }
 

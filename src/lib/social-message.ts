@@ -101,7 +101,7 @@ export type Offer = 'app' | 'store'
  * those with an email template, so the introduction for gyms or agro never reached the
  * message: the segment for social is taken from here (2026-10-27).
  */
-const INDUSTRIES_WITH_PITCH = ['logistics', 'fitness', 'wholesale-market', 'agro', 'jewelry', 'dental', 'health', 'hardware-stores', 'restaurants', 'automotive', 'real-estate', 'construction', 'schools', 'law-firms', 'accounting', 'ecommerce', 'corporate', 'food-distributors', 'furniture', 'equipment-rental', 'bakeries-florists', 'used-cars', 'academies']
+const INDUSTRIES_WITH_PITCH = ['logistics', 'fitness', 'wholesale-market', 'agro', 'jewelry', 'dental', 'health', 'hardware-stores', 'restaurants', 'automotive', 'real-estate', 'construction', 'schools', 'law-firms', 'accounting', 'ecommerce', 'corporate', 'food-distributors', 'furniture', 'equipment-rental', 'bakeries-florists', 'used-cars', 'academies', 'manufacturing']
 
 export function socialIndustry(tags: string[] | null | undefined): string | null {
   const lower = (tags ?? []).map((t) => t.toLowerCase())
@@ -133,6 +133,7 @@ export function whatWeDo(segment?: string | null, offer?: Offer | null): string 
   if (g.startsWith('bakeries-florists')) return 'tiendas en línea con agenda de entregas para pastelerías y florerías'
   if (g.startsWith('used-cars')) return 'software para agencias de seminuevos'
   if (g.startsWith('academies')) return 'software para escuelas de idiomas y academias'
+  if (g.startsWith('manufacturing')) return 'software para fabricantes y proveedores industriales'
   return 'software a la medida para negocios'
 }
 

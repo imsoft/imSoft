@@ -21,6 +21,14 @@ export const MUNICIPALITIES: Record<string, { name: string; lat: number; lng: nu
   // Premium zones (2026-11-09): searching around them brings businesses with budget for a custom project.
   providencia: { name: 'Providencia, Americana y Chapultepec', lat: 20.6845, lng: -103.3800, radius: 3500 },
   'puerta-de-hierro': { name: 'Puerta de Hierro, Andares y Valle Real', lat: 20.7115, lng: -103.4155, radius: 3500 },
+  // More premium zones and industrial corridors (2026-12-11): municipality-wide searches return the
+  // same 20 businesses every run, and the clients that pay for custom software sit in these areas.
+  chapalita: { name: 'Chapalita y Ciudad del Sol', lat: 20.6655, lng: -103.4020, radius: 3000 },
+  'country-club': { name: 'Country Club y Colinas de San Javier', lat: 20.7020, lng: -103.3850, radius: 3000 },
+  'vallarta-minerva': { name: 'Arcos Vallarta, Minerva y Vallarta Norte', lat: 20.6745, lng: -103.3890, radius: 2500 },
+  'zona-industrial': { name: 'Zona Industrial de Guadalajara', lat: 20.6400, lng: -103.3550, radius: 3000 },
+  'el-salto-industrial': { name: 'corredor industrial de El Salto', lat: 20.5600, lng: -103.2850, radius: 6000 },
+  belenes: { name: 'Belenes y Periférico Norte, Zapopan', lat: 20.7400, lng: -103.3800, radius: 4000 },
   // Los Altos: national capital of eggs and pork; 80 km away, but its farms and packers aren't in the metro area.
   tepatitlan: { name: 'Tepatitlán de Morelos', lat: 20.8167, lng: -102.7667, radius: 25000 },
   // US pilot (2026-11-10): Hispanic businesses, many with owners from Jalisco. Centered on
@@ -71,6 +79,8 @@ export const INDUSTRIES: { key: string; name: string; query: string; segment: st
   { key: 'florists', name: 'Florerías con entrega', query: 'florería arreglos florales a domicilio', segment: 'bakeries-florists' },
   { key: 'used-cars', name: 'Agencias de seminuevos', query: 'agencia de autos seminuevos', segment: 'used-cars' },
   { key: 'academies', name: 'Escuelas de idiomas y academias', query: 'escuela de idiomas academia de inglés', segment: 'academies' },
+  // Added 2026-12-11: mid-size manufacturers and industrial suppliers, the profile of the clients that pay best.
+  { key: 'manufacturing', name: 'Fabricantes y proveedores industriales', query: 'fabricante industrial planta de manufactura proveedor industrial', segment: 'manufacturing' },
   // US pilot (2026-11-10): Hispanic businesses in Los Angeles and Chicago, by email only.
   // Bilingual queries because Places lists them in either language.
   { key: 'us-bakeries', name: 'EE. UU.: panaderías mexicanas', query: 'panadería mexicana mexican bakery', segment: 'bakeries-florists' },

@@ -1,5 +1,5 @@
 {
-  "_comment": "Searches run by scripts/find-prospects.mjs (industry from src/lib/places.ts x municipality). Runs on Mondays, Wednesdays and Fridays; each run takes a different slice of the list (see searchSlice). 2026-11-09: health, dental and aesthetic-clinics paused; six industries added, with searches in premium zones (providencia, puerta-de-hierro).",
+  "_comment": "Searches run by scripts/find-prospects.mjs (industry from src/lib/places.ts x municipality). Runs on Mondays, Wednesdays and Fridays; each run takes a different slice of the list (see searchSlice). 2026-11-09: health, dental and aesthetic-clinics paused; six industries added, with searches in premium zones (providencia, puerta-de-hierro). 2026-12-11: zone searches added (chapalita, country-club, vallarta-minerva, zona-industrial, el-salto-industrial, belenes) with the industries that bring email, plus manufacturing.",
   "_commentUs": "US pilot (2026-11-10): run with --market us (the workflow does it after the Mexican searches), a slice per run. Hispanic businesses in Los Angeles, Chicago and nearby areas, email only.",
   "searches": [
     {
@@ -385,6 +385,214 @@
     {
       "industry": "academies",
       "municipality": "puerta-de-hierro"
+    },
+    {
+      "industry": "law-firms",
+      "municipality": "providencia"
+    },
+    {
+      "industry": "accounting",
+      "municipality": "providencia"
+    },
+    {
+      "industry": "construction",
+      "municipality": "providencia"
+    },
+    {
+      "industry": "real-estate",
+      "municipality": "providencia"
+    },
+    {
+      "industry": "schools",
+      "municipality": "providencia"
+    },
+    {
+      "industry": "logistics",
+      "municipality": "providencia"
+    },
+    {
+      "industry": "law-firms",
+      "municipality": "puerta-de-hierro"
+    },
+    {
+      "industry": "accounting",
+      "municipality": "puerta-de-hierro"
+    },
+    {
+      "industry": "construction",
+      "municipality": "puerta-de-hierro"
+    },
+    {
+      "industry": "real-estate",
+      "municipality": "puerta-de-hierro"
+    },
+    {
+      "industry": "schools",
+      "municipality": "puerta-de-hierro"
+    },
+    {
+      "industry": "logistics",
+      "municipality": "puerta-de-hierro"
+    },
+    {
+      "industry": "law-firms",
+      "municipality": "chapalita"
+    },
+    {
+      "industry": "accounting",
+      "municipality": "chapalita"
+    },
+    {
+      "industry": "construction",
+      "municipality": "chapalita"
+    },
+    {
+      "industry": "real-estate",
+      "municipality": "chapalita"
+    },
+    {
+      "industry": "schools",
+      "municipality": "chapalita"
+    },
+    {
+      "industry": "logistics",
+      "municipality": "chapalita"
+    },
+    {
+      "industry": "law-firms",
+      "municipality": "country-club"
+    },
+    {
+      "industry": "accounting",
+      "municipality": "country-club"
+    },
+    {
+      "industry": "construction",
+      "municipality": "country-club"
+    },
+    {
+      "industry": "real-estate",
+      "municipality": "country-club"
+    },
+    {
+      "industry": "schools",
+      "municipality": "country-club"
+    },
+    {
+      "industry": "logistics",
+      "municipality": "country-club"
+    },
+    {
+      "industry": "law-firms",
+      "municipality": "vallarta-minerva"
+    },
+    {
+      "industry": "accounting",
+      "municipality": "vallarta-minerva"
+    },
+    {
+      "industry": "construction",
+      "municipality": "vallarta-minerva"
+    },
+    {
+      "industry": "real-estate",
+      "municipality": "vallarta-minerva"
+    },
+    {
+      "industry": "schools",
+      "municipality": "vallarta-minerva"
+    },
+    {
+      "industry": "logistics",
+      "municipality": "vallarta-minerva"
+    },
+    {
+      "industry": "manufacturing",
+      "municipality": "zona-industrial"
+    },
+    {
+      "industry": "logistics",
+      "municipality": "zona-industrial"
+    },
+    {
+      "industry": "wholesalers",
+      "municipality": "zona-industrial"
+    },
+    {
+      "industry": "equipment-rental",
+      "municipality": "zona-industrial"
+    },
+    {
+      "industry": "hardware-stores",
+      "municipality": "zona-industrial"
+    },
+    {
+      "industry": "food-distributors",
+      "municipality": "zona-industrial"
+    },
+    {
+      "industry": "manufacturing",
+      "municipality": "el-salto-industrial"
+    },
+    {
+      "industry": "logistics",
+      "municipality": "el-salto-industrial"
+    },
+    {
+      "industry": "wholesalers",
+      "municipality": "el-salto-industrial"
+    },
+    {
+      "industry": "equipment-rental",
+      "municipality": "el-salto-industrial"
+    },
+    {
+      "industry": "hardware-stores",
+      "municipality": "el-salto-industrial"
+    },
+    {
+      "industry": "food-distributors",
+      "municipality": "el-salto-industrial"
+    },
+    {
+      "industry": "manufacturing",
+      "municipality": "belenes"
+    },
+    {
+      "industry": "logistics",
+      "municipality": "belenes"
+    },
+    {
+      "industry": "wholesalers",
+      "municipality": "belenes"
+    },
+    {
+      "industry": "equipment-rental",
+      "municipality": "belenes"
+    },
+    {
+      "industry": "hardware-stores",
+      "municipality": "belenes"
+    },
+    {
+      "industry": "food-distributors",
+      "municipality": "belenes"
+    },
+    {
+      "industry": "manufacturing",
+      "municipality": "guadalajara"
+    },
+    {
+      "industry": "manufacturing",
+      "municipality": "zapopan"
+    },
+    {
+      "industry": "manufacturing",
+      "municipality": "tlaquepaque"
+    },
+    {
+      "industry": "manufacturing",
+      "municipality": "tlajomulco"
     }
   ],
   "usSearches": [
