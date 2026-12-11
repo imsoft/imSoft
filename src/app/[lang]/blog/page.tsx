@@ -1,5 +1,6 @@
 export const revalidate = 60;
 
+import { canonicalBlogSlug } from '@/lib/blog-slugs';
 import { FooterSection } from "@/components/blocks/footer-section";
 import { HeroHeader } from "@/components/blocks/hero-section";
 import { getDictionary, hasLocale } from '../dictionaries';
@@ -140,7 +141,7 @@ export default async function BlogPage({ params, searchParams }: {
   // count and for the results page).
   const buildPostsQuery = ({ head = false }: { head?: boolean } = {}) => {
     let postsQuery = supabase.from('blog').select(
-      'id, title_es, title_en, title, excerpt_es, excerpt_en, excerpt, slug, image_url, category, created_at',
+      'id, title_es, title_en, title, excerpt_es, excerpt_en, excerpt, slug, slug_es, image_url, category, created_at',
       { count: 'exact', head }
     ).eq('published', true);
 
@@ -209,7 +210,7 @@ export default async function BlogPage({ params, searchParams }: {
       { year: 'numeric', month: 'long', day: 'numeric' }
     ),
     image: post.image_url || '/logos/logo-imsoft-blue.png',
-    slug: post.slug || post.id,
+    slug: canonicalBlogSlug(post, lang) || post.id,
     category: post.category as string | null,
   }));
 

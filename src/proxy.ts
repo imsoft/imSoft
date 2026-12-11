@@ -38,7 +38,7 @@ export async function proxy(request: NextRequest) {
   // request, so the page reads the new cookies instead of the expired ones.
   const createResponse = () => pathnameHasLocale
     ? NextResponse.next({ request })
-    : NextResponse.redirect(new URL(`/${getLocale(request)}${pathname}`, request.url))
+    : NextResponse.redirect(new URL(`/${getLocale(request)}${pathname === '/' ? '' : pathname}`, request.url))
   let response = createResponse()
 
   // Visitors without a session (bots, crawlers and almost every public visit) have

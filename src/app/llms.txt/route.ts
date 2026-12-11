@@ -16,7 +16,7 @@ export async function GET() {
     const [{ data: posts }, { data: portfolio }] = await Promise.all([
       supabase
         .from('blog')
-        .select('slug, title_es, title_en, excerpt_es, excerpt_en')
+        .select('slug, slug_es, title_es, title_en, excerpt_es, excerpt_en')
         .eq('published', true)
         .order('created_at', { ascending: false })
         .limit(50),
@@ -32,7 +32,7 @@ export async function GET() {
         .map((p) => {
           const title = p.title_es || p.title_en || ''
           const excerpt = p.excerpt_es || p.excerpt_en || ''
-          return `- [${title}](${SITE_URL}/es/blog/${p.slug})${excerpt ? `: ${excerpt}` : ''}`
+          return `- [${title}](${SITE_URL}/es/blog/${p.slug_es || p.slug})${excerpt ? `: ${excerpt}` : ''}`
         })
         .join('\n')
 

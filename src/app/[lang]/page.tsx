@@ -1,3 +1,4 @@
+import { canonicalBlogSlug } from '@/lib/blog-slugs';
 import { HeroSection } from "@/components/blocks/hero-section";
 import { ServicesSection } from "@/components/blocks/services-section";
 import { ProcessSection } from "@/components/blocks/process-section";
@@ -88,13 +89,13 @@ export default async function Home({ params }: {
         const adminSupabase = createAdminClient();
         return adminSupabase
           .from('blog')
-          .select('id, title_es, title_en, title, slug, excerpt_es, excerpt_en, excerpt, image_url, category, created_at')
+          .select('id, title_es, title_en, title, slug, slug_es, excerpt_es, excerpt_en, excerpt, image_url, category, created_at')
           .eq('published', true)
           .order('created_at', { ascending: false });
       } catch {
         return supabase
           .from('blog')
-          .select('id, title_es, title_en, title, slug, excerpt_es, excerpt_en, excerpt, image_url, category, created_at')
+          .select('id, title_es, title_en, title, slug, slug_es, excerpt_es, excerpt_en, excerpt, image_url, category, created_at')
           .eq('published', true)
           .order('created_at', { ascending: false });
       }
@@ -128,7 +129,7 @@ export default async function Home({ params }: {
     return {
       id: post.id,
       title: title,
-      slug: post.slug || post.id,
+      slug: canonicalBlogSlug(post, lang) || post.id,
     };
   });
 
@@ -138,7 +139,7 @@ export default async function Home({ params }: {
     title: lang === 'en'
       ? (post.title_en || post.title || '')
       : (post.title_es || post.title || ''),
-    slug: post.slug || post.id,
+    slug: canonicalBlogSlug(post, lang) || post.id,
     excerpt: lang === 'en'
       ? (post.excerpt_en || post.excerpt || undefined)
       : (post.excerpt_es || post.excerpt || undefined),
