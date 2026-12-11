@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { BLOG_SLUG_REDIRECTS } from "./src/config/blog-redirects";
+import { BLOG_SLUG_REDIRECTS, blogConsolidationRedirects } from "./src/config/blog-redirects";
 import { legacyRedirects } from "./src/config/legacy-redirects";
 import { blogSlugLanguageRedirects } from "./src/config/blog-language-redirects";
 
@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
       { source: '/:lang(es|en)/dashboard/admin/crm/prospeccion', destination: '/:lang/dashboard/admin/crm/prospecting', permanent: true },
       { source: '/:lang(es|en)/dashboard/admin/crm/buscar', destination: '/:lang/dashboard/admin/crm/search', permanent: true },
       { source: '/:lang(es|en)/dashboard/admin/simulador', destination: '/:lang/dashboard/admin/fee-simulator', permanent: true },
+      // December 2026 blog consolidation: both slugs of each unpublished post, in both
+      // languages. Before the language rules so it resolves in a single hop.
+      ...blogConsolidationRedirects(),
       // Slug del otro idioma -> slug del idioma pedido.
       ...(await blogSlugLanguageRedirects()),
       { source: '/:lang(es|en)/servicios', destination: '/:lang/services', permanent: true },
