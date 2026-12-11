@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOG_CONSOLIDATION_2026_12, BLOG_SLUG_REDIRECTS, blogConsolidationRedirects } from './blog-redirects';
+import { BLOG_CONSOLIDATION_2026_12, BLOG_SLUG_ES, BLOG_SLUG_REDIRECTS, blogConsolidationRedirects, blogSlugRedirects } from './blog-redirects';
 
 describe('blog consolidation redirects', () => {
   const retired = new Set(BLOG_CONSOLIDATION_2026_12.flatMap((r) => [r.fromEn, r.fromEs]));
@@ -24,5 +24,20 @@ describe('blog consolidation redirects', () => {
     for (const from of Object.keys(BLOG_SLUG_REDIRECTS)) {
       expect(retired.has(from)).toBe(false);
     }
+  });
+
+  it('sends the first consolidation straight to the Spanish slug under /es', () => {
+    const rules = blogSlugRedirects();
+    for (const [from, to] of Object.entries(BLOG_SLUG_REDIRECTS)) {
+      expect(BLOG_SLUG_ES[to]).toBeTruthy();
+      const es = rules.find((r) => r.source === `/es/blog/${from}`);
+      expect(es?.destination).toBe(`/es/blog/${BLOG_SLUG_ES[to]}`);
+      expect(rules.some((r) => r.source === `/es/blog/${BLOG_SLUG_ES[from]}`)).toBe(true);
+    }
+  });
+
+  it('has no duplicate source across both consolidations', () => {
+    const sources = [...blogSlugRedirects(), ...blogConsolidationRedirects()].map((r) => r.source);
+    expect(new Set(sources).size).toBe(sources.length);
   });
 });

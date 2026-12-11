@@ -91,6 +91,138 @@ export const BLOG_SLUG_REDIRECTS: Record<string, string> = {
 };
 
 /**
+ * Spanish slug of every post named in `BLOG_SLUG_REDIRECTS` (retired posts and targets).
+ *
+ * The first consolidation predates per-language slugs: its rules sent
+ * /es/blog/<retired> to /es/blog/<English target>, which then needed a second hop to
+ * the Spanish slug, and a retired post requested by its Spanish slug got a 404.
+ */
+export const BLOG_SLUG_ES: Record<string, string> = {
+  '5-common-mistakes-slowing-down-your-digital-transformation-in-2026':
+    '5-errores-comunes-frenan-transformacion-digital-2026',
+  '5-common-mistakes-when-building-an-online-store-and-how-to-avoid-them':
+    '5-errores-comunes-construir-tienda-online-como-evitarlos',
+  '5-common-mistakes-when-launching-your-online-store-that-cost-money':
+    '5-errores-comunes-lanzar-tienda-online-cuestan-dinero',
+  '5-common-web-development-mistakes-costing-your-business-thousands':
+    '5-errores-comunes-desarrollo-web-cuestan-miles-negocio',
+  '5-common-web-development-mistakes-that-cost-you-money':
+    '5-errores-comunes-desarrollar-sitio-web-cuestan-dinero',
+  '5-mistakes-costing-you-sales-in-your-online-store':
+    '5-errores-te-cuestan-ventas-tienda-online',
+  '5-mistakes-sabotaging-your-online-store-and-how-to-fix-them':
+    '5-errores-estan-saboteando-tienda-online-como-evitarlos',
+  '5-mistakes-that-destroy-your-online-store-and-how-to-fix-them':
+    '5-errores-arruinan-tienda-online-como-evitarlos',
+  '5-signs-your-business-needs-digital-transformation-now':
+    '5-senales-negocio-necesita-transformacion-digital-ya',
+  '5-tech-trends-that-will-transform-your-business-in-2026':
+    '5-tendencias-tech-transformaran-negocio-2026',
+  '5-tips-to-optimize-your-website-and-multiply-your-conversions':
+    '5-tips-optimizar-sitio-web-multiplicar-conversiones',
+  'complete-guide-how-to-create-a-profitable-online-store-from-scratch':
+    'guia-completa-como-crear-tienda-online-rentable-desde-cero',
+  'digital-transformation-for-smbs-where-to-start-in-2026':
+    'transformacion-digital-pymes-donde-empezar-2026-2',
+  'digital-transformation-for-smes-the-practical-guide-you-need-in-2026':
+    'transformacion-digital-pymes-guia-practica-necesitas-2026',
+  'digital-transformation-for-smes-where-to-start-in-2026':
+    'transformacion-digital-pymes-donde-empezar-2026',
+  'digital-transformation-how-to-modernize-your-business-in-2026':
+    'transformacion-digital-como-modernizar-negocio-2026',
+  'digital-transformation-the-key-for-your-smb-to-grow-in-2026':
+    'transformacion-digital-clave-pyme-crezca-2026',
+  'how-digital-transformation-increases-your-business-profits':
+    'como-transformacion-digital-aumenta-ganancias-negocio',
+  'how-digital-transformation-saves-smes-from-extinction':
+    'como-transformacion-digital-salva-pymes-extincion',
+  'how-to-automate-your-smb-the-practical-guide-for-2026':
+    'como-automatizar-pyme-guia-practica-2026',
+  'how-to-build-an-online-store-that-actually-sells-in-2026':
+    'como-crear-tienda-online-realmente-venda-2026',
+  'how-to-choose-the-best-platform-for-mobile-app-development-in-2026':
+    'como-elegir-mejor-plataforma-desarrollar-aplicacion-movil-2026',
+  'how-to-choose-the-right-technology-for-your-digital-project-in-2026':
+    'como-elegir-tecnologia-correcta-proyecto-digital-2026',
+  'how-to-choose-the-right-technology-for-your-startup-practical-guide-2026':
+    'como-elegir-tecnologia-correcta-startup-guia-practica-2026',
+  'how-to-create-an-online-store-in-2026-a-practical-guide-for-smbs':
+    'como-crear-tienda-online-2026-guia-practica-pymes-2',
+  'how-to-create-an-online-store-in-2026-practical-guide-for-smes':
+    'como-crear-tienda-online-2026-guia-practica-pymes',
+  'how-to-digitalize-your-sme-without-losing-control-of-your-business':
+    'como-digitalizar-pyme-sin-perder-control-negocio',
+  'how-to-rank-your-smb-on-google-without-spending-on-ads':
+    'como-posicionar-pyme-google-sin-gastar-publicidad',
+  'mobile-app-vs-web-which-one-to-choose-for-your-business-in-2026':
+    'app-movil-vs-web-cual-elegir-negocio-2026',
+  'modern-web-design-how-to-attract-clients-with-quality-digital-presence':
+    'diseno-web-moderno-como-atraer-clientes-presencia-digital-calidad',
+  'modern-web-design-how-to-convert-visitors-into-customers':
+    'diseno-web-moderno-como-convertir-visitantes-clientes',
+  'modern-web-design-how-to-convert-visitors-into-customers-1784128744839':
+    'diseno-web-moderno-como-convertir-visitantes-clientes-2',
+  'nextjs-in-2026-why-your-smb-must-modernize-its-website':
+    'next-js-2026-pyme-debe-modernizar-sitio-web',
+  'responsive-web-design-the-key-to-capturing-mobile-customers':
+    'diseno-web-responsive-clave-captar-clientes-movil',
+  'responsive-web-design-the-key-to-converting-visitors-into-customers':
+    'diseno-web-responsivo-clave-convertir-visitantes-clientes',
+  'responsive-web-design-the-key-to-selling-on-any-device':
+    'diseno-web-responsivo-clave-vender-cualquier-dispositivo',
+  'responsive-web-design-the-key-to-selling-on-every-device':
+    'diseno-web-responsivo-clave-vender-todos-dispositivos',
+  'seo-positioning-for-smes-how-to-dominate-google-without-expensive-agencies':
+    'posicionamiento-seo-pymes-como-dominar-google-sin-agencia-cara',
+  'software-trends-in-2026-what-you-need-to-know-for-your-business':
+    'tendencias-software-2026-debes-saber-negocio',
+  'the-5-tech-trends-that-will-transform-your-business-in-2026':
+    '5-tendencias-tecnologicas-transformaran-negocio-2026',
+  'the-5-tech-trends-that-will-transform-your-business-in-2026-1784385835167':
+    '5-tendencias-tecnologicas-transformaran-negocio-2026-2',
+  'the-5-tech-trends-that-will-transform-your-business-in-2026-1787149413318':
+    '5-tendencias-tecnologicas-transformaran-negocio-2026-3',
+  'the-software-trends-that-will-transform-your-business-in-2026':
+    'tendencias-software-transformaran-negocio-2026',
+  'the-tech-trends-that-will-transform-your-business-in-2026':
+    'tendencias-tech-van-transformar-negocio-2026',
+  'the-technology-trends-that-will-transform-businesses-in-2026':
+    'tendencias-tecnologicas-transformaran-negocios-2026',
+  'why-your-smb-needs-a-mobile-app-in-2026':
+    'pyme-necesita-aplicacion-movil-2026',
+  'why-your-smb-needs-a-mobile-app-in-2026-1781708631804':
+    'pyme-necesita-app-movil-2026',
+  'why-your-smb-needs-a-mobile-app-in-2026-1783093749788':
+    'pyme-necesita-app-movil-2026-2',
+  'why-your-smb-needs-a-professional-website-in-2026':
+    'pyme-necesita-sitio-web-profesional-2026',
+};
+
+/**
+ * Redirect rules for `BLOG_SLUG_REDIRECTS`: either slug of a retired post, under either
+ * language, lands on the target's slug for that language in a single hop.
+ * Explicit 301 instead of `permanent: true` (which emits 308): any crawler or audit
+ * tool understands it.
+ */
+export function blogSlugRedirects() {
+  return Object.entries(BLOG_SLUG_REDIRECTS).flatMap(([from, to]) => {
+    const fromEs = BLOG_SLUG_ES[from];
+    const toEs = BLOG_SLUG_ES[to] ?? to;
+    const rules = [
+      { source: `/en/blog/${from}`, destination: `/en/blog/${to}`, statusCode: 301 as const },
+      { source: `/es/blog/${from}`, destination: `/es/blog/${toEs}`, statusCode: 301 as const },
+    ];
+    if (fromEs && fromEs !== from) {
+      rules.push(
+        { source: `/es/blog/${fromEs}`, destination: `/es/blog/${toEs}`, statusCode: 301 as const },
+        { source: `/en/blog/${fromEs}`, destination: `/en/blog/${to}`, statusCode: 301 as const },
+      );
+    }
+    return rules;
+  });
+}
+
+/**
  * Second consolidation (December 2026).
  *
  * Four months after the first one the blog had 62 posts again, with up to 7 on the same

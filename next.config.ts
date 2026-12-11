@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { BLOG_SLUG_REDIRECTS, blogConsolidationRedirects } from "./src/config/blog-redirects";
+import { blogConsolidationRedirects, blogSlugRedirects } from "./src/config/blog-redirects";
 import { legacyRedirects } from "./src/config/legacy-redirects";
 import { blogSlugLanguageRedirects } from "./src/config/blog-language-redirects";
 
@@ -26,15 +26,8 @@ const nextConfig: NextConfig = {
       // /quote nunca existio: este redirect terminaba en 404. El cotizador es el
       // formulario de contacto.
       { source: '/:lang(es|en)/cotizador', destination: '/:lang/contact', permanent: true },
-      // Consolidacion del blog: los posts que canibalizaban a otro redirigen al que
-      // absorbe el tema, en ambos idiomas. Ver src/config/blog-redirects.ts.
-      // 301 explicito en vez de `permanent: true` (que emite 308): es una
-      // consolidacion de SEO y el 301 lo entiende cualquier rastreador o auditor.
-      ...Object.entries(BLOG_SLUG_REDIRECTS).map(([from, to]) => ({
-        source: `/:lang(es|en)/blog/${from}`,
-        destination: `/:lang/blog/${to}`,
-        statusCode: 301 as const,
-      })),
+      // August 2026 blog consolidation, one hop per language. See src/config/blog-redirects.ts.
+      ...blogSlugRedirects(),
     ];
   },
   images: {

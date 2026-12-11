@@ -314,7 +314,8 @@ export function BlogForm({ dict, lang, post }: BlogFormProps) {
       } else {
         const { data: inserted, error } = await supabase
           .from('blog')
-          .insert([data])
+          // The Spanish URL: without it the post is served under /es with its English slug.
+          .insert([{ ...data, slug_es: generateSlug(values.title_es) }])
           .select('id')
           .single()
 
