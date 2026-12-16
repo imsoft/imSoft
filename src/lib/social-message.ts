@@ -32,11 +32,12 @@ export const CHANNEL_MAX_LENGTH: Record<Channel, number> = {
 
 /**
  * First-contact messages per day and per network. They're conservative caps: WhatsApp and
- * Instagram restrict accounts that write to many strangers with similar texts.
+ * Instagram restrict accounts that write to many strangers with similar texts. WhatsApp went
+ * from 15 to 25 on 2026-12-15, after weeks at 15 without a warning from WhatsApp.
  */
 export const CHANNEL_DAILY_CAP: Record<Channel, number> = {
   instagram: 15,
-  whatsapp: 15,
+  whatsapp: 25,
   facebook: 15,
   linkedin: 15,
   tiktok: 10,
