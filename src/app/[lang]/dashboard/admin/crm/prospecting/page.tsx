@@ -4,6 +4,8 @@ import { CrmTabs } from '../crm-tabs'
 import { requireAdmin, serviceClient } from '@/lib/quotes/server'
 import { connectedAccount, gmailConfigured } from '@/lib/gmail/server'
 import { CONTACT_COLUMNS, campaignStatus, socialMessageCounts, socialQueueProspects, type MinContact } from '@/lib/outreach-server'
+import { pendingFollowUps } from '@/lib/follow-up-server'
+import { FollowUpList } from '@/components/crm/follow-up-list'
 import { Prospecting, type OutreachRow } from './prospecting'
 
 export const dynamic = 'force-dynamic'
@@ -17,7 +19,7 @@ export default async function AdminProspectingPage({ params }: { params: Promise
   const db = serviceClient()
   // Drafts are fetched apart from sent emails: with hundreds of emails awaiting a
   // reply, a single limit of 300 left today's drafts out.
-  const [gmail, campaign, social, { data: drafts }, { data: sent }, { count: uncontacted }, queue] = await Promise.all([
+  const [gmail, campaign, social, { data: drafts }, { data: sent }, { count: uncontacted }, queue, followUps] = await Promise.all([
     connectedAccount(auth.userId),
     campaignStatus(db),
     socialMessageCounts(db),
@@ -25,6 +27,7 @@ export default async function AdminProspectingPage({ params }: { params: Promise
     db.from('outreach_emails').select('*').in('status', ['sent', 'replied']).order('scheduled_for', { ascending: false }).order('step', { ascending: true }).limit(300),
     db.from('contacts').select('id', { count: 'exact', head: true }).eq('contact_type', 'prospect').eq('status', 'no_contact').not('email', 'is', null),
     socialQueueProspects(db),
+    pendingFollowUps(db),
   ])
   const all = [...(drafts ?? []), ...(sent ?? [])]
   const ids = [...new Set((all ?? []).map((f) => f.contact_id as string))]
@@ -49,6 +52,7 @@ export default async function AdminProspectingPage({ params }: { params: Promise
         </p>
       </div>
       <CrmTabs lang={lang} active="prospecting" />
+      <FollowUpList lang={lang} rows={followUps} today={campaign.today} />
       <Prospecting lang={lang} gmail={gmail} gmailConfigured={gmailConfigured()} campaign={campaign} social={social} rows={rows} uncontacted={uncontacted ?? 0} queue={queue} />
     </div>
   )

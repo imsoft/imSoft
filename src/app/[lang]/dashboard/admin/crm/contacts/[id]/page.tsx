@@ -12,6 +12,8 @@ import { ContactEmailsList } from '@/components/crm/contact-emails-list'
 import { contactName } from '@/lib/contact-name'
 import { PrepareEmailButton } from '@/components/crm/prepare-email-button'
 import { SocialMessageButton } from '@/components/crm/social-message-button'
+import { ScheduleFollowUpButton } from '@/components/crm/schedule-follow-up-button'
+import { isClosed } from '@/lib/follow-up-server'
 import { channelsOf } from '@/lib/social-message'
 import { isInvalidEmail } from '@/lib/invalid-email'
 import { serviceClient } from '@/lib/quotes/server'
@@ -163,6 +165,7 @@ export default async function ContactDetailPage({ params }: {
             </span>
           )}
           {channelsOf(contact).length > 0 && <SocialMessageButton contact={{ id, name: contactName(contact) || contact.company || '', social_links: contact.social_links, instagram_url: contact.instagram_url, phone: contact.phone }} lang={lang} />}
+          {!isClosed(contact) && <ScheduleFollowUpButton contactId={id} lang={lang} />}
           <Button asChild>
             <Link href={`/${lang}/dashboard/admin/crm/contacts/${id}/edit`}>
               <Edit className="mr-2 h-4 w-4" />
