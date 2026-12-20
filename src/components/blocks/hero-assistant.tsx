@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type K
 import { ArrowUp, Maximize2, Minimize2, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { BrandLoader, BrandLogo } from '@/components/brand/logo'
 import { ASSISTANT_EVENT } from '@/lib/cta-events'
 import { MAX_USER_CHARS, assistantLang, textParts, type AssistantLang, type ChatMessage } from '@/lib/site-assistant-text'
 
@@ -55,7 +56,7 @@ const COPY: Record<
     placeholderStarted: 'Escribe tu mensaje…',
     badge: 'Asistente de imSoft · IA',
     send: 'Enviar',
-    typing: 'Escribiendo…',
+    typing: 'Pensando…',
     failed: 'No pude responder en este momento.',
     person: '¿Prefieres hablar con una persona?',
     personLink: 'Habla con un asesor por WhatsApp',
@@ -85,7 +86,7 @@ const COPY: Record<
     placeholderStarted: 'Type your message…',
     badge: 'imSoft assistant · AI',
     send: 'Send',
-    typing: 'Typing…',
+    typing: 'Thinking…',
     failed: "I couldn't answer right now.",
     person: 'Would you rather talk to a person?',
     personLink: 'Chat with an advisor on WhatsApp',
@@ -429,13 +430,17 @@ export function HeroAssistant({ lang }: { lang: string }) {
                 className={cn('space-y-3 overflow-y-auto px-4 pt-4 sm:px-5 sm:pt-5', expanded ? 'min-h-0 flex-1' : 'max-h-[min(24rem,55svh)]')}>
                 {messages.map((m, i) => (
                   <div key={i} className={cn('flex flex-col', m.role === 'user' ? 'items-end' : 'items-start')}>
-                    <div
-                      className={cn(
-                        'rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap',
-                        expanded ? 'max-w-[88%] sm:max-w-[75%]' : 'max-w-[88%]',
-                        m.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-md' : 'bg-muted rounded-bl-md',
-                      )}>
-                      {m.content ? <Reply text={m.content} /> : <span className="text-muted-foreground animate-pulse">{copy.typing}</span>}
+                    <div className={cn('flex w-full items-end gap-2', m.role === 'user' ? 'justify-end' : 'justify-start')}>
+                      {/* The assistant's "profile picture": the seed, animated while it thinks. */}
+                      {m.role === 'assistant' && <AssistantAvatar thinking={!m.content} label={copy.typing} />}
+                      <div
+                        className={cn(
+                          'rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap',
+                          expanded ? 'max-w-[88%] sm:max-w-[75%]' : 'max-w-[88%]',
+                          m.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-md' : 'bg-muted rounded-bl-md',
+                        )}>
+                        {m.content ? <Reply text={m.content} /> : <span className="text-muted-foreground">{copy.typing}</span>}
+                      </div>
                     </div>
                     {/* The way to a person, right under the latest reply: few visitors read the note below the chat. */}
                     {m.role === 'assistant' && i === messages.length - 1 && !pending && m.content && !m.content.includes('wa.me/') && (
@@ -443,7 +448,7 @@ export function HeroAssistant({ lang }: { lang: string }) {
                         href={`${WHATSAPP_URL}?text=${encodeURIComponent(copy.whatsappText)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground mt-1.5 ml-1 inline-flex items-center gap-1.5 text-xs font-medium underline-offset-4 hover:underline">
+                        className="text-muted-foreground hover:text-foreground mt-1.5 ml-11 inline-flex items-center gap-1.5 text-xs font-medium underline-offset-4 hover:underline">
                         <MessageCircle className="size-3.5" aria-hidden />
                         {copy.whatsappReply}
                       </a>
@@ -511,5 +516,14 @@ export function HeroAssistant({ lang }: { lang: string }) {
         )}
       </div>
     </div>
+  )
+}
+
+/** Round avatar next to each reply: the brand seed, or the Malla C loader while the reply is on its way. */
+function AssistantAvatar({ thinking, label }: { thinking: boolean; label: string }) {
+  return (
+    <span className="bg-secondary ring-border inline-flex size-9 shrink-0 items-center justify-center rounded-full ring-1" aria-hidden={!thinking}>
+      {thinking ? <BrandLoader className="size-7" label={label} /> : <BrandLogo variant="symbol" className="size-5" title="imSoft" />}
+    </span>
   )
 }
