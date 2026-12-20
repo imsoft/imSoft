@@ -6,7 +6,7 @@ describe('isRemote', () => {
     expect(isRemote('https://wuttmqoohdsgbsdbanoj.supabase.co/storage/v1/object/public/blog-images/x.jpg')).toBe(true);
     expect(isRemote('http://images.unsplash.com/a')).toBe(true);
     expect(isRemote('//cdn.example.com/a.png')).toBe(true);
-    expect(isRemote('/logos/logo-imsoft-blue.png')).toBe(false);
+    expect(isRemote('/brand/horizontal-azul.svg')).toBe(false);
     expect(isRemote('data:image/png;base64,AAAA')).toBe(false);
   });
 });

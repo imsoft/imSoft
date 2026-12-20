@@ -39,7 +39,7 @@ describe('prospecting', () => {
     expect(e.text).not.toContain('33 2536 5558');
     expect(e.html).not.toContain('Brandon García');
     expect(e.html).not.toContain('{{');
-    expect(e.html).toContain('imsoft-isotipo-correo-v3.png');
+    expect(e.html).toContain('correo-horizontal-azul.png');
     expect(e.html).toContain(`<h1`);
     expect(e.html).not.toContain('<script');
     // Email design: WhatsApp button with a prefilled message and tables (Gmail/Outlook compatible)

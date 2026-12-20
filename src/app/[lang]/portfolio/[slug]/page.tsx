@@ -49,7 +49,7 @@ export async function generateMetadata({
     title,
     description,
     url: `${SITE_URL}/${lang}/portfolio/${slug}`,
-    image: data.image_url || `${SITE_URL}/logos/logo-imsoft-blue.png`,
+    image: data.image_url || `${SITE_URL}/brand/og-default.png`,
     type: 'website',
     tags: lang === 'es'
       ? ['portafolio', 'caso de éxito', 'proyecto', 'desarrollo de software']

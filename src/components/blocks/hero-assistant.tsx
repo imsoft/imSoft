@@ -400,16 +400,9 @@ export function HeroAssistant({ lang }: { lang: string }) {
           // Settled as a dialog, CSS places it, so it follows the window if it is resized.
           expanded && !box && 'inset-2 mx-auto max-w-4xl sm:inset-5 lg:inset-y-8',
         )}>
-        {/* Glow behind the card: what makes the chat the brightest thing in the hero. */}
-        {!expanded && (
-          <div
-            aria-hidden
-            className="bg-primary/25 pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 rounded-[3rem] blur-3xl motion-safe:animate-[pulse_7s_ease-in-out_infinite]"
-          />
-        )}
 
-        {/* One-pixel gradient frame around the card. */}
-        <div className={cn('from-primary/70 via-primary/10 to-primary/50 rounded-3xl bg-linear-to-br p-px shadow-2xl shadow-zinc-950/20', expanded && 'flex min-h-0 flex-1 flex-col')}>
+        {/* Marco de un pixel en el color de la marca (sin degradados, marca 2027). */}
+        <div className={cn('bg-primary/40 rounded-3xl p-px shadow-xl', expanded && 'flex min-h-0 flex-1 flex-col')}>
           <div className={cn('bg-background/95 rounded-[calc(1.5rem-1px)] backdrop-blur-sm', expanded && 'flex min-h-0 flex-1 flex-col')}>
             <div className="flex items-center justify-between gap-3 border-b px-4 py-2.5 sm:px-5">
               <span className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">

@@ -49,7 +49,7 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
             margin: 0;
             padding: 0;
             background-color: #f8f9fa;
-            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: Manrope, -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
         .wrapper {
@@ -94,7 +94,7 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
             margin-bottom: 28px;
         }
         .btn-cta {
-            background-color: #1e9df1;
+            background-color: #1D4ED8;
             color: #ffffff !important;
             display: inline-block;
             padding: 14px 28px;
@@ -106,7 +106,7 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
         }
         .cta-box {
             background-color: #e8f5fe;
-            border-left: 4px solid #1e9df1;
+            border-left: 4px solid #1D4ED8;
             padding: 20px;
             margin-top: 30px;
             margin-bottom: 10px;
@@ -118,7 +118,7 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
             color: #2a2c35;
         }
         .cta-box a {
-            color: #1e9df1;
+            color: #1D4ED8;
             font-weight: 700;
             text-decoration: underline;
         }
@@ -127,12 +127,12 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
             background-color: #ffffff;
             border-top: 1px solid #edf0f7;
             font-size: 12px;
-            color: #6b7280;
+            color: #4A5878;
             text-align: left;
             line-height: 1.5;
         }
         .footer a {
-            color: #1e9df1;
+            color: #1D4ED8;
             text-decoration: none;
         }
     </style>
@@ -141,8 +141,8 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
     <center class="wrapper">
         <table class="main-table" role="presentation">
             <tr>
-                <td class="header" style="text-align: center; background-color: #1e9df1; padding: 20px 30px;">
-                    <img src="https://imsoft.io/logos/logo-imsoft-white.png" alt="imSoft" style="height: 60px; width: auto; display: inline-block; border: 0;" />
+                <td class="header" style="text-align: center; background-color: #1D4ED8; padding: 20px 30px;">
+                    <img src="https://www.imsoft.io/brand/correo-horizontal-blanco.png" alt="imSoft" width="156" height="40" style="height: 40px; width: auto; display: inline-block; border: 0;" />
                 </td>
             </tr>
 
@@ -179,7 +179,7 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
                 <td class="footer">
                     <p><strong>imSoft | Agencia de Soluciones Digitales</strong></p>
                     <p>Web: <a href="https://imsoft.io">imsoft.io</a> | Teléfono: 33 2536 5558</p>
-                    <p style="margin-top: 15px; font-size: 11px; color: #9ca3af;">Este correo es de carácter profesional. Si no deseas recibir más comunicaciones, puedes solicitar tu baja respondiendo directamente a este correo con la palabra "BAJA".</p>
+                    <p style="margin-top: 15px; font-size: 11px; color: #8A97B4;">Este correo es de carácter profesional. Si no deseas recibir más comunicaciones, puedes solicitar tu baja respondiendo directamente a este correo con la palabra "BAJA".</p>
                 </td>
             </tr>
         </table>

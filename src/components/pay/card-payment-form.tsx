@@ -47,7 +47,7 @@ export function CardPaymentForm({ token, lang, publishableKey, concept, quoteNum
   useEffect(() => {
     if (!ready || stripeRef.current || !window.Stripe) return
     const stripe = window.Stripe(publishableKey, { locale: es ? 'es-419' : 'en' })
-    const card = stripe.elements({ locale: es ? 'es-419' : 'en' }).create('card', { hidePostalCode: true, style: { base: { fontSize: '16px', fontFamily: 'Montserrat, system-ui, sans-serif', color: '#0f172a', '::placeholder': { color: '#94a3b8' } } } })
+    const card = stripe.elements({ locale: es ? 'es-419' : 'en', fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap' }] }).create('card', { hidePostalCode: true, style: { base: { fontSize: '16px', fontFamily: 'Manrope, system-ui, sans-serif', color: '#07142E', '::placeholder': { color: '#94a3b8' } } } })
     card.mount('#card-element')
     card.on('change', (e) => { setError(e.error?.message ?? null); setCardComplete(Boolean(e.complete)) })
     stripeRef.current = stripe
@@ -106,7 +106,7 @@ export function CardPaymentForm({ token, lang, publishableKey, concept, quoteNum
       <Script src="https://js.stripe.com/v3/" strategy="afterInteractive" onLoad={() => setReady(true)} onReady={() => setReady(true)} />
       <form onSubmit={pay} className="w-full max-w-md rounded-2xl border bg-white p-8 shadow-sm">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logos/imsoft-isotipo-correo-v3.png" alt="imSoft" width={40} height={52} className="mb-6" />
+        <img src="/brand/horizontal-azul.svg" alt="imSoft" width={125} height={32} className="mb-6 h-8 w-auto" />
         <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">{es ? 'Cotización' : 'Quote'} {quoteNumber}</p>
         <h1 className="mt-1 text-lg font-semibold text-neutral-900">{concept}</h1>
 
@@ -123,7 +123,7 @@ export function CardPaymentForm({ token, lang, publishableKey, concept, quoteNum
         </div>
 
         <label className="mt-6 block text-sm font-medium text-neutral-800" htmlFor="card-name">{es ? 'Nombre en la tarjeta' : 'Name on card'}</label>
-        <input id="card-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="cc-name" required className="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-base text-neutral-900 outline-none focus:border-[#1E9DF1] focus:ring-2 focus:ring-[#1E9DF1]/20" />
+        <input id="card-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="cc-name" required className="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-base text-neutral-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20" />
 
         <label className="mt-4 block text-sm font-medium text-neutral-800">{es ? 'Datos de la tarjeta' : 'Card details'}</label>
         <div id="card-element" className="mt-1.5 rounded-lg border border-neutral-300 px-3 py-3">
@@ -132,7 +132,7 @@ export function CardPaymentForm({ token, lang, publishableKey, concept, quoteNum
 
         {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
 
-        <button type="submit" disabled={!ready || !cardComplete || step !== 'card'} className="mt-6 w-full rounded-lg bg-[#1E9DF1] px-4 py-3 text-base font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="submit" disabled={!ready || !cardComplete || step !== 'card'} className="mt-6 w-full rounded-lg bg-[#1D4ED8] px-4 py-3 text-base font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50">
           {step === 'charging' ? (es ? 'Procesando…' : 'Processing…') : step === 'done' ? (es ? 'Pago recibido' : 'Payment received') : (es ? `Pagar ${formatMoney(charge, currency)}` : `Pay ${formatMoney(charge, currency)}`)}
         </button>
         <p className="mt-3 text-center text-xs text-neutral-500">{es ? 'Pago procesado por Stripe. imSoft no guarda los datos de tu tarjeta.' : 'Processed by Stripe. imSoft never stores your card details.'}</p>

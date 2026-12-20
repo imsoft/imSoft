@@ -1,4 +1,5 @@
 'use client'
+import { BrandLogo } from '@/components/brand/logo'
 
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
@@ -68,22 +69,8 @@ export function HeroSection({ dict, lang, portfolioProjects = [] }: HeroSectionP
         <>
             <HeroHeader dict={dict} lang={lang} />
             <main className="overflow-x-hidden">
-                <div
-                    aria-hidden
-                    className="z-2 absolute inset-0 pointer-events-none isolate opacity-50 contain-strict hidden lg:block overflow-hidden">
-                    <div className="w-140 h-320 -translate-y-87.5 absolute left-0 top-0 -rotate-45 rounded-full bg-[radial-gradient(68.54%_68.72%_at_55.02%_31.46%,hsla(0,0%,85%,.08)_0,hsla(0,0%,55%,.02)_50%,hsla(0,0%,45%,0)_80%)]" />
-                    <div className="h-320 absolute left-0 top-0 w-56 -rotate-45 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.06)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)] [translate:5%_-50%]" />
-                    <div className="h-320 -translate-y-87.5 absolute left-0 top-0 w-56 -rotate-45 bg-[radial-gradient(50%_50%_at_50%_50%,hsla(0,0%,85%,.04)_0,hsla(0,0%,45%,.02)_80%,transparent_100%)]" />
-                </div>
                 <section>
                     <div className="relative pt-28 sm:pt-32 md:pt-40 lg:pt-44">
-                        <div aria-hidden className="absolute inset-0 -z-10 size-full [background:radial-gradient(125%_125%_at_50%_100%,transparent_0%,var(--background)_75%)]" />
-                        {/* Blurred lights of the brand color that drift slowly behind the hero (see globals.css). */}
-                        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-176 overflow-hidden">
-                            <div className="hero-light hero-light-a bg-primary/20 absolute -top-24 left-[8%] size-136 rounded-full blur-3xl" />
-                            <div className="hero-light hero-light-b absolute top-10 right-[4%] size-120 rounded-full bg-sky-400/15 blur-3xl" />
-                            <div className="hero-light hero-light-c bg-primary/15 absolute top-56 left-[38%] size-104 rounded-full blur-3xl" />
-                        </div>
                         <div className="mx-auto max-w-7xl px-4 sm:px-6">
                             {/*
                               * From lg up: headline and links on the left, the chat on the right,
@@ -104,11 +91,11 @@ export function HeroSection({ dict, lang, portfolioProjects = [] }: HeroSectionP
                                       * 6.5s of render delay on a 7.2s LCP. The text is
                                       * now visible on first paint.
                                       */}
-                                    <h1 className="mx-auto max-w-3xl text-balance text-[2.25rem] leading-[1.08] font-semibold tracking-tight sm:text-5xl lg:mx-0 lg:text-6xl xl:text-7xl">
+                                    <h1 className="mx-auto max-w-3xl text-balance text-[2.25rem] leading-[1.08] font-extrabold tracking-tight sm:text-5xl lg:mx-0 lg:text-6xl xl:text-7xl">
                                         {before}
                                         {after !== null && (
                                             <>
-                                                <span className="from-primary bg-linear-to-r to-sky-300 bg-clip-text text-transparent">{copy.highlight}</span>
+                                                <span className="text-primary">{copy.highlight}</span>
                                                 {after}
                                             </>
                                         )}
@@ -392,23 +379,7 @@ const PortfolioCarousel = ({ portfolioProjects }: { portfolioProjects: Array<{ i
     )
 }
 
-export const Logo = ({ className }: { className?: string }) => {
-    return (
-        <div className={cn('relative flex items-center justify-center h-8 w-8', className)}>
-            <Image
-                src="/logos/isotype-imsoft-blue.png"
-                alt="imSoft"
-                width={32}
-                height={32}
-                className="dark:hidden object-contain"
-            />
-            <Image
-                src="/logos/isotype-imsoft-white.png"
-                alt="imSoft"
-                width={32}
-                height={32}
-                className="hidden dark:block object-contain"
-            />
-        </div>
-    )
+/** Logo horizontal de la marca 2027 (Azul en claro, blanco en oscuro). */
+export const Logo = ({ className, variant = 'horizontal' }: { className?: string; variant?: 'horizontal' | 'symbol' }) => {
+    return <BrandLogo variant={variant} className={cn('h-8', className)} />
 }

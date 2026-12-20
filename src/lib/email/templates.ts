@@ -2,7 +2,7 @@
  * Every email the platform sends, on the single layout.ts template.
  * They return { subject, html } and do no I/O: the routes only send them.
  */
-import { SITE, progressBar, button, codeBlock, dataTable, callout, emailLayout, esc, paragraph, subtitle, plainText, url } from './layout'
+import { COLOR, SITE, progressBar, button, codeBlock, dataTable, callout, emailLayout, esc, paragraph, subtitle, plainText, url } from './layout'
 
 export interface Email {
   subject: string
@@ -69,12 +69,12 @@ export function quoteToClientEmail(p: { client: string; number: string; title: s
         paragraph(`Hola ${esc(p.client)}:`),
         paragraph('Te comparto la cotización del proyecto. La puedes revisar completa, descargarla en PDF y aceptarla en línea desde el mismo enlace.'),
         dataTable([
-          ['Total', `${esc(p.total)}${p.vatIncluded ? ' <span style="font-weight:normal;color:#6b7280">IVA incluido</span>' : ''}`],
+          ['Total', `${esc(p.total)}${p.vatIncluded ? ' <span style="font-weight:normal;color:${COLOR.muted}">IVA incluido</span>' : ''}`],
           ['Descuento', esc(p.discount ?? '')],
           ['Vigente hasta', esc(p.validUntil)],
         ]),
         button('Revisar y aceptar la cotización', p.link),
-        paragraph(`¿Dudas o cambios? Responde este correo o escríbeme por <a href="${url(p.whatsapp)}" style="color:#1e88e5;font-weight:bold;text-decoration:none">WhatsApp al 33 2536 5558</a>.`, { muted: true, small: true }),
+        paragraph(`¿Dudas o cambios? Responde este correo o escríbeme por <a href="${url(p.whatsapp)}" style="color:${COLOR.brand};font-weight:bold;text-decoration:none">WhatsApp al 33 2536 5558</a>.`, { muted: true, small: true }),
         paragraph('Brandon García · imSoft', { small: true }),
       ].join(''),
       footer: ['Recibes este correo porque solicitaste una cotización a imSoft.'],
@@ -94,8 +94,8 @@ export function contactEmail(p: { name: string; email: string; phone?: string | 
       body: [
         dataTable([
           ['Nombre', esc(p.name)],
-          ['Correo', `<a href="mailto:${esc(p.email)}" style="color:#1e88e5;text-decoration:none">${esc(p.email)}</a>`],
-          ['Teléfono', tel ? `<a href="tel:${esc(tel.replace(/\s+/g, ''))}" style="color:#1e88e5;text-decoration:none">${esc(tel)}</a>` : ''],
+          ['Correo', `<a href="mailto:${esc(p.email)}" style="color:${COLOR.brand};text-decoration:none">${esc(p.email)}</a>`],
+          ['Teléfono', tel ? `<a href="tel:${esc(tel.replace(/\s+/g, ''))}" style="color:${COLOR.brand};text-decoration:none">${esc(tel)}</a>` : ''],
         ]),
         subtitle('Mensaje'),
         callout(plainText(p.message)),
@@ -147,7 +147,7 @@ export function blogPostEmail(p: { name: string; title: string; excerpt?: string
       ].join(''),
       footer: [
         en ? 'You receive this email because you have an account at imSoft.' : 'Recibes este correo porque tienes una cuenta en imSoft.',
-        `<a href="${url(p.unsubscribeUrl)}" style="color:#9ca3af;text-decoration:underline">${en ? 'Unsubscribe from these emails' : 'Darme de baja de estos correos'}</a>`,
+        `<a href="${url(p.unsubscribeUrl)}" style="color:#8A97B4;text-decoration:underline">${en ? 'Unsubscribe from these emails' : 'Darme de baja de estos correos'}</a>`,
         ...(p.address ? [esc(p.address)] : []),
       ],
     }),
@@ -184,7 +184,7 @@ export function appLoginCodeEmail(p: { code: string; minutes: number }): Email {
       body: [
         paragraph('Escribe este código en la app de imSoft para iniciar sesión:'),
         // Large and spaced out: readable at a glance and copied from the phone without mistakes.
-        `<p style="margin:0 0 20px;padding:18px 12px;background:#f4f6fb;border:1px solid #e3e8f0;border-radius:12px;text-align:center;font-family:Menlo,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:6px;color:#0f172a">${esc(p.code)}</p>`,
+        `<p style="margin:0 0 20px;padding:18px 12px;background:${COLOR.background};border:1px solid ${COLOR.border};border-radius:12px;text-align:center;font-family:Menlo,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:6px;color:${COLOR.heading}">${esc(p.code)}</p>`,
         paragraph(`Vence en ${p.minutes} minutos y sirve una sola vez.`, { muted: true }),
         paragraph('Si no intentaste entrar, ignora este correo: nadie puede acceder sin el código.', { muted: true, small: true }),
       ].join(''),

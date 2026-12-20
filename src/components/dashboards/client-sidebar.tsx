@@ -21,7 +21,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import Image from "@/components/ui/image"
+import { BrandLogo } from "@/components/brand/logo"
 import { useSidebar } from "@/components/ui/sidebar"
 import type { ClientSidebarProps } from '@/types/dashboard'
 
@@ -87,23 +87,10 @@ export function ClientSidebar({ dict, lang }: ClientSidebarProps) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild tooltip="imSoft">
               <Link href={`/${lang}/dashboard/client`}>
-                <div className={`flex aspect-square items-center justify-center rounded-lg overflow-hidden ${
-                  isCollapsed ? 'size-14 p-2.5' : 'size-8 p-1.5'
+                <div className={`flex aspect-square items-center justify-center ${
+                  isCollapsed ? 'size-14 p-2.5' : 'size-8 p-1'
                 }`}>
-                  <Image
-                    src="/logos/isotype-imsoft-blue.png"
-                    alt="imSoft"
-                    width={isCollapsed ? 40 : 20}
-                    height={isCollapsed ? 40 : 20}
-                    className="dark:hidden object-contain"
-                  />
-                  <Image
-                    src="/logos/isotype-imsoft-white.png"
-                    alt="imSoft"
-                    width={isCollapsed ? 40 : 20}
-                    height={isCollapsed ? 40 : 20}
-                    className="hidden dark:block object-contain"
-                  />
+                  <BrandLogo variant="symbol" className="h-full w-full" />
                 </div>
               </Link>
             </SidebarMenuButton>

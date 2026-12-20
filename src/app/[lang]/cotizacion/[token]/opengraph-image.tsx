@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { OG_SIZE, truncate, documentCard } from '@/lib/og-document'
+import { loadBrandFonts } from '@/lib/og-brand'
 
 export const runtime = 'edge'
 export const size = OG_SIZE
@@ -20,5 +21,5 @@ export default async function Image({ params }: { params: Promise<{ lang: string
       d = { kind: 'Cotización', number: row.number, title: truncate(row.title, 90), client: truncate(row.client_company || row.client_name, 60), footer: `Vigente hasta el ${expires} · acepta en línea` }
     }
   } catch {}
-  return new ImageResponse(documentCard(d), size)
+  return new ImageResponse(documentCard(d), { ...size, fonts: await loadBrandFonts() })
 }

@@ -55,7 +55,7 @@ export async function generateMetadata({
       siteName: 'imSoft',
       locale: 'es_MX',
       type: 'website',
-      images: [{ url: `${SITE_URL}/logos/logo-imsoft-blue.png`, width: 1200, height: 630, alt: ZAPOPAN_WEB.h1 }],
+      images: [{ url: `${SITE_URL}/brand/og-default.png`, width: 1200, height: 630, alt: ZAPOPAN_WEB.h1 }],
     },
   };
 }

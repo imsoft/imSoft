@@ -23,8 +23,8 @@ export function hreflangLanguageAlternates(esUrl: string, enUrl: string): Record
     'x-default': esUrl,
   };
 }
-const DEFAULT_DESCRIPTION_ES = 'Soluciones tecnológicas modernas para empresas. Desarrollo de software, consultoría tecnológica y servicios de transformación digital.';
-const DEFAULT_DESCRIPTION_EN = 'Modern technological solutions for businesses. Software development, technology consulting and digital transformation services.';
+const DEFAULT_DESCRIPTION_ES = 'Apps web y móviles, software a la medida, e-commerce y automatización. Precio fijo, el código es 100% tuyo y ves el avance en tiempo real.';
+const DEFAULT_DESCRIPTION_EN = 'Web and mobile apps, custom software, e-commerce and automation. Fixed price, you own 100% of the code and see progress in real time.';
 
 export interface SEOConfig {
   title?: string;
@@ -74,8 +74,8 @@ export function generateMetadata(config: SEOConfig, lang: string = 'es'): Metada
   } = config;
 
   const defaultTitle = lang === 'es' 
-    ? `${SITE_NAME} - Soluciones Tecnológicas Modernas`
-    : `${SITE_NAME} - Modern Technology Solutions`;
+    ? `${SITE_NAME} · Software a la medida en Guadalajara`
+    : `${SITE_NAME} · Custom software from Guadalajara, Mexico`;
   
   const defaultDescription = lang === 'es' 
     ? DEFAULT_DESCRIPTION_ES 
@@ -87,7 +87,7 @@ export function generateMetadata(config: SEOConfig, lang: string = 'es'): Metada
 
   const metaDescription = truncateDescription(description || defaultDescription);
   const canonicalUrl = url || `${SITE_URL}/${lang}`;
-  const ogImage = image || `${SITE_URL}/logos/logo-imsoft-blue.png`;
+  const ogImage = image || `${SITE_URL}/brand/og-default.png`;
 
   return {
     title: fullTitle,
@@ -176,7 +176,7 @@ export function generateStructuredData(config: {
         '@id': `${baseUrl}/#organization`,
         name: SITE_NAME,
         url: baseUrl,
-        logo: `${baseUrl}/logos/logo-imsoft-blue.png`,
+        logo: `${baseUrl}/brand/horizontal-azul.png`,
         sameAs: data.socialLinks || [],
         contactPoint: {
           '@type': 'ContactPoint',
@@ -232,7 +232,7 @@ export function generateStructuredData(config: {
         description: data.description || '',
         name: data.name || '',
         url: data.url || baseUrl,
-        image: data.image || `${baseUrl}/logos/logo-imsoft-blue.png`,
+        image: data.image || `${baseUrl}/brand/og-default.png`,
       };
 
     case 'Article':
@@ -241,7 +241,7 @@ export function generateStructuredData(config: {
         '@type': 'Article',
         headline: data.headline || '',
         description: data.description || '',
-        image: data.image || `${baseUrl}/logos/logo-imsoft-blue.png`,
+        image: data.image || `${baseUrl}/brand/og-default.png`,
         datePublished: data.datePublished || '',
         dateModified: data.dateModified || data.datePublished || '',
         author: {
@@ -253,7 +253,7 @@ export function generateStructuredData(config: {
           name: SITE_NAME,
           logo: {
             '@type': 'ImageObject',
-            url: `${baseUrl}/logos/logo-imsoft-blue.png`,
+            url: `${baseUrl}/brand/horizontal-azul.png`,
           },
         },
         mainEntityOfPage: {
@@ -298,7 +298,7 @@ export function generateStructuredData(config: {
         name: data.name || SITE_NAME,
         description: data.description || '',
         url: data.url || baseUrl,
-        image: data.image || `${baseUrl}/logos/logo-imsoft-blue.png`,
+        image: data.image || `${baseUrl}/brand/og-default.png`,
         telephone: data.phone || '',
         email: data.email || '',
         priceRange: data.priceRange || '$$',

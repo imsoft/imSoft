@@ -71,12 +71,12 @@ function Notice({ title, text, detail, link, success }: { title: string; text: s
     <main className="flex min-h-screen items-center justify-center bg-neutral-100 px-4">
       <div className="w-full max-w-md rounded-2xl border bg-white p-8 text-center shadow-sm">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logos/imsoft-isotipo-correo-v3.png" alt="imSoft" width={40} height={52} className="mx-auto mb-6" />
+        <img src="/brand/horizontal-azul.svg" alt="imSoft" width={125} height={32} className="mx-auto mb-6 h-8 w-auto" />
         {success && <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-700" aria-hidden>✓</div>}
         <h1 className="text-xl font-semibold text-neutral-900">{title}</h1>
         <p className="mt-3 text-sm text-neutral-600">{text}</p>
         {detail && <p className="mt-2 text-sm text-neutral-500">{detail}</p>}
-        {link && <a href={link.href} className="mt-6 inline-block rounded-lg bg-[#1E9DF1] px-5 py-2.5 text-sm font-semibold text-white">{link.text}</a>}
+        {link && <a href={link.href} className="mt-6 inline-block rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white">{link.text}</a>}
       </div>
     </main>
   )

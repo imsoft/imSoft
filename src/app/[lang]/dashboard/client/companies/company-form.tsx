@@ -1,6 +1,7 @@
 'use client'
 
 import { useForm } from 'react-hook-form'
+import { BrandLoader } from '@/components/brand/logo'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { Button } from '@/components/ui/button'
@@ -343,7 +344,7 @@ export function CompanyForm({ dict, lang, company }: CompanyFormProps) {
                           <div className="flex flex-col items-center justify-center text-center space-y-4">
                             {isUploading ? (
                               <>
-                                <div className="h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+                                <BrandLoader className="size-14" label={lang === 'en' ? 'Uploading' : 'Subiendo'} />
                                 <div className="space-y-1">
                                   <p className="text-sm font-medium">
                                     {lang === 'en' ? 'Uploading...' : 'Subiendo...'}

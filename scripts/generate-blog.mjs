@@ -237,16 +237,16 @@ function buildSuccessEmail({ title_es, title_en, slug, category, imageUrl }) {
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
 </head>
-<body style="margin:0;padding:0;background-color:#f0f4f8;font-family:'Open Sans','Segoe UI',Roboto,Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f0f4f8;padding:40px 16px;">
+<body style="margin:0;padding:0;background-color:#F4F7FE;font-family:Manrope,'Segoe UI',Roboto,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F4F7FE;padding:40px 16px;">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.10);">
 
-        <!-- Header with brand gradient -->
-        <tr><td style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#1a4a7a 100%);padding:40px 40px 32px;text-align:center;">
-          <img src="${SITE_URL}/logos/logo-imsoft-white.png" alt="imSoft" width="110" style="display:block;margin:0 auto 24px;height:auto;"/>
+        <!-- Header: flat Noche, 2027 brand (no gradients) -->
+        <tr><td style="background:#07142E;padding:40px 40px 32px;text-align:center;">
+          <img src="${SITE_URL}/brand/correo-horizontal-blanco.png" alt="imSoft" width="140" height="36" style="display:block;margin:0 auto 24px;height:auto;"/>
           <!-- Success badge -->
           <table cellpadding="0" cellspacing="0" style="margin:0 auto 16px;">
             <tr><td style="background-color:#16a34a;border-radius:100px;padding:5px 18px;">
@@ -254,16 +254,16 @@ function buildSuccessEmail({ title_es, title_en, slug, category, imageUrl }) {
             </td></tr>
           </table>
           <h1 style="color:#ffffff;margin:0;font-size:22px;font-weight:700;line-height:1.4;letter-spacing:-0.01em;">
-            Nuevo artículo publicado en<br/><span style="color:#4A7FD4;">imsoft.io</span>
+            Nuevo artículo publicado en<br/><span style="color:#60A5FA;">imsoft.io</span>
           </h1>
         </td></tr>
 
         <!-- Divider accent -->
-        <tr><td style="background:linear-gradient(90deg,#4A7FD4,#1e9df0);height:3px;padding:0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="background:#60A5FA;height:3px;padding:0;font-size:0;line-height:0;">&nbsp;</td></tr>
 
         <!-- Body -->
         <tr><td style="background-color:#ffffff;padding:36px 40px;">
-          <p style="margin:0 0 20px;font-size:13px;font-weight:700;color:#4A7FD4;text-transform:uppercase;letter-spacing:0.10em;">
+          <p style="margin:0 0 20px;font-size:13px;font-weight:700;color:#1D4ED8;text-transform:uppercase;letter-spacing:0.10em;">
             Detalles del artículo
           </p>
 
@@ -271,7 +271,7 @@ function buildSuccessEmail({ title_es, title_en, slug, category, imageUrl }) {
           <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:32px;">
             <tr style="background-color:#f8fafc;">
               <td style="padding:13px 18px;font-size:12px;font-weight:600;color:#64748b;width:110px;border-bottom:1px solid #e2e8f0;white-space:nowrap;">Título ES</td>
-              <td style="padding:13px 18px;font-size:14px;color:#0f172a;font-weight:600;border-bottom:1px solid #e2e8f0;">${title_es}</td>
+              <td style="padding:13px 18px;font-size:14px;color:#07142E;font-weight:600;border-bottom:1px solid #e2e8f0;">${title_es}</td>
             </tr>
             <tr>
               <td style="padding:13px 18px;font-size:12px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;white-space:nowrap;">Título EN</td>
@@ -279,17 +279,17 @@ function buildSuccessEmail({ title_es, title_en, slug, category, imageUrl }) {
             </tr>
             <tr style="background-color:#f8fafc;">
               <td style="padding:13px 18px;font-size:12px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;white-space:nowrap;">Categoría</td>
-              <td style="padding:13px 18px;font-size:14px;color:#0f172a;border-bottom:1px solid #e2e8f0;">
+              <td style="padding:13px 18px;font-size:14px;color:#07142E;border-bottom:1px solid #e2e8f0;">
                 <span style="background-color:#dbeafe;color:#1e40af;font-size:12px;font-weight:600;padding:3px 10px;border-radius:100px;">${category}</span>
               </td>
             </tr>
             <tr>
               <td style="padding:13px 18px;font-size:12px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;white-space:nowrap;">Fecha</td>
-              <td style="padding:13px 18px;font-size:14px;color:#0f172a;border-bottom:1px solid #e2e8f0;">${date}</td>
+              <td style="padding:13px 18px;font-size:14px;color:#07142E;border-bottom:1px solid #e2e8f0;">${date}</td>
             </tr>
             <tr style="background-color:#f8fafc;">
               <td style="padding:13px 18px;font-size:12px;font-weight:600;color:#64748b;white-space:nowrap;">Imagen</td>
-              <td style="padding:13px 18px;font-size:14px;color:#0f172a;">
+              <td style="padding:13px 18px;font-size:14px;color:#07142E;">
                 ${imageUrl
                   ? `<span style="color:#16a34a;font-weight:600;">✓ Generada con Imagen 4.0 (Google)</span>`
                   : `<span style="color:#dc2626;">⚠ Sin imagen — revisar GEMINI_API_KEY</span>`}
@@ -301,12 +301,12 @@ function buildSuccessEmail({ title_es, title_en, slug, category, imageUrl }) {
           <table cellpadding="0" cellspacing="0" style="margin:0 auto;">
             <tr>
               <td style="padding-right:12px;">
-                <a href="${postUrl}" style="display:inline-block;background:linear-gradient(135deg,#4A7FD4,#1e9df0);color:#ffffff;padding:13px 28px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:0.01em;">
+                <a href="${postUrl}" style="display:inline-block;background:#1D4ED8;color:#ffffff;padding:13px 28px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:0.01em;">
                   Ver artículo →
                 </a>
               </td>
               <td>
-                <a href="${SITE_URL}/es/dashboard/admin/blog" style="display:inline-block;background-color:#0f172a;color:#94a3b8;padding:13px 28px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.01em;">
+                <a href="${SITE_URL}/es/dashboard/admin/blog" style="display:inline-block;background-color:#07142E;color:#94a3b8;padding:13px 28px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:0.01em;">
                   Dashboard
                 </a>
               </td>
@@ -315,7 +315,7 @@ function buildSuccessEmail({ title_es, title_en, slug, category, imageUrl }) {
         </td></tr>
 
         <!-- Footer -->
-        <tr><td style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);padding:24px 40px;text-align:center;">
+        <tr><td style="background:#07142E;padding:24px 40px;text-align:center;">
           <p style="margin:0 0 4px;font-size:12px;color:#64748b;">Generado automáticamente por el workflow de GitHub Actions</p>
           <p style="margin:0;font-size:12px;color:#475569;">© ${new Date().getFullYear()} imSoft · Todos los derechos reservados</p>
         </td></tr>
@@ -341,16 +341,16 @@ function buildErrorEmail(errorMessage) {
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
 </head>
-<body style="margin:0;padding:0;background-color:#f0f4f8;font-family:'Open Sans','Segoe UI',Roboto,Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f0f4f8;padding:40px 16px;">
+<body style="margin:0;padding:0;background-color:#F4F7FE;font-family:Manrope,'Segoe UI',Roboto,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F4F7FE;padding:40px 16px;">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.10);">
 
-        <!-- Header with brand gradient -->
-        <tr><td style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#1a4a7a 100%);padding:40px 40px 32px;text-align:center;">
-          <img src="${SITE_URL}/logos/logo-imsoft-white.png" alt="imSoft" width="110" style="display:block;margin:0 auto 24px;height:auto;"/>
+        <!-- Header: flat Noche, 2027 brand (no gradients) -->
+        <tr><td style="background:#07142E;padding:40px 40px 32px;text-align:center;">
+          <img src="${SITE_URL}/brand/correo-horizontal-blanco.png" alt="imSoft" width="140" height="36" style="display:block;margin:0 auto 24px;height:auto;"/>
           <!-- Badge error -->
           <table cellpadding="0" cellspacing="0" style="margin:0 auto 16px;">
             <tr><td style="background-color:#dc2626;border-radius:100px;padding:5px 18px;">
@@ -363,7 +363,7 @@ function buildErrorEmail(errorMessage) {
         </td></tr>
 
         <!-- Red accent divider -->
-        <tr><td style="background:linear-gradient(90deg,#dc2626,#f87171);height:3px;padding:0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="background:#dc2626;height:3px;padding:0;font-size:0;line-height:0;">&nbsp;</td></tr>
 
         <!-- Body -->
         <tr><td style="background-color:#ffffff;padding:36px 40px;">
@@ -373,7 +373,7 @@ function buildErrorEmail(errorMessage) {
 
           <!-- Terminal-style error block -->
           <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
-            <tr><td style="background-color:#0f172a;border-radius:10px;padding:0;">
+            <tr><td style="background-color:#07142E;border-radius:10px;padding:0;">
               <!-- Terminal bar -->
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr><td style="padding:10px 16px;border-bottom:1px solid #1e293b;">
@@ -391,7 +391,7 @@ function buildErrorEmail(errorMessage) {
           <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:32px;">
             <tr style="background-color:#f8fafc;">
               <td style="padding:13px 18px;font-size:12px;font-weight:600;color:#64748b;width:110px;white-space:nowrap;">Fecha</td>
-              <td style="padding:13px 18px;font-size:14px;color:#0f172a;font-weight:500;">${date}</td>
+              <td style="padding:13px 18px;font-size:14px;color:#07142E;font-weight:500;">${date}</td>
             </tr>
           </table>
 
@@ -410,7 +410,7 @@ function buildErrorEmail(errorMessage) {
           <!-- CTA -->
           <table cellpadding="0" cellspacing="0" style="margin:0 auto;">
             <tr><td>
-              <a href="https://github.com/imsoft/imSoft/actions" style="display:inline-block;background:linear-gradient(135deg,#4A7FD4,#1e9df0);color:#ffffff;padding:13px 32px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:0.01em;">
+              <a href="https://github.com/imsoft/imSoft/actions" style="display:inline-block;background:#1D4ED8;color:#ffffff;padding:13px 32px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:0.01em;">
                 Ver logs en GitHub Actions →
               </a>
             </td></tr>
@@ -418,7 +418,7 @@ function buildErrorEmail(errorMessage) {
         </td></tr>
 
         <!-- Footer -->
-        <tr><td style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);padding:24px 40px;text-align:center;">
+        <tr><td style="background:#07142E;padding:24px 40px;text-align:center;">
           <p style="margin:0 0 4px;font-size:12px;color:#64748b;">Notificación automática del workflow de GitHub Actions</p>
           <p style="margin:0;font-size:12px;color:#475569;">© ${new Date().getFullYear()} imSoft · Todos los derechos reservados</p>
         </td></tr>

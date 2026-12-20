@@ -54,7 +54,7 @@ export function HomeServices({ lang, services, portfolio, title, subtitle }: Hom
                       </span>
                     </Link>
                   ) : (
-                    <div className="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-primary/15 via-primary/5 to-background px-8 text-center">
+                    <div className="flex aspect-[16/10] items-center justify-center bg-secondary px-8 text-center">
                       <p className="text-2xl font-bold leading-tight text-primary">
                         {es ? 'Tu marca en el celular de tus clientes' : 'Your brand on your customers’ phones'}
                       </p>

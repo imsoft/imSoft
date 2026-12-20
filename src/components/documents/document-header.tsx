@@ -10,7 +10,7 @@ export function DocumentHeader({ kind, number, extra }: { kind: string; number: 
     <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-neutral-200 pb-6">
       <div className="max-w-md">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logos/logo-imsoft-blue.png" alt="imSoft" width={140} height={48} className="h-12 w-auto mb-3" />
+        <img src="/brand/horizontal-azul.svg" alt="imSoft" width={156} height={40} className="h-10 w-auto mb-3" />
         <p className="text-sm text-neutral-600">{ISSUER.name}</p>
         <p className="text-sm text-neutral-600">RFC {ISSUER.rfc} · {ISSUER.taxRegime}</p>
         <p className="text-sm text-neutral-600">{ISSUER.address}, {ISSUER.city}</p>

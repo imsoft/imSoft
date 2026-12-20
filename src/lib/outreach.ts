@@ -48,7 +48,9 @@ export function nextStepDate(sentAt: Date, next: 2 | 3): string {
 }
 
 const SITE = 'https://www.imsoft.io';
-const LOGO = `${SITE}/logos/imsoft-isotipo-correo-v3.png`;
+// Marca 2027: logo horizontal arriba del correo y la semilla sola en la firma (PNG a 2x).
+const LOGO = `${SITE}/brand/correo-horizontal-azul.png`;
+const SYMBOL = `${SITE}/brand/correo-simbolo-azul.png`;
 export const WHATSAPP_LINE = 'Agendar 15 minutos por WhatsApp:';
 /** Main button of the email: WhatsApp with a prefilled message. */
 export const WHATSAPP_URL = `https://wa.me/523325365558?text=${encodeURIComponent('Hola Brandon, me llegó tu correo de imSoft y me gustaría platicarlo.')}`;
@@ -56,14 +58,14 @@ export const WHATSAPP_URL = `https://wa.me/523325365558?text=${encodeURIComponen
 /** imSoft signature: small logo, name, title, phone and website. Nothing else. */
 export function signatureHtml(): string {
   return `
-<table cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#111827">
+<table cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;font-family:Manrope,Arial,Helvetica,sans-serif;font-size:14px;color:#07142E">
   <tr>
-    <td style="padding-right:12px;vertical-align:top"><img src="${LOGO}" width="36" height="47" alt="imSoft" style="display:block;width:36px;height:auto"></td>
+    <td style="padding-right:12px;vertical-align:top"><img src="${SYMBOL}" width="36" height="33" alt="imSoft" style="display:block;width:36px;height:auto"></td>
     <td style="vertical-align:top;line-height:1.45">
       <strong>Brandon García</strong><br>
-      <span style="color:#4b5563">imSoft · Software a la medida, Guadalajara</span><br>
-      <a href="tel:+523325365558" style="color:#1e88e5;text-decoration:none">33 2536 5558</a> ·
-      <a href="${SITE}" style="color:#1e88e5;text-decoration:none">imsoft.io</a>
+      <span style="color:#4A5878">imSoft · Software a la medida, Guadalajara</span><br>
+      <a href="tel:+523325365558" style="color:#1D4ED8;text-decoration:none">33 2536 5558</a> ·
+      <a href="${SITE}" style="color:#1D4ED8;text-decoration:none">imsoft.io</a>
     </td>
   </tr>
 </table>`.trim();
@@ -253,34 +255,34 @@ export function renderFromBody(step: Step, d: { subject: string; body: string; c
   const text = [...paragraphs, '', `${WHATSAPP_LINE} ${WHATSAPP_URL}`, ...(legal ? ['', legal] : [])].join('\n\n').replace(/\n{3,}/g, '\n\n');
   const [first, ...rest] = paragraphs;
   const greeting = /^hola\b/i.test(first ?? '') ? first : null;
-  const bodyHtml = (greeting ? rest : paragraphs).map((x) => `      <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1f2937">${esc(x)}</p>`).join('\n');
+  const bodyHtml = (greeting ? rest : paragraphs).map((x) => `      <p style="margin:0 0 18px;font-family:Manrope,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1B2742">${esc(x)}</p>`).join('\n');
   const html = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(d.subject.trim())}</title></head>
-<body style="margin:0;padding:0;background:#f4f6fa">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6fa">
+<body style="margin:0;padding:0;background:#F4F7FE">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F7FE">
 <tr><td align="center" style="padding:32px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px">
   <tr><td style="padding:40px 48px 0">
-    <img src="${LOGO}" width="56" height="73" alt="imSoft" style="display:block;width:56px;height:auto">
+    <img src="${LOGO}" width="140" height="36" alt="imSoft" style="display:block;width:140px;height:auto">
   </td></tr>
   <tr><td style="padding:36px 48px 0">
-    <h1 style="margin:0 0 20px;font-family:Arial,Helvetica,sans-serif;font-size:26px;line-height:1.25;font-weight:bold;color:#111827">${esc(d.subject.trim())}</h1>
-${greeting ? `      <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1f2937">${esc(greeting)}</p>` : ''}
+    <h1 style="margin:0 0 20px;font-family:Manrope,Arial,Helvetica,sans-serif;font-size:26px;line-height:1.25;font-weight:bold;color:#07142E">${esc(d.subject.trim())}</h1>
+${greeting ? `      <p style="margin:0 0 18px;font-family:Manrope,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1B2742">${esc(greeting)}</p>` : ''}
 ${bodyHtml}
   </td></tr>
   <tr><td style="padding:8px 48px 0">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td align="center" style="background:#1e88e5;border-radius:8px">
-        <a href="${WHATSAPP_URL}" style="display:block;padding:15px 20px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">${WHATSAPP_LINE.replace(/:$/, '')}</a>
+      <td align="center" style="background:#1D4ED8;border-radius:8px">
+        <a href="${WHATSAPP_URL}" style="display:block;padding:15px 20px;font-family:Manrope,Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">${WHATSAPP_LINE.replace(/:$/, '')}</a>
       </td>
     </tr></table>
   </td></tr>
-  <tr><td style="padding:20px 48px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#6b7280">
-    O responde a este correo y lo vemos por aquí. Puedes ver proyectos que hemos hecho en <a href="${SITE}/es/portfolio" style="color:#1e88e5;text-decoration:none;font-weight:bold">imsoft.io</a>.
+  <tr><td style="padding:20px 48px 0;font-family:Manrope,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#4A5878">
+    O responde a este correo y lo vemos por aquí. Puedes ver proyectos que hemos hecho en <a href="${SITE}/es/portfolio" style="color:#1D4ED8;text-decoration:none;font-weight:bold">imsoft.io</a>.
   </td></tr>
   <tr><td style="padding:0 48px 40px;font-size:0;line-height:0">&nbsp;</td></tr>
 </table>
-${legal ? `<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%"><tr><td style="padding:18px 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#9ca3af">${esc(legal)}</td></tr></table>` : ''}
+${legal ? `<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%"><tr><td style="padding:18px 12px 0;font-family:Manrope,Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#8A97B4">${esc(legal)}</td></tr></table>` : ''}
 </td></tr>
 </table>
 </body></html>`;

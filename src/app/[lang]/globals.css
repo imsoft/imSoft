@@ -5,112 +5,121 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.9923 0.0042 236.4949);
-  --foreground: oklch(0.1884 0.0128 248.5103);
-  --card: oklch(1.0000 0 0);
-  --card-foreground: oklch(0.1884 0.0128 248.5103);
-  --popover: oklch(1.0000 0 0);
-  --popover-foreground: oklch(0.1884 0.0128 248.5103);
-  --primary: oklch(0.6723 0.1606 244.9955);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.9313 0.0383 236.0626);
-  --secondary-foreground: oklch(0.6723 0.1606 244.9955);
-  --muted: oklch(0.9771 0.0125 236.6197);
-  --muted-foreground: oklch(0.5596 0.0934 249.8189);
-  --accent: oklch(0.9388 0.0342 235.8601);
-  --accent-foreground: oklch(0.6723 0.1606 244.9955);
-  --destructive: oklch(0.6188 0.2376 25.7658);
-  --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.9317 0.0118 231.6594);
-  --input: oklch(0.9809 0.0025 228.7836);
-  --ring: oklch(0.6818 0.1584 243.3540);
-  --chart-1: oklch(0.6723 0.1606 244.9955);
+  /*
+   * Marca imSoft 2027 (manual de marca): Azul #1D4ED8, Cielo #60A5FA, Marino #0B2A6B,
+   * Noche #07142E, Pálido #EFF4FF y blanco. Sin degradados. El Cielo nunca va como texto
+   * sobre blanco: en claro el texto de acento es el Azul; en oscuro, el Cielo.
+   * Las apps de Android e iOS copian estos mismos valores.
+   */
+  --background: #FCFDFF;
+  --foreground: #07142E;
+  --card: #FFFFFF;
+  --card-foreground: #07142E;
+  --popover: #FFFFFF;
+  --popover-foreground: #07142E;
+  --primary: #1D4ED8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFF4FF;
+  --secondary-foreground: #1D4ED8;
+  --muted: #F4F7FE;
+  --muted-foreground: #4A5878;
+  --accent: #E4ECFE;
+  --accent-foreground: #1D4ED8;
+  --destructive: oklch(0.5770 0.2450 27.3250);
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F4;
+  --input: #E2E8F4;
+  --ring: #1D4ED8;
+  --chart-1: #1D4ED8;
   --chart-2: oklch(0.6907 0.1554 160.3454);
   --chart-3: oklch(0.8214 0.1600 82.5337);
-  --chart-4: oklch(0.7064 0.1822 151.7125);
+  --chart-4: #60A5FA;
   --chart-5: oklch(0.5919 0.2186 10.5826);
-  --sidebar: oklch(1.0000 0 0);
-  --sidebar-foreground: oklch(0.1884 0.0128 248.5103);
-  --sidebar-primary: oklch(0.6723 0.1606 244.9955);
-  --sidebar-primary-foreground: oklch(1.0000 0 0);
-  --sidebar-accent: oklch(0.9392 0.0166 250.8453);
-  --sidebar-accent-foreground: oklch(0.6723 0.1606 244.9955);
-  --sidebar-border: oklch(0.9271 0.0101 238.5177);
-  --sidebar-ring: oklch(0.6818 0.1584 243.3540);
-  /* Montserrat la carga next/font en el layout y la expone como --font-montserrat. */
-  --font-sans: var(--font-montserrat), Montserrat, ui-sans-serif, system-ui, sans-serif;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #07142E;
+  --sidebar-primary: #1D4ED8;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EFF4FF;
+  --sidebar-accent-foreground: #1D4ED8;
+  --sidebar-border: #E2E8F4;
+  --sidebar-ring: #1D4ED8;
+  /* Manrope (texto) y Plus Jakarta Sans (títulos) las carga next/font en el layout. */
+  --font-sans: var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), "Plus Jakarta Sans", var(--font-sans);
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: 2rem;
   --shadow-x: 0px;
-  --shadow-y: 2px;
-  --shadow-blur: 10px;
-  --shadow-spread: -3.5px;
-  --shadow-opacity: 0.36;
-  --shadow-color: rgba(29,161,242,0.15);
-  --shadow-2xs: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.18);
-  --shadow-xs: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.18);
-  --shadow-sm: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 1px 2px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 1px 2px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow-md: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 2px 4px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow-lg: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 4px 6px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow-xl: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 8px 10px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow-2xl: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.90);
+  --shadow-y: 1px;
+  --shadow-blur: 3px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.08;
+  --shadow-color: rgba(7,20,46,0.05);
+  --shadow-2xs: 0px 1px 2px 0px hsl(221 74% 10% / 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(221 74% 10% / 0.05);
+  --shadow-sm: 0px 1px 3px 0px hsl(221 74% 10% / 0.08), 0px 1px 2px -1px hsl(221 74% 10% / 0.08);
+  --shadow: 0px 1px 3px 0px hsl(221 74% 10% / 0.08), 0px 1px 2px -1px hsl(221 74% 10% / 0.08);
+  --shadow-md: 0px 4px 8px -2px hsl(221 74% 10% / 0.08), 0px 2px 4px -2px hsl(221 74% 10% / 0.08);
+  --shadow-lg: 0px 10px 18px -6px hsl(221 74% 10% / 0.08), 0px 4px 6px -4px hsl(221 74% 10% / 0.08);
+  --shadow-xl: 0px 18px 28px -10px hsl(221 74% 10% / 0.14), 0px 8px 10px -6px hsl(221 74% 10% / 0.08);
+  --shadow-2xl: 0px 28px 50px -14px hsl(221 74% 10% / 0.14);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
 
 .dark {
-  --background: oklch(0.1453 0.0260 230.7926);
-  --foreground: oklch(0.9328 0.0025 228.7857);
-  --card: oklch(0.1602 0.0289 236.3741);
-  --card-foreground: oklch(0.8853 0 0);
-  --popover: oklch(0 0 0);
-  --popover-foreground: oklch(0.9328 0.0025 228.7857);
-  --primary: oklch(0.6692 0.1607 245.0110);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.9622 0.0035 219.5331);
-  --secondary-foreground: oklch(0.1884 0.0128 248.5103);
-  --muted: oklch(0.2094 0.0450 243.1823);
-  --muted-foreground: oklch(0.5637 0.0078 247.9662);
-  --accent: oklch(0.1928 0.0331 242.5459);
-  --accent-foreground: oklch(0.6692 0.1607 245.0110);
-  --destructive: oklch(0.6188 0.2376 25.7658);
-  --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.2122 0.0370 248.5362);
-  --input: oklch(0.3020 0.0288 244.8244);
-  --ring: oklch(0.6818 0.1584 243.3540);
-  --chart-1: oklch(0.6723 0.1606 244.9955);
+  --background: #07142E;
+  --foreground: #E8EEFB;
+  --card: #0B1B3D;
+  --card-foreground: #DCE4F5;
+  --popover: #07142E;
+  --popover-foreground: #E8EEFB;
+  /* Sobre Noche el acento es el Cielo, con texto Noche encima (contraste AA). */
+  --primary: #60A5FA;
+  --primary-foreground: #07142E;
+  --secondary: #0B2A6B;
+  --secondary-foreground: #E8EEFB;
+  --muted: #0F2249;
+  --muted-foreground: #96A6C6;
+  --accent: #122B5E;
+  --accent-foreground: #60A5FA;
+  --destructive: oklch(0.6370 0.2080 25.3310);
+  --destructive-foreground: #FFFFFF;
+  --border: #1B2D57;
+  --input: #20345F;
+  --ring: #60A5FA;
+  --chart-1: #60A5FA;
   --chart-2: oklch(0.6907 0.1554 160.3454);
   --chart-3: oklch(0.8214 0.1600 82.5337);
-  --chart-4: oklch(0.7064 0.1822 151.7125);
+  --chart-4: #1D4ED8;
   --chart-5: oklch(0.5919 0.2186 10.5826);
-  --sidebar: oklch(0.1605 0.0261 235.8460);
-  --sidebar-foreground: oklch(0.8853 0 0);
-  --sidebar-primary: oklch(0.6818 0.1584 243.3540);
-  --sidebar-primary-foreground: oklch(1.0000 0 0);
-  --sidebar-accent: oklch(0.1928 0.0331 242.5459);
-  --sidebar-accent-foreground: oklch(0.6692 0.1607 245.0110);
-  --sidebar-border: oklch(0.3795 0.0220 240.5943);
-  --sidebar-ring: oklch(0.6818 0.1584 243.3540);
-  --font-sans: var(--font-montserrat), Montserrat, ui-sans-serif, system-ui, sans-serif;
+  --sidebar: #0A1835;
+  --sidebar-foreground: #DCE4F5;
+  --sidebar-primary: #60A5FA;
+  --sidebar-primary-foreground: #07142E;
+  --sidebar-accent: #122B5E;
+  --sidebar-accent-foreground: #60A5FA;
+  --sidebar-border: #1B2D57;
+  --sidebar-ring: #60A5FA;
+  --font-sans: var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), "Plus Jakarta Sans", var(--font-sans);
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: 2rem;
   --shadow-x: 0px;
-  --shadow-y: 2px;
-  --shadow-blur: 10px;
-  --shadow-spread: -3.5px;
-  --shadow-opacity: 0.36;
-  --shadow-color: rgba(29,161,242,0.25);
-  --shadow-2xs: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.18);
-  --shadow-xs: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.18);
-  --shadow-sm: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 1px 2px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 1px 2px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow-md: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 2px 4px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow-lg: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 4px 6px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow-xl: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.36), 0px 8px 10px -4.5px hsl(202.8169 89.1213% 53.1373% / 0.36);
-  --shadow-2xl: 0px 2px 10px -3.5px hsl(202.8169 89.1213% 53.1373% / 0.90);
+  --shadow-y: 1px;
+  --shadow-blur: 3px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.3;
+  --shadow-color: rgba(7,20,46,0.25);
+  --shadow-2xs: 0px 1px 2px 0px hsl(221 74% 10% / 0.25);
+  --shadow-xs: 0px 1px 2px 0px hsl(221 74% 10% / 0.25);
+  --shadow-sm: 0px 1px 3px 0px hsl(221 74% 10% / 0.35), 0px 1px 2px -1px hsl(221 74% 10% / 0.35);
+  --shadow: 0px 1px 3px 0px hsl(221 74% 10% / 0.35), 0px 1px 2px -1px hsl(221 74% 10% / 0.35);
+  --shadow-md: 0px 4px 8px -2px hsl(221 74% 10% / 0.35), 0px 2px 4px -2px hsl(221 74% 10% / 0.35);
+  --shadow-lg: 0px 10px 18px -6px hsl(221 74% 10% / 0.35), 0px 4px 6px -4px hsl(221 74% 10% / 0.35);
+  --shadow-xl: 0px 18px 28px -10px hsl(221 74% 10% / 0.5), 0px 8px 10px -6px hsl(221 74% 10% / 0.35);
+  --shadow-2xl: 0px 28px 50px -14px hsl(221 74% 10% / 0.5);
 }
 
 @theme inline {
@@ -148,6 +157,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
 
@@ -172,6 +182,10 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Títulos en Plus Jakarta Sans (marca 2027). */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
   }
 }
 
@@ -297,29 +311,4 @@
   .fixed { display: none !important; }
   .doc { color: black; }
   @page { margin: 18mm; }
-}
-
-/*
- * Hero background: three blurred lights that drift slowly, like smoke. Each one follows its
- * own path and duration so the movement never visibly repeats. Only transforms are animated.
- */
-@keyframes hero-drift-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33% { transform: translate3d(14%, 10%, 0) scale(1.15); }
-  66% { transform: translate3d(-8%, 16%, 0) scale(0.92); }
-}
-@keyframes hero-drift-b {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  40% { transform: translate3d(-16%, -8%, 0) scale(1.2); }
-  70% { transform: translate3d(10%, 12%, 0) scale(0.9); }
-}
-@keyframes hero-drift-c {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
-  50% { transform: translate3d(12%, -14%, 0) scale(0.88); }
-}
-.hero-light { will-change: transform; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-light-a { animation: hero-drift-a 22s ease-in-out infinite; }
-  .hero-light-b { animation: hero-drift-b 28s ease-in-out infinite; }
-  .hero-light-c { animation: hero-drift-c 34s ease-in-out infinite; }
 }
