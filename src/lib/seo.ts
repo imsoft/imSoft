@@ -87,7 +87,8 @@ export function generateMetadata(config: SEOConfig, lang: string = 'es'): Metada
 
   const metaDescription = truncateDescription(description || defaultDescription);
   const canonicalUrl = url || `${SITE_URL}/${lang}`;
-  const ogImage = image || `${SITE_URL}/brand/og-default.png`;
+  // Default share card (same design as the home OG image), in the page language.
+  const ogImage = image || `${SITE_URL}/brand/og-default${lang === 'en' ? '-en' : ''}.png`;
 
   return {
     title: fullTitle,

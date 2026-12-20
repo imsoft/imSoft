@@ -110,20 +110,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: lang === 'es' ? 'es_MX' : 'en_US',
       url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imsoft.io'}/${lang}/${city}/${service}`,
       siteName: 'imSoft',
-      images: [
-        {
-          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imsoft.io'}/og-image.jpg`,
-          width: 1200,
-          height: 630,
-          alt: pageData.h1,
-        },
-      ],
+      // The image comes from opengraph-image.tsx in this folder (Next adds it on its own).
     },
     twitter: {
       card: 'summary_large_image',
       title: pageData.seoTitle,
       description: pageData.seoDescription,
-      images: [`${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imsoft.io'}/og-image.jpg`],
     },
     alternates: {
       canonical,
