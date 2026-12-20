@@ -3,6 +3,7 @@ import { notifyClient, paymentNotice } from '@/lib/mobile-app/notifications'
 import { headers } from 'next/headers'
 import Stripe from 'stripe'
 import { ADMIN_EMAIL, sendEmail, serviceClient } from '@/lib/quotes/server'
+import { adminNoticeEmail } from '@/lib/email/templates'
 import { stripe } from '@/lib/stripe'
 import { monthlyFeesCharged, planChargeLabel, planMonths, planPaidOff, subscriptionFromInvoice } from '@/lib/monthly-plan'
 
@@ -305,7 +306,7 @@ export async function POST(request: NextRequest) {
         // With the last monthly fee, the subscription ends by itself.
         if (!isDeposit && months > 0 && planPaidOff(charged + 1, months)) {
           await stripe.subscriptions.update(subscriptionId, { cancel_at_period_end: true }).catch((err) => console.error('[Stripe Webhook] plan: could not close the subscription', err))
-          await sendEmail({ to: ADMIN_EMAIL, subject: `Plan liquidado · proyecto ${projectId}`, html: `<p>Se cobró la última mensualidad (${charged + 1} de ${months}) del plan. Toca transferir el código al cliente y ofrecerle la mensualidad de hosting y soporte.</p>` }).catch(() => {})
+          await sendEmail({ to: ADMIN_EMAIL, ...adminNoticeEmail({ subject: `Plan liquidado · proyecto ${projectId}`, title: 'Plan liquidado', tone: 'success', message: `Se cobró la última mensualidad (${charged + 1} de ${months}) del plan. Toca transferir el código al cliente y ofrecerle la mensualidad de hosting y soporte.`, rows: [['Proyecto', String(projectId)]] }) }).catch(() => {})
         }
         break
       }
@@ -318,14 +319,14 @@ export async function POST(request: NextRequest) {
         const amount = (invoice.amount_due ?? 0) / 100
         await supabase.from('project_payments').insert({ project_id: projectId, amount, currency: (invoice.currency ?? 'mxn').toUpperCase(), payment_method: 'card', payment_date: new Date().toISOString().split('T')[0], status: 'cancelled', notes: `Plan mensual · Cobro rechazado · Stripe Invoice ${invoice.id}` })
         // Stripe retries by itself; this warns so access can be suspended if it isn't settled (clause Two).
-        await sendEmail({ to: ADMIN_EMAIL, subject: `Mensualidad rechazada · proyecto ${projectId}`, html: `<p>Stripe no pudo cobrar la mensualidad de ${amount} ${(invoice.currency ?? 'mxn').toUpperCase()} del plan (suscripción ${subscriptionId}). Stripe reintentará; si pasan 10 días sin pago, el contrato permite suspender el acceso.</p>` }).catch(() => {})
+        await sendEmail({ to: ADMIN_EMAIL, ...adminNoticeEmail({ subject: `Mensualidad rechazada · proyecto ${projectId}`, title: 'Mensualidad rechazada', tone: 'warning', message: `Stripe no pudo cobrar la mensualidad de ${amount} ${(invoice.currency ?? 'mxn').toUpperCase()} del plan. Stripe reintentará; si pasan 10 días sin pago, el contrato permite suspender el acceso.`, rows: [['Proyecto', String(projectId)], ['Suscripción', String(subscriptionId)]] }) }).catch(() => {})
         break
       }
 
       case 'customer.subscription.deleted': {
         const sub = event.data.object as Stripe.Subscription
         if (sub.metadata?.plan !== '1' || !sub.metadata?.project_id) break
-        await sendEmail({ to: ADMIN_EMAIL, subject: `Suscripción del plan terminada · proyecto ${sub.metadata.project_id}`, html: `<p>La suscripción ${sub.id} del plan mensual terminó (${sub.cancellation_details?.reason ?? 'sin motivo registrado'}). Revisa si fue por liquidación o por impago.</p>` }).catch(() => {})
+        await sendEmail({ to: ADMIN_EMAIL, ...adminNoticeEmail({ subject: `Suscripción del plan terminada · proyecto ${sub.metadata.project_id}`, title: 'Suscripción del plan terminada', message: `La suscripción del plan mensual terminó (${sub.cancellation_details?.reason ?? 'sin motivo registrado'}). Revisa si fue por liquidación o por impago.`, rows: [['Proyecto', String(sub.metadata.project_id)], ['Suscripción', sub.id]] }) }).catch(() => {})
         break
       }
 

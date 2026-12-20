@@ -173,6 +173,23 @@ export function blogNotifyFailedEmail(p: { title?: string | null; error: string 
   }
 }
 
+/** To the admin: a short operational notice (payments, plans), with the same branding as the rest. */
+export function adminNoticeEmail(p: { subject: string; title: string; message: string; tone?: 'info' | 'success' | 'warning'; rows?: Array<[string, string]> }): Email {
+  return {
+    subject: p.subject,
+    html: emailLayout({
+      preheader: p.message.slice(0, 120),
+      label: 'Aviso',
+      title: p.title,
+      body: [
+        callout(esc(p.message), p.tone ?? 'info'),
+        p.rows?.length ? dataTable(p.rows.map(([k, v]) => [esc(k), esc(v)] as [string, string])) : '',
+      ].join(''),
+      footer: ['Aviso automático de pagos.'],
+    }),
+  }
+}
+
 /** To the client: one-time code to sign in to the mobile app. */
 export function appLoginCodeEmail(p: { code: string; minutes: number }): Email {
   return {

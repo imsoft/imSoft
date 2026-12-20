@@ -113,6 +113,52 @@ function Reply({ text }: { text: string }) {
   )
 }
 
+/**
+ * Characters to show of a reply that is still arriving. The server streams in large chunks, so
+ * the text used to land all at once; this lets it run out at a reading pace that speeds up when
+ * a lot is pending (it never falls more than a couple of seconds behind). Reduced motion: all at once.
+ */
+export function nextRevealCount(shown: number, target: number, elapsedMs: number): number {
+  if (shown >= target) return target
+  const charsPerSecond = Math.min(700, Math.max(70, (target - shown) * 1.6))
+  return Math.min(target, shown + Math.max(1, Math.round((charsPerSecond * elapsedMs) / 1000)))
+}
+
+/** The latest reply, written out progressively with a caret; reports when it has caught up. */
+function StreamingReply({ text, streaming, onTyping }: { text: string; streaming: boolean; onTyping: (typing: boolean) => void }) {
+  const [shown, setShown] = useState(0)
+  const targetRef = useRef(text.length)
+  targetRef.current = text.length
+  const typing = shown < text.length || streaming
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(Number.MAX_SAFE_INTEGER)
+      return
+    }
+    let frame = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const elapsed = now - last
+      last = now
+      setShown((prev) => nextRevealCount(prev, targetRef.current, elapsed))
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  useEffect(() => onTyping(typing), [typing, onTyping])
+  useEffect(() => () => onTyping(false), [onTyping])
+
+  return (
+    <>
+      <Reply text={text.slice(0, shown)} />
+      {typing && <span aria-hidden className="ml-0.5 bg-[#60A5FA] inline-block h-[1em] w-[3px] translate-y-[0.15em] animate-pulse rounded-full" />}
+    </>
+  )
+}
+
 const TYPE_MS = 42
 const ERASE_MS = 18
 const HOLD_MS = 1900
@@ -203,6 +249,8 @@ export function HeroAssistant({ lang }: { lang: string }) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
+  // The latest reply is still being written out on screen (it can lag a bit behind the stream).
+  const [typing, setTyping] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // 'growing' and 'shrinking' are the two animated stretches between the chat in the page
   // and the chat as a dialog. While either runs, `box` holds the rectangle being animated.
@@ -226,6 +274,15 @@ export function HeroAssistant({ lang }: { lang: string }) {
     const list = listRef.current
     if (list) list.scrollTop = list.scrollHeight
   }, [messages, expanded])
+
+  // While the reply is written out the list grows without `messages` changing: keep the end in view.
+  useEffect(() => {
+    const list = listRef.current
+    if (!list || !typing) return
+    const observer = new MutationObserver(() => { list.scrollTop = list.scrollHeight })
+    observer.observe(list, { subtree: true, childList: true, characterData: true })
+    return () => observer.disconnect()
+  }, [typing])
 
   useEffect(() => () => {
     if (resizeTimer.current) window.clearTimeout(resizeTimer.current)
@@ -430,7 +487,7 @@ export function HeroAssistant({ lang }: { lang: string }) {
                 className={cn('space-y-3 overflow-y-auto px-4 pt-4 sm:px-5 sm:pt-5', expanded ? 'min-h-0 flex-1' : 'max-h-[min(24rem,55svh)]')}>
                 {messages.map((m, i) => (
                   <div key={i} className={cn('flex flex-col', m.role === 'user' ? 'items-end' : 'items-start')}>
-                    <div className={cn('flex w-full items-end gap-2', m.role === 'user' ? 'justify-end' : 'justify-start')}>
+                    <div className={cn('animate-in fade-in-0 slide-in-from-bottom-2 flex w-full items-end gap-2 duration-300 motion-reduce:animate-none', m.role === 'user' ? 'justify-end' : 'justify-start')}>
                       {/* The assistant's "profile picture": the seed, animated while it thinks. */}
                       {m.role === 'assistant' && <AssistantAvatar thinking={!m.content} label={copy.typing} />}
                       <div
@@ -439,11 +496,19 @@ export function HeroAssistant({ lang }: { lang: string }) {
                           expanded ? 'max-w-[88%] sm:max-w-[75%]' : 'max-w-[88%]',
                           m.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-md' : 'bg-muted rounded-bl-md',
                         )}>
-                        {m.content ? <Reply text={m.content} /> : <span className="text-muted-foreground">{copy.typing}</span>}
+                        {m.content ? (
+                          m.role === 'assistant' && i === messages.length - 1 ? (
+                            <StreamingReply text={m.content} streaming={pending} onTyping={setTyping} />
+                          ) : (
+                            <Reply text={m.content} />
+                          )
+                        ) : (
+                          <span className="text-muted-foreground">{copy.typing}</span>
+                        )}
                       </div>
                     </div>
                     {/* The way to a person, right under the latest reply: few visitors read the note below the chat. */}
-                    {m.role === 'assistant' && i === messages.length - 1 && !pending && m.content && !m.content.includes('wa.me/') && (
+                    {m.role === 'assistant' && i === messages.length - 1 && !pending && !typing && m.content && !m.content.includes('wa.me/') && (
                       <a
                         href={`${WHATSAPP_URL}?text=${encodeURIComponent(copy.whatsappText)}`}
                         target="_blank"
