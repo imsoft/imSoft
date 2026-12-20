@@ -27,7 +27,7 @@ type Confetti = typeof import('canvas-confetti')
  * staggered over ~1.5 s. No curtain from the top.
  */
 export function launch(confetti: Confetti) {
-  const colors = ['#1D4ED8', '#60A5FA', '#0B2A6B', '#BFDBFE', '#ffffff', '#ffd54f']
+  const colors = ['#1D4ED8', '#60A5FA', '#0B2A6B', '#BFDBFE', '#ffffff', '#EFF4FF']
 
   // Initial burst from the bottom, in every direction
   confetti({ particleCount: 220, spread: 360, startVelocity: 55, ticks: 260, gravity: 0.9, scalar: 1.1, colors, zIndex: 60, origin: { x: 0.5, y: 0.65 } })

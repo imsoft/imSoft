@@ -126,16 +126,17 @@ export function nextRevealCount(shown: number, target: number, elapsedMs: number
 
 /** The latest reply, written out progressively with a caret; reports when it has caught up. */
 function StreamingReply({ text, streaming, onTyping }: { text: string; streaming: boolean; onTyping: (typing: boolean) => void }) {
-  const [shown, setShown] = useState(0)
+  // With reduced motion the reply shows whole as it arrives.
+  const [still] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [shown, setShown] = useState(still ? Number.MAX_SAFE_INTEGER : 0)
   const targetRef = useRef(text.length)
-  targetRef.current = text.length
+  useEffect(() => {
+    targetRef.current = text.length
+  }, [text.length])
   const typing = shown < text.length || streaming
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setShown(Number.MAX_SAFE_INTEGER)
-      return
-    }
+    if (still) return
     let frame = 0
     let last = performance.now()
     const tick = (now: number) => {
@@ -146,7 +147,7 @@ function StreamingReply({ text, streaming, onTyping }: { text: string; streaming
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [])
+  }, [still])
 
   useEffect(() => onTyping(typing), [typing, onTyping])
   useEffect(() => () => onTyping(false), [onTyping])

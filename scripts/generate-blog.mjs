@@ -280,7 +280,7 @@ function buildSuccessEmail({ title_es, title_en, slug, category, imageUrl }) {
             <tr style="background-color:#f8fafc;">
               <td style="padding:13px 18px;font-size:12px;font-weight:600;color:#64748b;border-bottom:1px solid #e2e8f0;white-space:nowrap;">Categoría</td>
               <td style="padding:13px 18px;font-size:14px;color:#07142E;border-bottom:1px solid #e2e8f0;">
-                <span style="background-color:#dbeafe;color:#1e40af;font-size:12px;font-weight:600;padding:3px 10px;border-radius:100px;">${category}</span>
+                <span style="background-color:#EFF4FF;color:#1D4ED8;font-size:12px;font-weight:600;padding:3px 10px;border-radius:100px;">${category}</span>
               </td>
             </tr>
             <tr>

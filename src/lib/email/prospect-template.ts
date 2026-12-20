@@ -78,7 +78,7 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
             font-weight: 700;
             margin-top: 0;
             margin-bottom: 24px;
-            color: #1a1c23;
+            color: #07142E;
             line-height: 1.2;
             text-align: center;
         }
@@ -105,7 +105,7 @@ export function buildProspectEmail({ name: rawName, company }: ProspectEmailPara
             box-shadow: 0 2px 4px rgba(30, 157, 241, 0.2);
         }
         .cta-box {
-            background-color: #e8f5fe;
+            background-color: #EFF4FF;
             border-left: 4px solid #1D4ED8;
             padding: 20px;
             margin-top: 30px;
