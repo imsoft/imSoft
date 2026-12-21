@@ -4,6 +4,7 @@ import { FooterSection } from "@/components/blocks/footer-section";
 import { HeroHeader } from "@/components/blocks/hero-section";
 import { getDictionary, hasLocale } from '../../dictionaries';
 import { notFound } from 'next/navigation';
+import { FileText } from 'lucide-react';
 import Image from "@/components/ui/image";
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { generateMetadata as generateSEOMetadata, generateStructuredData } from '@/lib/seo';
@@ -302,7 +303,7 @@ export default async function BlogPostPage({ params }: {
                 />
               ) : (
                 <div className="w-full h-full bg-secondary flex items-center justify-center">
-                  <span className="text-6xl opacity-30">📄</span>
+                  <FileText className="size-16 text-primary/40" aria-hidden />
                 </div>
               )}
             </div>

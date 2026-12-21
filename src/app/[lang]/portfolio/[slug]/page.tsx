@@ -6,7 +6,7 @@ import Image from "@/components/ui/image";
 import { createPublicClient } from '@/lib/supabase/public';
 import { generateMetadata as generateSEOMetadata, generateStructuredData } from '@/lib/seo';
 import { StructuredData } from '@/components/seo/structured-data';
-import { ArrowLeft, ExternalLink, CheckCircle2, Quote } from 'lucide-react';
+import { ArrowLeft, ExternalLink, CheckCircle2, Lightbulb, Quote, Target } from 'lucide-react';
 import Link from 'next/link';
 import Magnet from '@/components/ui/magnet';
 import { BreadcrumbNav } from '@/components/seo/breadcrumb-nav';
@@ -232,7 +232,8 @@ export default async function PortfolioDetailPage({
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                   <div>
                     <div className="inline-flex items-center gap-2 bg-primary/10 text-primary rounded-full px-3 py-1 text-xs font-semibold mb-4">
-                      {isEs ? '🎯 El reto' : '🎯 The challenge'}
+                      <Target className="size-3.5" aria-hidden />
+                      {isEs ? 'El reto' : 'The challenge'}
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold mb-4">
                       {isEs ? '¿Cuál era el problema?' : 'What was the problem?'}
@@ -243,7 +244,8 @@ export default async function PortfolioDetailPage({
                   </div>
                   <div>
                     <div className="inline-flex items-center gap-2 bg-primary/10 text-primary rounded-full px-3 py-1 text-xs font-semibold mb-4">
-                      {isEs ? '💡 La solución' : '💡 The solution'}
+                      <Lightbulb className="size-3.5" aria-hidden />
+                      {isEs ? 'La solución' : 'The solution'}
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold mb-4">
                       {isEs ? '¿Qué construimos?' : 'What did we build?'}

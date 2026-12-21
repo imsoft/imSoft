@@ -651,7 +651,7 @@
         "cookies": "Política de Cookies"
       }
     },
-    "copyright": "© {year} imSoft, Inc. Todos los derechos reservados.",
+    "copyright": "© {year} imSoft. Todos los derechos reservados.",
     "cookieSettings": "Configuración de Cookies"
   },
   "cookies": {
@@ -690,7 +690,7 @@
     "terms": {
       "title": "Términos y Condiciones",
       "metaDescription": "Términos y condiciones de uso de los servicios, sitio web y plataformas de imSoft.",
-      "intro": "Estos Términos y Condiciones (\"Términos\") regulan el acceso y uso de los sitios web, aplicaciones, productos y servicios (en conjunto, los \"Servicios\") que ofrece imSoft, Inc. (\"imSoft\", \"nosotros\"). Al acceder o utilizar nuestros Servicios, usted acepta quedar vinculado por estos Términos. Si no está de acuerdo, no utilice los Servicios.",
+      "intro": "Estos Términos y Condiciones (\"Términos\") regulan el acceso y uso de los sitios web, aplicaciones, productos y servicios (en conjunto, los \"Servicios\") que ofrece Brandon Uriel García Ramos, persona física con actividad empresarial, bajo el nombre comercial imSoft (\"imSoft\", \"nosotros\"). Al acceder o utilizar nuestros Servicios, usted acepta quedar vinculado por estos Términos. Si no está de acuerdo, no utilice los Servicios.",
       "s1Title": "1. Definiciones",
       "s1ServicesLabel": "Servicios:",
       "s1ServicesText": "Desarrollo de software, consultoría, alojamiento, soporte, paneles, APIs y cualquier otra prestación que pongamos a su disposición, incluidas actualizaciones y documentación relacionada.",
@@ -759,14 +759,14 @@
       "s14Item4": "La omisión en hacer valer un derecho no implica renuncia a hacerlo posteriormente.",
       "s15Title": "15. Contacto",
       "s15P": "Para preguntas sobre estos Términos, contáctenos a través de nuestra página de contacto o al correo publicado en el sitio web.",
-      "lastUpdated": "Última actualización: abril de 2026. Al utilizar nuestros Servicios, usted reconoce haber leído y entendido estos Términos."
+      "lastUpdated": "Última actualización: enero de 2027. Al utilizar nuestros Servicios, usted reconoce haber leído y entendido estos Términos."
     },
     "privacy": {
       "title": "Aviso de Privacidad",
       "metaDescription": "Aviso de privacidad de imSoft. Cómo recopilamos, usamos y protegemos tus datos personales.",
-      "intro": "Este Aviso de Privacidad describe cómo imSoft, Inc. (\"nosotros\", \"nuestro\") recopila, usa, comparte y protege su información personal cuando utiliza nuestros servicios, sitio web y plataformas relacionadas. Nos comprometemos a proteger su privacidad y a ser transparentes sobre nuestras prácticas.",
+      "intro": "Este Aviso de Privacidad describe cómo Brandon Uriel García Ramos, bajo el nombre comercial imSoft (\"nosotros\", \"nuestro\") recopila, usa, comparte y protege su información personal cuando utiliza nuestros servicios, sitio web y plataformas relacionadas. Nos comprometemos a proteger su privacidad y a ser transparentes sobre nuestras prácticas.",
       "s1Title": "1. Responsable del Tratamiento de Datos Personales",
-      "s1P": "El responsable del tratamiento de sus datos personales es imSoft, Inc., con domicilio en México. Para cualquier asunto relacionado con el tratamiento de sus datos personales, puede contactarnos a través de nuestra página de contacto.",
+      "s1P": "El responsable del tratamiento de sus datos personales es Brandon Uriel García Ramos, titular del nombre comercial imSoft, con domicilio en México. Para cualquier asunto relacionado con el tratamiento de sus datos personales, puede contactarnos a través de nuestra página de contacto.",
       "s2Title": "2. Información que Recopilamos",
       "s2Intro": "Recopilamos diferentes tipos de información personal y no personal:",
       "s2_1Title": "2.1. Información que Usted Nos Proporciona Directamente",
@@ -869,7 +869,7 @@
       "s16P": "La aplicación \"imSoft\" para iPhone y Android es el portal de clientes en el teléfono. Para funcionar trata estos datos: su correo electrónico y, si entra con Apple o Google, el nombre y correo que esos servicios nos comparten; un identificador técnico del dispositivo (token de notificaciones) cuando usted acepta recibir avisos sobre el avance y los pagos de sus proyectos; y los datos de sus proyectos, cotizaciones y pagos que ya tratamos como parte del servicio. No usamos estos datos para publicidad ni para rastrearlo en otras aplicaciones o sitios, y no los compartimos con terceros salvo los proveedores necesarios para operar el servicio (Supabase para la base de datos y el acceso; Apple y Google para entregar las notificaciones; Stripe si decide pagar con tarjeta). Puede desactivar los avisos desde los ajustes de su teléfono y puede eliminar su cuenta desde la pantalla \"Cuenta\" de la aplicación: con ello se borra su acceso y el identificador de su dispositivo; los registros de proyectos y pagos se conservan el tiempo que exige la ley fiscal mexicana.",
       "s17Title": "17. Asistente con inteligencia artificial del sitio y de la app",
       "s17P": "El chat de la página de inicio y la pestaña «Asistente» de la app de clientes son un asistente automático con inteligencia artificial, no una persona. Los mensajes que usted escribe ahí se envían a Anthropic, PBC (Estados Unidos), el proveedor del modelo de lenguaje, únicamente para generar la respuesta; no escriba en el chat datos sensibles, contraseñas ni datos de pago. imSoft no guarda el texto de la conversación. Si usted pide que lo contacten y escribe su nombre y su número de WhatsApp, guardamos esos dos datos, el nombre o giro de su negocio si lo mencionó y un resumen de lo que necesita, en nuestro sistema de clientes (alojado en Supabase), para que un asesor le escriba; puede pedir que los eliminemos en cualquier momento por los medios de la sección de contacto. Además, por cada mensaje guardamos un registro técnico sin su contenido: la fecha y hora, el idioma, un identificador aleatorio de la conversación y un código irreversible derivado de su dirección IP. Lo usamos para evitar abusos del servicio y para saber cuántas conversaciones terminan en una solicitud de contacto, y lo conservamos hasta 12 meses. Las respuestas del asistente pueden contener errores: el precio y las condiciones que valen son los de su cotización.",
-      "lastUpdated": "Última actualización: diciembre de 2026. Al utilizar nuestros servicios, usted reconoce que ha leído, entendido y acepta las prácticas descritas en este Aviso de Privacidad."
+      "lastUpdated": "Última actualización: enero de 2027. Al utilizar nuestros servicios, usted reconoce que ha leído, entendido y acepta las prácticas descritas en este Aviso de Privacidad."
     },
     "cookiePolicy": {
       "title": "Política de Cookies",

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Check } from 'lucide-react'
 import Image from '@/components/ui/image'
+import { ServiceIcon } from '@/components/ui/service-icon'
 import { Button } from '@/components/ui/button'
 import { ScrollReveal } from '@/components/animations/scroll-reveal'
 import { MAIN_SERVICES, showcaseCase, startingPriceOf, marketingServices, secondaryServices } from '@/lib/main-services'
@@ -15,6 +16,11 @@ interface HomeServicesProps {
 }
 
 const WHATSAPP = '523325365558'
+
+const APP_SCREENS = [
+  { src: '/brand/app-avance.webp', es: 'App de imSoft: avance de un proyecto de demostración', en: 'imSoft app: progress of a demo project' },
+  { src: '/brand/app-asistente.webp', es: 'App de imSoft: asistente', en: 'imSoft app: assistant' },
+]
 
 /**
  * Services on the home page: five main ones with problem, deliverables, price and a real
@@ -54,10 +60,16 @@ export function HomeServices({ lang, services, portfolio, title, subtitle }: Hom
                       </span>
                     </Link>
                   ) : (
-                    <div className="flex aspect-[16/10] items-center justify-center bg-secondary px-8 text-center">
-                      <p className="text-2xl font-bold leading-tight text-primary">
-                        {es ? 'Tu marca en el celular de tus clientes' : 'Your brand on your customers’ phones'}
-                      </p>
+                    <div className="relative flex aspect-[16/10] items-start justify-center gap-5 overflow-hidden bg-secondary px-6 pt-6">
+                      {/* Our own client app, with demo data: the only app here that needs no client permission. */}
+                      {APP_SCREENS.map((screen, n) => (
+                        <div key={screen.src} className={`relative aspect-[1280/2856] w-[36%] shrink-0 overflow-hidden rounded-[1.1rem] border-4 border-[#07142E] bg-white shadow-xl ${n === 1 ? 'mt-8' : ''}`}>
+                          <Image src={screen.src} alt={es ? screen.es : screen.en} fill sizes="160px" className="object-cover object-top" />
+                        </div>
+                      ))}
+                      <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-foreground">
+                        {es ? 'Nuestra app: imSoft Clientes' : 'Our own app: imSoft Clientes'}
+                      </span>
                     </div>
                   )}
                   <div className="flex flex-1 flex-col gap-4 p-6">
@@ -102,7 +114,7 @@ export function HomeServices({ lang, services, portfolio, title, subtitle }: Hom
                 {secondary.map((s) => (
                   <li key={s.slug}>
                     <Link href={`/${lang}/services/${s.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-sm text-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
-                      {s.icon && <span aria-hidden>{s.icon}</span>}{s.title}
+                      <ServiceIcon slug={s.slug} className="size-3.5 shrink-0" />{s.title}
                     </Link>
                   </li>
                 ))}

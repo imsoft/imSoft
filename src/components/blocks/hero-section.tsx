@@ -182,14 +182,19 @@ export const HeroHeader = ({ dict, lang }: HeroHeaderProps) => {
             setIsScrolled(window.scrollY > 50)
         }
         window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
+        // A reload halfway down the page starts scrolled, with no scroll event to say so.
+        const frame = requestAnimationFrame(handleScroll)
+        return () => {
+            cancelAnimationFrame(frame)
+            window.removeEventListener('scroll', handleScroll)
+        }
     }, [])
     return (
         <header className="overflow-x-hidden">
             <nav
                 data-state={menuState && 'active'}
                 className="fixed z-20 w-full px-2 group max-w-full">
-                <div className={cn('mx-auto mt-2 max-w-6xl px-4 sm:px-6 transition-all duration-300 lg:px-12', isScrolled && 'bg-background/50 max-w-4xl rounded-2xl border backdrop-blur-lg lg:px-5')}>
+                <div className={cn('mx-auto mt-2 max-w-6xl px-4 sm:px-6 transition-all duration-300 lg:px-12', isScrolled && 'bg-background/90 max-w-4xl rounded-2xl border backdrop-blur-lg lg:px-5')}>
                     <div className="flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
                         <div className="flex w-full justify-between items-center lg:w-auto">
                             <Link

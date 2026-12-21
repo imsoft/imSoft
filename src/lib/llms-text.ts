@@ -64,7 +64,7 @@ ${services}
 Starting prices. Peso prices include Mexican VAT; dollar prices are for clients abroad, without it.
 
 - One-page website for a business that has none: ${price(BASIC_PAGE_OFFER)}, ready in ${BASIC_PAGE_OFFER.days} days
-- Landing page: from ${price(PRICE_FLOORS.landing)}
+- Landing page (Emprendedor plan): from ${price(PRICE_FLOORS.landing)}
 - Website with several sections: from ${price(PRICE_FLOORS['web-pages'])}
 - Online store: from ${price(PRICE_FLOORS['tiendas-en-linea'])}
 - Custom software: from ${price(PRICE_FLOORS['software-a-medida'])}

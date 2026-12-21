@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { createPublicClient } from '@/lib/supabase/public';
 import { generateMetadata as generateSEOMetadata, generateStructuredData } from '@/lib/seo';
 import { StructuredData } from '@/components/seo/structured-data';
-import { Check } from 'lucide-react';
+import { Check, Handshake, MapPin, Search, Target, Zap } from 'lucide-react';
 import Magnet from '@/components/ui/magnet';
 import type { Metadata } from 'next';
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
@@ -76,16 +76,16 @@ export default async function AboutPage({
 
   const values = isEs
     ? [
-        { icon: '🎯', title: 'Foco en resultados', description: 'No medimos el éxito en líneas de código entregadas, sino en si tu negocio creció gracias a lo que construimos.' },
-        { icon: '🔍', title: 'Transparencia total', description: 'Precio fijo desde el inicio, avances semanales visibles y acceso completo al código. Sin sorpresas ni letra chica.' },
-        { icon: '⚡', title: 'Tecnología actual', description: 'Usamos herramientas modernas y probadas que escalan con tu negocio. Nada de tecnología obsoleta que te encadene o que haya que reescribir en dos años.' },
-        { icon: '🤝', title: 'Socios, no proveedores', description: 'Nos importa que el proyecto funcione después del lanzamiento. Por eso acompañamos, capacitamos y seguimos disponibles.' },
+        { icon: Target, title: 'Foco en resultados', description: 'No medimos el éxito en líneas de código entregadas, sino en si tu negocio creció gracias a lo que construimos.' },
+        { icon: Search, title: 'Transparencia total', description: 'Precio fijo desde el inicio, avances semanales visibles y acceso completo al código. Sin sorpresas ni letra chica.' },
+        { icon: Zap, title: 'Tecnología actual', description: 'Usamos herramientas modernas y probadas que escalan con tu negocio. Nada de tecnología obsoleta que te encadene o que haya que reescribir en dos años.' },
+        { icon: Handshake, title: 'Socios, no proveedores', description: 'Nos importa que el proyecto funcione después del lanzamiento. Por eso acompañamos, capacitamos y seguimos disponibles.' },
       ]
     : [
-        { icon: '🎯', title: 'Results-focused', description: "We don't measure success in lines of code delivered, but in whether your business grew because of what we built." },
-        { icon: '🔍', title: 'Full transparency', description: 'Fixed price from the start, visible weekly progress, and complete code access. No surprises, no fine print.' },
-        { icon: '⚡', title: 'Current technology', description: 'We use modern, proven tools that scale with your business. No obsolete technology that locks you in or needs to be rewritten in two years.' },
-        { icon: '🤝', title: 'Partners, not vendors', description: "We care that the project works after launch. That's why we accompany, train, and stay available." },
+        { icon: Target, title: 'Results-focused', description: "We don't measure success in lines of code delivered, but in whether your business grew because of what we built." },
+        { icon: Search, title: 'Full transparency', description: 'Fixed price from the start, visible weekly progress, and complete code access. No surprises, no fine print.' },
+        { icon: Zap, title: 'Current technology', description: 'We use modern, proven tools that scale with your business. No obsolete technology that locks you in or needs to be rewritten in two years.' },
+        { icon: Handshake, title: 'Partners, not vendors', description: "We care that the project works after launch. That's why we accompany, train, and stay available." },
       ];
 
   const differentiators = isEs
@@ -117,7 +117,7 @@ export default async function AboutPage({
           <section className="py-20 md:py-28 bg-background">
             <ScrollReveal className="mx-auto max-w-4xl px-6 text-center" direction="up">
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary rounded-full px-4 py-2 text-sm font-semibold mb-6">
-                <span>🏢</span>
+                <MapPin className="size-4" aria-hidden />
                 <span>{isEs ? 'Guadalajara, México' : 'Guadalajara, Mexico'}</span>
               </div>
               <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
@@ -210,7 +210,9 @@ export default async function AboutPage({
                 {values.map((value, i) => (
                   <ScrollReveal key={i} direction="up" delay={i * 0.1}>
                     <div className="bg-muted/40 rounded-2xl p-6 border border-border h-full">
-                      <div className="text-4xl mb-4">{value.icon}</div>
+                      <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <value.icon className="size-6" aria-hidden />
+                      </div>
                       <h3 className="font-bold text-lg mb-2">{value.title}</h3>
                       <p className="text-muted-foreground text-sm leading-relaxed">{value.description}</p>
                     </div>

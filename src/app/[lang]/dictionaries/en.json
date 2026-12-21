@@ -651,7 +651,7 @@
         "cookies": "Cookie Policy"
       }
     },
-    "copyright": "© {year} imSoft, Inc. All rights reserved.",
+    "copyright": "© {year} imSoft. All rights reserved.",
     "cookieSettings": "Cookie Settings"
   },
   "cookies": {
@@ -690,7 +690,7 @@
     "terms": {
       "title": "Terms and Conditions",
       "metaDescription": "Terms and conditions for using imSoft services, website, and platforms.",
-      "intro": "These Terms and Conditions (\"Terms\") govern your access to and use of the websites, applications, products, and services (collectively, the \"Services\") provided by imSoft, Inc. (\"imSoft\", \"we\", \"us\", or \"our\"). By accessing or using our Services, you agree to be bound by these Terms. If you do not agree, do not use our Services.",
+      "intro": "These Terms and Conditions (\"Terms\") govern your access to and use of the websites, applications, products, and services (collectively, the \"Services\") provided by Brandon Uriel García Ramos, an individual doing business as imSoft (\"imSoft\", \"we\", \"us\", or \"our\"). By accessing or using our Services, you agree to be bound by these Terms. If you do not agree, do not use our Services.",
       "s1Title": "1. Definitions",
       "s1ServicesLabel": "Services:",
       "s1ServicesText": "Software development, consulting, hosting, support, dashboards, APIs, and any other offerings we make available to you, including updates and related documentation.",
@@ -759,14 +759,14 @@
       "s14Item4": "Our failure to enforce a provision is not a waiver of our right to enforce it later.",
       "s15Title": "15. Contact",
       "s15P": "For questions about these Terms, contact us through our contact page or at the email address published on our website.",
-      "lastUpdated": "Last updated: April 2026. By using our Services, you acknowledge that you have read and understood these Terms."
+      "lastUpdated": "Last updated: January 2027. By using our Services, you acknowledge that you have read and understood these Terms."
     },
     "privacy": {
       "title": "Privacy Policy",
       "metaDescription": "imSoft privacy notice. How we collect, use and protect your personal data.",
-      "intro": "This Privacy Notice describes how imSoft, Inc. (\"we\", \"us\", or \"our\") collects, uses, shares, and protects your personal information when you use our services, website, and related platforms. We are committed to protecting your privacy and being transparent about our practices.",
+      "intro": "This Privacy Notice describes how Brandon Uriel García Ramos, doing business as imSoft (\"we\", \"us\", or \"our\") collects, uses, shares, and protects your personal information when you use our services, website, and related platforms. We are committed to protecting your privacy and being transparent about our practices.",
       "s1Title": "1. Data Controller",
-      "s1P": "The controller of your personal data is imSoft, Inc., with address in Mexico. For any matter related to the processing of your personal data, you can contact us through our contact page.",
+      "s1P": "The controller of your personal data is Brandon Uriel García Ramos, doing business as imSoft, with address in Mexico. For any matter related to the processing of your personal data, you can contact us through our contact page.",
       "s2Title": "2. Information We Collect",
       "s2Intro": "We collect different types of personal and non-personal information:",
       "s2_1Title": "2.1. Information You Provide Directly to Us",
@@ -869,7 +869,7 @@
       "s16P": "The \"imSoft\" app for iPhone and Android is the client portal on your phone. To work, it processes: your email address and, if you sign in with Apple or Google, the name and email those services share with us; a technical device identifier (notification token) when you choose to receive alerts about the progress and payments of your projects; and the project, quote and payment data we already process as part of the service. We do not use this data for advertising or to track you across other apps or websites, and we do not share it with third parties other than the providers needed to run the service (Supabase for the database and sign-in; Apple and Google to deliver notifications; Stripe if you choose to pay by card). You can turn off alerts in your phone settings and delete your account from the \"Account\" screen of the app: this removes your access and your device identifier; project and payment records are kept for as long as Mexican tax law requires.",
       "s17Title": "17. Artificial intelligence assistant on the website and in the app",
       "s17P": "The chat on the home page and the \"Asistente\" tab of the client app are an automated artificial intelligence assistant, not a person. The messages you type there are sent to Anthropic, PBC (United States), the provider of the language model, only to generate the reply; do not type sensitive data, passwords or payment details in the chat. imSoft does not store the text of the conversation. If you ask to be contacted and type your name and your WhatsApp number, we store those two details, the name or type of your business if you mentioned it and a summary of what you need, in our customer system (hosted on Supabase), so an advisor can write to you; you can ask us to delete them at any time through the channels in the contact section. In addition, for each message we store a technical record without its content: the date and time, the language, a random identifier of the conversation and an irreversible code derived from your IP address. We use it to prevent abuse of the service and to know how many conversations end in a contact request, and we keep it for up to 12 months. The assistant's replies may contain errors: the price and terms that count are the ones in your quote.",
-      "lastUpdated": "Last updated: December 2026. By using our services, you acknowledge that you have read, understood, and agree to the practices described in this Privacy Notice."
+      "lastUpdated": "Last updated: January 2027. By using our services, you acknowledge that you have read, understood, and agree to the practices described in this Privacy Notice."
     },
     "cookiePolicy": {
       "title": "Cookie Policy",

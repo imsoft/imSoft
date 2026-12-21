@@ -1,106 +1,45 @@
 'use client'
 
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
 import { usePathname } from 'next/navigation'
-import React, { useRef, useEffect } from 'react'
-import enDict from './dictionaries/en.json'
-import esDict from './dictionaries/es.json'
+import { Button } from '@/components/ui/button'
+import { BrandLogo } from '@/components/brand/logo'
+import { StatusPage } from '@/components/brand/status-page'
 
-function NoiseContainer() {
-  const grainRef = useRef<HTMLCanvasElement | null>(null)
-
-  useEffect(() => {
-    const canvas = grainRef.current
-    if (!canvas) return
-
-    const ctx = canvas.getContext('2d', { alpha: true })
-    if (!ctx) return
-
-    let frame = 0
-    let animationId: number
-
-    const patternSize = 250
-    const patternRefreshInterval = 2
-    const patternAlpha = 15
-
-    const resize = () => {
-      if (!canvas) return
-      canvas.width = 600
-      canvas.height = 400
-    }
-
-    const drawGrain = () => {
-      const imageData = ctx.createImageData(600, 400)
-      const data = imageData.data
-
-      for (let i = 0; i < data.length; i += 4) {
-        const value = Math.random() * 255
-        data[i] = value
-        data[i + 1] = value
-        data[i + 2] = value
-        data[i + 3] = patternAlpha
-      }
-
-      ctx.putImageData(imageData, 0, 0)
-    }
-
-    const loop = () => {
-      if (frame % patternRefreshInterval === 0) {
-        drawGrain()
-      }
-      frame++
-      animationId = window.requestAnimationFrame(loop)
-    }
-
-    resize()
-    loop()
-
-    return () => {
-      window.cancelAnimationFrame(animationId)
-    }
-  }, [])
-
-  return (
-    <canvas
-      ref={grainRef}
-      className="pointer-events-none absolute top-0 left-0 w-full h-full"
-      style={{
-        imageRendering: 'pixelated'
-      }}
-    />
-  )
+const TEXT = {
+  es: {
+    title: 'Esta página no existe',
+    message: 'Puede que la hayamos movido o que la dirección tenga un error. Desde aquí puedes seguir.',
+    home: 'Ir al inicio',
+    services: 'Ver servicios',
+  },
+  en: {
+    title: 'This page doesn’t exist',
+    message: 'We may have moved it, or the address has a typo. You can carry on from here.',
+    home: 'Go to the home page',
+    services: 'See services',
+  },
 }
-
-const dicts = { en: enDict, es: esDict }
 
 export default function NotFound() {
-  const pathname = usePathname()
-  const lang = (pathname?.split('/')[1] === 'en' ? 'en' : 'es') as 'en' | 'es'
-  const dict = (dicts[lang] as { notFound?: { title?: string; message?: string; goBackHome?: string } }).notFound ?? { title: 'Not Found', message: 'The page you are looking for does not exist.', goBackHome: 'Go back home' }
+  const lang = usePathname()?.split('/')[1] === 'en' ? 'en' : 'es'
+  const t = TEXT[lang]
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background relative overflow-hidden">
-      <div style={{width: '600px', height: '400px', position: 'relative', overflow: 'hidden'}}>
-        <NoiseContainer />
-      </div>
-      <div className="absolute inset-0 flex flex-col items-center justify-center z-10">
-        <div className="text-center px-6">
-          <h1 className="text-9xl font-bold text-foreground mb-4">404</h1>
-          <h2 className="text-3xl font-semibold text-foreground mb-4">
-            {dict.title}
-          </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-md mx-auto">
-            {dict.message}
-          </p>
-          <Button asChild size="lg">
-            <Link href={`/${lang}`}>
-              {dict.goBackHome}
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </div>
+    <StatusPage
+      title={t.title}
+      message={t.message}
+      code={
+        // The seed of the logo stands in for the zero.
+        <p className="flex items-center gap-3 font-heading text-8xl font-extrabold leading-none text-primary md:text-9xl dark:text-white" role="img" aria-label="404">
+          <span aria-hidden>4</span>
+          <BrandLogo variant="symbol" className="h-20 md:h-28" title="" />
+          <span aria-hidden>4</span>
+        </p>
+      }
+    >
+      <Button asChild size="lg"><Link href={`/${lang}`}>{t.home}</Link></Button>
+      <Button asChild size="lg" variant="outline"><Link href={`/${lang}/services`}>{t.services}</Link></Button>
+    </StatusPage>
   )
 }
-
