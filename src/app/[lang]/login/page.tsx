@@ -8,14 +8,16 @@ import { Logo } from "@/components/blocks/hero-section";
 import { createClient } from '@/lib/supabase/server';
 import type { Metadata } from 'next';
 import { roleOf } from '@/lib/roles'
+import { safeReturnPath } from '@/lib/ai-connector/oauth'
 
 export const metadata: Metadata = {
   title: 'Iniciar sesión — imSoft',
   robots: { index: false, follow: false },
 };
 
-export default async function LoginPage({ params }: {
+export default async function LoginPage({ params, searchParams }: {
   params: Promise<{ lang: string }>;
+  searchParams: Promise<{ next?: string | string[] }>;
 }) {
   const { lang } = await params;
 
@@ -27,6 +29,8 @@ export default async function LoginPage({ params }: {
   // With an open session the form isn't shown: it looked like the session had been
   // closed when the user had just come in through /login (bookmark or link).
   const { data: { user } } = await supabase.auth.getUser();
+  const returnTo = safeReturnPath((await searchParams).next);
+  if (user && returnTo) redirect(returnTo);
   if (user) redirect(panelFor(roleOf(user), lang));
   
   // Fetch contact info
@@ -51,7 +55,7 @@ export default async function LoginPage({ params }: {
           </div>
 
           <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-            <LoginForm dict={dict} lang={lang} />
+            <LoginForm dict={dict} lang={lang} returnTo={returnTo} />
           </div>
         </div>
       </main>

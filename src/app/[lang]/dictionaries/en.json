@@ -155,7 +155,8 @@
         "messages": "Messages",
         "profile": "Profile",
         "documents": "Documents",
-        "billing": "Billing"
+        "billing": "Billing",
+        "aiAssistants": "Connect my AI"
       }
     },
     "common": {

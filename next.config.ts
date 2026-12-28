@@ -6,6 +6,11 @@ import { blogSlugLanguageRedirects } from "./src/config/blog-language-redirects"
 const nextConfig: NextConfig = {
   reactCompiler: true,
   compress: true,
+  async headers() {
+    // The consent page can't be shown inside another site, where a hidden button could be
+    // clicked by mistake.
+    return [{ source: '/:lang(es|en)/connect-ai', headers: [{ key: 'Content-Security-Policy', value: "frame-ancestors 'none'" }, { key: 'X-Frame-Options', value: 'DENY' }] }];
+  },
   async redirects() {
     return [
       // URLs del sitio anterior que Search Console reporta en 404.

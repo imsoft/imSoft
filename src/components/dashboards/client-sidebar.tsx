@@ -18,6 +18,7 @@ import {
   Inbox,
   CreditCard,
   FileSignature,
+  Sparkles,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -65,6 +66,11 @@ export function ClientSidebar({ dict, lang }: ClientSidebarProps) {
       title: dict.dashboard.client.nav.billing,
       url: `/${lang}/dashboard/client/billing`,
       icon: CreditCard,
+    },
+    {
+      title: dict.dashboard.client.nav.aiAssistants,
+      url: `/${lang}/dashboard/client/ai-assistants`,
+      icon: Sparkles,
     },
   ]
 

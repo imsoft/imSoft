@@ -13,7 +13,8 @@ async function ownershipFilter(db: SupabaseClient, user: Client): Promise<string
   const { data: companies } = await db.from('companies').select('id').eq('user_id', user.id)
   const companyIds = (companies ?? []).map((c) => c.id as string)
   const conditions = [
-    user.email ? `client_email.ilike.${user.email.replace(/[,()]/g, '')}` : null,
+    // "_" and "%" are wildcards here: unescaped, a_b@x.com would also match acb@x.com.
+    user.email ? `client_email.ilike.${user.email.replace(/[,()]/g, '').replace(/[\\%_]/g, '\\$&')}` : null,
     companyIds.length ? `company_id.in.(${companyIds.join(',')})` : null,
   ].filter(Boolean)
   return conditions.length ? conditions.join(',') : null
