@@ -56,6 +56,7 @@ export function businessSchema(lang: string) {
       closes: slot.closes,
     })),
     sameAs: [...BUSINESS.sameAs],
+    founder: { '@type': 'Person', name: BUSINESS.founder.name, url: BUSINESS.founder.url },
     // One contact point per function: Google shows them in the knowledge panel.
     contactPoint: [
       { '@type': 'ContactPoint', contactType: 'customer service', email: BUSINESS.email, telephone: BUSINESS.telephone, areaServed: 'MX', availableLanguage: [...BUSINESS.languages] },

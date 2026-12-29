@@ -61,6 +61,10 @@ describe('business schema', () => {
     }
   });
 
+  it('names the founder inline, without an @id reference', () => {
+    expect(org.founder).toEqual({ '@type': 'Person', name: 'Brandon García', url: 'https://brandonbybran.com' });
+  });
+
   it('is a single ProfessionalService node, not two linked companies', () => {
     // ProfessionalService already inherits from Organization. A second node joined by
     // parentOrganization would declare that imSoft has a parent company called imSoft.
