@@ -43,6 +43,11 @@ export const BUSINESS = {
     'https://www.tiktok.com/@weareimsoft',
     'https://www.threads.com/@weareimsoft',
   ],
+  /** Founder. His personal site also links back to imSoft. */
+  founder: {
+    name: 'Brandon García',
+    url: 'https://brandonbybran.com',
+  },
   languages: ['Spanish', 'English'],
   /**
    * Hours exactly as declared in Google Business Profile. Sunday closes earlier, so
