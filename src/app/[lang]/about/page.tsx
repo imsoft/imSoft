@@ -10,6 +10,7 @@ import Magnet from '@/components/ui/magnet';
 import type { Metadata } from 'next';
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { Counter } from "@/components/animations/counter";
+import { BUSINESS } from '@/config/business';
 
 // Public page: read with the cookie-less client so it's prerendered and cached (ISR).
 export const revalidate = 3600;
@@ -154,6 +155,13 @@ export default async function AboutPage({
                       {isEs
                         ? 'Hoy trabajamos con empresas de todos los tamaños — desde fundadores que lanzan su primer MVP hasta corporativos que necesitan digitalizar operaciones complejas.'
                         : 'Today we work with companies of all sizes — from founders launching their first MVP to corporations needing to digitize complex operations.'}
+                    </p>
+                    <p>
+                      {isEs ? 'La fundó Brandon García, que también explica tecnología a dueños de negocio en ' : 'It was founded by Brandon García, who also explains technology to business owners at '}
+                      <a href={BUSINESS.founder.url} className="font-semibold text-primary-foreground underline underline-offset-4">
+                        brandonbybran.com
+                      </a>
+                      .
                     </p>
                   </div>
                 </ScrollReveal>
