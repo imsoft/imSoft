@@ -67,7 +67,7 @@ export function DataTable<TData, TValue>({
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
-  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({ contact_type: false })
+  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({ contact_type: false, ideal_client: false })
   const [rowSelection, setRowSelection] = React.useState({})
   // pageIndex lives in state: with the index fixed at 0, "Siguiente" did not move forward.
   const [pagination, setPagination] = React.useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
@@ -185,7 +185,7 @@ export function DataTable<TData, TValue>({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {/* Type filter */}
           <div className="space-y-2">
             <Label htmlFor="type-filter">{lang === 'en' ? 'Type' : 'Tipo'}</Label>
@@ -227,6 +227,26 @@ export function DataTable<TData, TValue>({
                 {PLATFORMS.map((p) => (
                   <SelectItem key={p} value={p}>{p === 'website' && lang === 'en' ? 'Website' : PLATFORM_LABEL[p]}</SelectItem>
                 ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Ideal client filter */}
+          <div className="space-y-2">
+            <Label htmlFor="ideal-client-filter">{lang === 'en' ? 'Ideal client' : 'Cliente ideal'}</Label>
+            <Select
+              value={(table.getColumn('ideal_client')?.getFilterValue() as string) ?? 'all'}
+              onValueChange={(value) =>
+                table.getColumn('ideal_client')?.setFilterValue(value === 'all' ? '' : value)
+              }
+            >
+              <SelectTrigger id="ideal-client-filter" className="w-full">
+                <SelectValue placeholder={lang === 'en' ? 'All contacts' : 'Todos'} />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{lang === 'en' ? 'All contacts' : 'Todos'}</SelectItem>
+                <SelectItem value="ideal">{lang === 'en' ? 'Ideal clients only' : 'Solo clientes ideales'}</SelectItem>
+                <SelectItem value="ideal-with-owner">{lang === 'en' ? 'Ideal, owner known' : 'Ideales con nombre de quien decide'}</SelectItem>
               </SelectContent>
             </Select>
           </div>

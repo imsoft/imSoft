@@ -20,6 +20,7 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { prepareEmail } from '@/components/crm/prepare-email'
 import { matchesSocialFilter, socialsOf } from '@/lib/contact-socials'
+import { matchesIdealClientFilter } from '@/lib/ideal-client'
 import { channelsOf } from '@/lib/social-message'
 import { isInvalidEmail } from '@/lib/invalid-email'
 import { emailAction, emailStatusLabel, type EmailStatus } from '@/lib/email-status'
@@ -510,6 +511,12 @@ export function createColumns({ lang, onDelete, isDeleting }: ColumnsProps): Col
       header: lang === 'en' ? 'Type' : 'Tipo',
       enableHiding: false,
       filterFn: (row, _id, value) => !value || value === 'all' || row.original.contact_type === value,
+    },
+    {
+      // Hidden: it only feeds the "Ideal client" filter.
+      id: 'ideal_client',
+      enableHiding: false,
+      filterFn: (row, _id, value) => matchesIdealClientFilter(row.original.tags, value),
     },
     {
       id: 'socials',
