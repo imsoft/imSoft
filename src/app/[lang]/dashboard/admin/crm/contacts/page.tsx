@@ -6,6 +6,8 @@ import { Plus, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { ContactsTable } from './contacts-table'
 import { isAdmin } from '@/lib/roles'
+import { fetchAll } from '@/lib/supabase/fetch-all'
+import type { Contact } from '@/types/database'
 
 export default async function ContactsPage({ params }: {
   params: Promise<{ lang: string }>
@@ -28,11 +30,15 @@ export default async function ContactsPage({ params }: {
     redirect(`/${lang}/dashboard/client`)
   }
 
-  // Fetch all contacts
-  const { data: contacts } = await supabase
-    .from('contacts')
-    .select('*')
-    .order('created_at', { ascending: false })
+  // Fetch all contacts, page by page: a plain select stops at 1,000 rows (fetchAll).
+  const contacts = await fetchAll<Contact>((from, to) =>
+    supabase
+      .from('contacts')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .order('id')
+      .range(from, to),
+  )
 
   return (
     <div className="space-y-6">
@@ -61,7 +67,7 @@ export default async function ContactsPage({ params }: {
           </Link>
         </Button>
       </div>
-      <ContactsTable contacts={contacts || []} dict={dict} lang={lang} />
+      <ContactsTable contacts={contacts} dict={dict} lang={lang} />
     </div>
   )
 }
