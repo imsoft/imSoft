@@ -16,11 +16,11 @@ describe('robots.txt', () => {
     expect(r.sitemap).toMatch(/\/sitemap\.xml$/)
   })
 
-  it('blocks AI training and SEO crawlers but not search engines or AI search bots', () => {
+  it('blocks bulk scrapers and SEO crawlers but not search engines or the main AI bots', () => {
     const blocked = rules.find((x) => Array.isArray(x.userAgent))!
     expect(blocked.disallow).toBe('/')
     expect(blocked.userAgent).toEqual(BLOCKED_BOTS)
-    for (const bot of ['GPTBot', 'CCBot', 'Bytespider', 'AhrefsBot']) expect(BLOCKED_BOTS).toContain(bot)
-    for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot']) expect(BLOCKED_BOTS).not.toContain(bot)
+    for (const bot of ['CCBot', 'Bytespider', 'AhrefsBot']) expect(BLOCKED_BOTS).toContain(bot)
+    for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot', 'GPTBot', 'ClaudeBot', 'Google-Extended']) expect(BLOCKED_BOTS).not.toContain(bot)
   })
 })

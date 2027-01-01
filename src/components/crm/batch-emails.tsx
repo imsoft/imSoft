@@ -1,9 +1,10 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { BrandLoader } from '@/components/brand/logo'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
-import { Loader2, Mail, Sparkles, X } from 'lucide-react'
+import { Mail, Sparkles, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { quotaWarning, batchSummary, type DailyQuota, type BatchResult } from '@/lib/batch-send'
 
@@ -64,7 +65,7 @@ export function BatchEmails({ lang, selected, clear, quota }: Props) {
     return (
       <div className="mb-3 overflow-hidden rounded-lg border border-primary/30 bg-primary/5" role="status" aria-live="polite">
         <div className="flex flex-wrap items-center gap-3 p-3 text-sm">
-          <Loader2 className="h-5 w-5 shrink-0 animate-spin text-primary" aria-hidden />
+          <BrandLoader className="size-8 shrink-0" label={es ? 'Escribiendo correos' : 'Writing emails'} />
           <div className="min-w-0 flex-1">
             <p className="font-medium tabular-nums">
               {es ? `Escribiendo ${progress.done + 1} de ${progress.total}` : `Writing ${progress.done + 1} of ${progress.total}`}

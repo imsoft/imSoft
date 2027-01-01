@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { blogPostEmail, appLoginCodeEmail, contactEmail, contractSignedEmail, quoteAcceptedEmail, quoteToClientEmail, blogNotifyFailedEmail, taskCompletedEmail } from './templates'
+import { blogPostEmail, appLoginCodeEmail, contactEmail, contractSignedEmail, quoteAcceptedEmail, quoteToClientEmail, blogNotifyFailedEmail, taskCompletedEmail, adminNoticeEmail } from './templates'
 
 const all = () => [
   quoteAcceptedEmail({ name: 'Álvaro Gutiérrez', number: 'COT-2026-001', title: 'Plataforma de avalúos', client: 'Álvaro', company: 'Valuadores de los Altos', total: '$199,404.00', quoteId: 'q1' }),
@@ -16,8 +16,8 @@ describe('platform emails', () => {
   it('all use the imSoft template and none the old colors', () => {
     for (const c of all()) {
       expect(c.subject.length).toBeGreaterThan(3)
-      expect(c.html).toContain('imsoft-isotipo-correo-v3.png')
-      expect(c.html).toContain('#1e88e5')
+      expect(c.html).toContain('correo-horizontal-azul.png')
+      expect(c.html).toContain('#1D4ED8')
       expect(c.html).not.toMatch(/#667eea|#764ba2|#6366f1|#a5b4fc/i)
     }
   })
@@ -51,5 +51,15 @@ describe('platform emails', () => {
     expect(c.subject).toBe('48291637 es tu código para entrar a imSoft')
     expect(c.html).toContain('48291637')
     expect(c.html).toContain('Vence en 60 minutos')
+  })
+})
+
+describe('adminNoticeEmail', () => {
+  it('wraps payment notices in the branded layout and escapes the text', () => {
+    const e = adminNoticeEmail({ subject: 'Plan liquidado', title: 'Plan liquidado', message: 'Pago <final>', rows: [['Proyecto', 'p_1']] })
+    expect(e.subject).toBe('Plan liquidado')
+    expect(e.html).toContain('correo-horizontal-azul.png')
+    expect(e.html).toContain('Pago &lt;final&gt;')
+    expect(e.html).toContain('p_1')
   })
 })

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Check, ArrowRight } from 'lucide-react'
+import { ArrowRight, Boxes, Check, Code2, Globe, Rocket, Sprout, Star } from 'lucide-react'
 import type { Dictionary } from '@/app/[lang]/dictionaries'
 import { ScrollReveal } from "@/components/animations/scroll-reveal"
 import { INSTALLMENT_TERMS, INSTALLMENTS_SAMPLE_TERM, amountFromPrice, installmentsLabel } from '@/lib/installments'
@@ -19,7 +19,7 @@ export function PricingSection({ dict, lang }: PricingSectionProps) {
 
   const tiers = [
     {
-      icon: '🌱',
+      icon: Sprout,
       name: isEs ? 'Emprendedor' : 'Starter',
       slug: 'web-pages',
       price: startingPriceLabel('landing', lang),
@@ -32,7 +32,7 @@ export function PricingSection({ dict, lang }: PricingSectionProps) {
       highlight: false,
     },
     {
-      icon: '🖥️',
+      icon: Globe,
       name: isEs ? 'Páginas Web' : 'Web Pages',
       slug: 'web-pages',
       price: startingPriceLabel('web-pages', lang),
@@ -45,7 +45,7 @@ export function PricingSection({ dict, lang }: PricingSectionProps) {
       highlight: false,
     },
     {
-      icon: '💻',
+      icon: Code2,
       name: isEs ? 'Software a la Medida' : 'Custom Software',
       slug: 'software-a-medida',
       price: startingPriceLabel('software-a-medida', lang),
@@ -58,7 +58,7 @@ export function PricingSection({ dict, lang }: PricingSectionProps) {
       highlight: true,
     },
     {
-      icon: '🚀',
+      icon: Rocket,
       name: isEs ? 'Producto Digital / MVP' : 'Digital Product / MVP',
       slug: 'desarrollo-de-mvp',
       price: startingPriceLabel('desarrollo-de-mvp', lang),
@@ -71,7 +71,7 @@ export function PricingSection({ dict, lang }: PricingSectionProps) {
       highlight: false,
     },
     {
-      icon: '🏢',
+      icon: Boxes,
       name: isEs ? 'Plataforma Completa' : 'Full Platform',
       slug: 'software-a-medida',
       price: startingPriceLabel('plataforma-completa', lang),
@@ -131,15 +131,16 @@ export function PricingSection({ dict, lang }: PricingSectionProps) {
               >
                 {tier.highlight && (
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <span className="bg-primary text-primary-foreground text-xs font-bold px-4 py-1.5 rounded-full shadow-lg border border-white/80">
-                      {isEs ? '⭐ Más popular' : '⭐ Most popular'}
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap bg-primary text-primary-foreground text-xs font-bold px-4 py-1.5 rounded-full shadow-lg border border-white/80">
+                      <Star className="size-3 fill-current" aria-hidden />
+                      {isEs ? 'Más popular' : 'Most popular'}
                     </span>
                   </div>
                 )}
 
                 <div>
-                  <div className="text-3xl mb-3 transition-transform duration-300 group-hover:scale-110 inline-block">
-                    {tier.icon}
+                  <div className={`mb-4 flex size-12 items-center justify-center rounded-xl ${tier.highlight ? 'bg-primary/10 text-primary' : 'bg-primary-foreground/15 text-primary-foreground'}`}>
+                    <tier.icon className="size-6" aria-hidden />
                   </div>
                   <h3 className={`text-xl font-bold mb-1 ${tier.highlight ? 'text-foreground' : 'text-primary-foreground'}`}>
                     {tier.name}

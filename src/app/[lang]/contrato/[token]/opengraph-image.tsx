@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { OG_SIZE, truncate, documentCard } from '@/lib/og-document'
+import { loadBrandFonts } from '@/lib/og-brand'
 
 export const runtime = 'edge'
 export const size = OG_SIZE
@@ -20,5 +21,5 @@ export default async function Image({ params }: { params: Promise<{ lang: string
       d = { kind: 'Contrato', number: row.number, title: truncate(q.title || d.title, 90), client: truncate(q.client_company || q.client_name || '', 60), footer: row.status === 'signed' ? 'Firmado en línea' : 'Revisa y firma en línea' }
     }
   } catch {}
-  return new ImageResponse(documentCard(d), size)
+  return new ImageResponse(documentCard(d), { ...size, fonts: await loadBrandFonts() })
 }

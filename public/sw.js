@@ -4,12 +4,13 @@
 // v3: offline.html con el logo incrustado (data URI) y centrado corregido.
 // Subir la version fuerza la reinstalacion: si no, los clientes que ya tienen
 // offline.html precacheado nunca verian el nuevo.
-const CACHE_NAME = 'imsoft-cache-v4';
+// v5: marca 2027 (logo Semilla, colores y offline.html nuevos).
+const CACHE_NAME = 'imsoft-cache-v5';
 const OFFLINE_URL = '/offline.html';
 
 const ASSETS_TO_CACHE = [
   '/manifest.json',
-  '/logos/logo-imsoft-blue.png',
+  '/brand/favicon.svg',
   OFFLINE_URL
 ];
 

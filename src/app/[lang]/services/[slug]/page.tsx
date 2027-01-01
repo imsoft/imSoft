@@ -126,7 +126,7 @@ export default async function ServicePage({ params }: {
 
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imsoft.io';
   const serviceUrl = `${SITE_URL}/${lang}/services/${slug}`;
-  const serviceImage = service.image_url || `${SITE_URL}/logos/logo-imsoft-blue.png`;
+  const serviceImage = service.image_url || `${SITE_URL}/brand/og-default.png`;
 
   const whatsappUrl = `https://wa.me/523325365558?text=${encodeURIComponent(
     lang === 'es'

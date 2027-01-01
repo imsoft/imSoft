@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type K
 import { ArrowUp, Maximize2, Minimize2, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { BrandLoader, BrandLogo } from '@/components/brand/logo'
 import { ASSISTANT_EVENT } from '@/lib/cta-events'
 import { MAX_USER_CHARS, assistantLang, textParts, type AssistantLang, type ChatMessage } from '@/lib/site-assistant-text'
 
@@ -55,7 +56,7 @@ const COPY: Record<
     placeholderStarted: 'Escribe tu mensaje…',
     badge: 'Asistente de imSoft · IA',
     send: 'Enviar',
-    typing: 'Escribiendo…',
+    typing: 'Pensando…',
     failed: 'No pude responder en este momento.',
     person: '¿Prefieres hablar con una persona?',
     personLink: 'Habla con un asesor por WhatsApp',
@@ -85,7 +86,7 @@ const COPY: Record<
     placeholderStarted: 'Type your message…',
     badge: 'imSoft assistant · AI',
     send: 'Send',
-    typing: 'Typing…',
+    typing: 'Thinking…',
     failed: "I couldn't answer right now.",
     person: 'Would you rather talk to a person?',
     personLink: 'Chat with an advisor on WhatsApp',
@@ -108,6 +109,53 @@ function Reply({ text }: { text: string }) {
           <span key={i}>{part.text}</span>
         ),
       )}
+    </>
+  )
+}
+
+/**
+ * Characters to show of a reply that is still arriving. The server streams in large chunks, so
+ * the text used to land all at once; this lets it run out at a reading pace that speeds up when
+ * a lot is pending (it never falls more than a couple of seconds behind). Reduced motion: all at once.
+ */
+export function nextRevealCount(shown: number, target: number, elapsedMs: number): number {
+  if (shown >= target) return target
+  const charsPerSecond = Math.min(700, Math.max(70, (target - shown) * 1.6))
+  return Math.min(target, shown + Math.max(1, Math.round((charsPerSecond * elapsedMs) / 1000)))
+}
+
+/** The latest reply, written out progressively with a caret; reports when it has caught up. */
+function StreamingReply({ text, streaming, onTyping }: { text: string; streaming: boolean; onTyping: (typing: boolean) => void }) {
+  // With reduced motion the reply shows whole as it arrives.
+  const [still] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [shown, setShown] = useState(still ? Number.MAX_SAFE_INTEGER : 0)
+  const targetRef = useRef(text.length)
+  useEffect(() => {
+    targetRef.current = text.length
+  }, [text.length])
+  const typing = shown < text.length || streaming
+
+  useEffect(() => {
+    if (still) return
+    let frame = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const elapsed = now - last
+      last = now
+      setShown((prev) => nextRevealCount(prev, targetRef.current, elapsed))
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [still])
+
+  useEffect(() => onTyping(typing), [typing, onTyping])
+  useEffect(() => () => onTyping(false), [onTyping])
+
+  return (
+    <>
+      <Reply text={text.slice(0, shown)} />
+      {typing && <span aria-hidden className="ml-0.5 bg-[#60A5FA] inline-block h-[1em] w-[3px] translate-y-[0.15em] animate-pulse rounded-full" />}
     </>
   )
 }
@@ -202,6 +250,8 @@ export function HeroAssistant({ lang }: { lang: string }) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
+  // The latest reply is still being written out on screen (it can lag a bit behind the stream).
+  const [typing, setTyping] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // 'growing' and 'shrinking' are the two animated stretches between the chat in the page
   // and the chat as a dialog. While either runs, `box` holds the rectangle being animated.
@@ -225,6 +275,15 @@ export function HeroAssistant({ lang }: { lang: string }) {
     const list = listRef.current
     if (list) list.scrollTop = list.scrollHeight
   }, [messages, expanded])
+
+  // While the reply is written out the list grows without `messages` changing: keep the end in view.
+  useEffect(() => {
+    const list = listRef.current
+    if (!list || !typing) return
+    const observer = new MutationObserver(() => { list.scrollTop = list.scrollHeight })
+    observer.observe(list, { subtree: true, childList: true, characterData: true })
+    return () => observer.disconnect()
+  }, [typing])
 
   useEffect(() => () => {
     if (resizeTimer.current) window.clearTimeout(resizeTimer.current)
@@ -400,16 +459,9 @@ export function HeroAssistant({ lang }: { lang: string }) {
           // Settled as a dialog, CSS places it, so it follows the window if it is resized.
           expanded && !box && 'inset-2 mx-auto max-w-4xl sm:inset-5 lg:inset-y-8',
         )}>
-        {/* Glow behind the card: what makes the chat the brightest thing in the hero. */}
-        {!expanded && (
-          <div
-            aria-hidden
-            className="bg-primary/25 pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 rounded-[3rem] blur-3xl motion-safe:animate-[pulse_7s_ease-in-out_infinite]"
-          />
-        )}
 
-        {/* One-pixel gradient frame around the card. */}
-        <div className={cn('from-primary/70 via-primary/10 to-primary/50 rounded-3xl bg-linear-to-br p-px shadow-2xl shadow-zinc-950/20', expanded && 'flex min-h-0 flex-1 flex-col')}>
+        {/* Marco de un pixel en el color de la marca (sin degradados, marca 2027). */}
+        <div className={cn('bg-primary/40 rounded-3xl p-px shadow-xl', expanded && 'flex min-h-0 flex-1 flex-col')}>
           <div className={cn('bg-background/95 rounded-[calc(1.5rem-1px)] backdrop-blur-sm', expanded && 'flex min-h-0 flex-1 flex-col')}>
             <div className="flex items-center justify-between gap-3 border-b px-4 py-2.5 sm:px-5">
               <span className="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
@@ -436,21 +488,33 @@ export function HeroAssistant({ lang }: { lang: string }) {
                 className={cn('space-y-3 overflow-y-auto px-4 pt-4 sm:px-5 sm:pt-5', expanded ? 'min-h-0 flex-1' : 'max-h-[min(24rem,55svh)]')}>
                 {messages.map((m, i) => (
                   <div key={i} className={cn('flex flex-col', m.role === 'user' ? 'items-end' : 'items-start')}>
-                    <div
-                      className={cn(
-                        'rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap',
-                        expanded ? 'max-w-[88%] sm:max-w-[75%]' : 'max-w-[88%]',
-                        m.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-md' : 'bg-muted rounded-bl-md',
-                      )}>
-                      {m.content ? <Reply text={m.content} /> : <span className="text-muted-foreground animate-pulse">{copy.typing}</span>}
+                    <div className={cn('animate-in fade-in-0 slide-in-from-bottom-2 flex w-full items-end gap-2 duration-300 motion-reduce:animate-none', m.role === 'user' ? 'justify-end' : 'justify-start')}>
+                      {/* The assistant's "profile picture": the seed, animated while it thinks. */}
+                      {m.role === 'assistant' && <AssistantAvatar thinking={!m.content} label={copy.typing} />}
+                      <div
+                        className={cn(
+                          'rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap',
+                          expanded ? 'max-w-[88%] sm:max-w-[75%]' : 'max-w-[88%]',
+                          m.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-md' : 'bg-muted rounded-bl-md',
+                        )}>
+                        {m.content ? (
+                          m.role === 'assistant' && i === messages.length - 1 ? (
+                            <StreamingReply text={m.content} streaming={pending} onTyping={setTyping} />
+                          ) : (
+                            <Reply text={m.content} />
+                          )
+                        ) : (
+                          <span className="text-muted-foreground">{copy.typing}</span>
+                        )}
+                      </div>
                     </div>
                     {/* The way to a person, right under the latest reply: few visitors read the note below the chat. */}
-                    {m.role === 'assistant' && i === messages.length - 1 && !pending && m.content && !m.content.includes('wa.me/') && (
+                    {m.role === 'assistant' && i === messages.length - 1 && !pending && !typing && m.content && !m.content.includes('wa.me/') && (
                       <a
                         href={`${WHATSAPP_URL}?text=${encodeURIComponent(copy.whatsappText)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground mt-1.5 ml-1 inline-flex items-center gap-1.5 text-xs font-medium underline-offset-4 hover:underline">
+                        className="text-muted-foreground hover:text-foreground mt-1.5 ml-11 inline-flex items-center gap-1.5 text-xs font-medium underline-offset-4 hover:underline">
                         <MessageCircle className="size-3.5" aria-hidden />
                         {copy.whatsappReply}
                       </a>
@@ -518,5 +582,14 @@ export function HeroAssistant({ lang }: { lang: string }) {
         )}
       </div>
     </div>
+  )
+}
+
+/** Round avatar next to each reply: the brand seed, or the Malla C loader while the reply is on its way. */
+function AssistantAvatar({ thinking, label }: { thinking: boolean; label: string }) {
+  return (
+    <span className="bg-secondary ring-border inline-flex size-9 shrink-0 items-center justify-center rounded-full ring-1" aria-hidden={!thinking}>
+      {thinking ? <BrandLoader className="size-7" label={label} /> : <BrandLogo variant="symbol" className="size-5" title="imSoft" />}
+    </span>
   )
 }

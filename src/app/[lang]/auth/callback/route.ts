@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { roleOf } from '@/lib/roles'
+import { RETURN_COOKIE, safeReturnPath } from '@/lib/ai-connector/oauth'
 
 export async function GET(
   request: NextRequest,
@@ -10,6 +11,13 @@ export async function GET(
   const { lang } = await params
   const requestUrl = new URL(request.url)
   const code = requestUrl.searchParams.get('code')
+  // The client came from the consent page of the AI connector: take them back there.
+  const returnTo = safeReturnPath(request.cookies.get(RETURN_COOKIE)?.value)
+  const goTo = (path: string) => {
+    const response = NextResponse.redirect(`${requestUrl.origin}${returnTo ?? path}`)
+    response.cookies.delete(RETURN_COOKIE)
+    return response
+  }
 
   if (code) {
     const supabase = await createClient()
@@ -43,16 +51,16 @@ export async function GET(
           })
 
           // Redirect to the client dashboard
-          return NextResponse.redirect(`${requestUrl.origin}/${lang}/dashboard/client`)
+          return goTo(`/${lang}/dashboard/client`)
         }
 
         // For existing users, redirect by role
         const userRole = roleOf(user)
 
         if (userRole === 'admin') {
-          return NextResponse.redirect(`${requestUrl.origin}/${lang}/dashboard/admin`)
+          return goTo(`/${lang}/dashboard/admin`)
         } else {
-          return NextResponse.redirect(`${requestUrl.origin}/${lang}/dashboard/client`)
+          return goTo(`/${lang}/dashboard/client`)
         }
       }
     }

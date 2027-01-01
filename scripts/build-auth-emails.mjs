@@ -20,7 +20,7 @@ const withVariables = (html) =>
 
 const footer = ['Si no pediste esto, ignora este correo: tu cuenta sigue segura.']
 const note = paragraph('Si el botón no funciona, copia y pega este enlace en tu navegador:', { muted: true, small: true }) +
-  `<p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#6b7280;word-break:break-all">${URL_MARKER}</p>`
+  `<p style="margin:0 0 16px;font-family:Manrope,Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#4A5878;word-break:break-all">${URL_MARKER}</p>`
 
 const templates = [
   {
@@ -94,7 +94,7 @@ const templates = [
       label: 'Verificación',
       title: 'Confirma que eres tú',
       body: paragraph('Para continuar, escribe este código en imSoft:') +
-        `<p style="margin:0 0 20px;padding:18px;background:#e8f2fd;border-radius:10px;text-align:center;font-family:Menlo,Consolas,monospace;font-size:32px;font-weight:bold;letter-spacing:8px;color:#1565c0">__TOKEN__</p>` +
+        `<p style="margin:0 0 20px;padding:18px;background:#EFF4FF;border-radius:10px;text-align:center;font-family:Menlo,Consolas,monospace;font-size:32px;font-weight:bold;letter-spacing:8px;color:#0B2A6B">__TOKEN__</p>` +
         paragraph('El código caduca en unos minutos.', { muted: true, small: true }),
       footer,
     }),

@@ -6,7 +6,7 @@ import {
 } from '@/config/business';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imsoft.io';
-const LOGO = `${SITE_URL}/logos/logo-imsoft-blue.png`;
+const LOGO = `${SITE_URL}/brand/horizontal-azul.png`;
 
 /**
  * Business identity in JSON-LD, emitted once in the root layout.

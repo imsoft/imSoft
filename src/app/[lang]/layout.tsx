@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { notFound } from 'next/navigation';
 import { getDictionary, hasLocale } from './dictionaries';
@@ -16,16 +16,27 @@ import { WhatsAppButton } from '@/components/ui/whatsapp-button';
 import { CtaTracker } from '@/components/analytics/cta-tracker';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+// Marca 2027: Manrope para el texto y Plus Jakarta Sans para los títulos.
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1e9df1',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#07142E' },
+  ],
 };
 
 export async function generateMetadata({
@@ -60,17 +71,19 @@ export default async function RootLayout({
     <html
       lang={lang === 'es' ? 'es-MX' : 'en'}
       suppressHydrationWarning
-      className="overflow-x-hidden"
+      // The next/font variables go on <html> (= :root), where globals.css reads them to build
+      // --font-sans and --font-heading. On <body> they were invisible to :root and the site fell
+      // back to the system font.
+      className={`${manrope.variable} ${jakarta.variable} overflow-x-hidden`}
     >
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#1e9df1" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="imSoft" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/manifest/ios/32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/manifest/ios/16.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/manifest/ios/180.png" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
         {/* Preconnect to critical resources to improve FCP */}
         <link rel="preconnect" href="https://wuttmqoohdsgbsdbanoj.supabase.co" />
         <link rel="preconnect" href="https://ik.imagekit.io" />
@@ -120,7 +133,7 @@ export default async function RootLayout({
       </head>
       {/* No overflow-x-hidden on body: with <html> already clipped, body would become a
           scroll container that never scrolls and would break every position: sticky. */}
-      <body className={`${montserrat.variable} antialiased`}>
+      <body className="font-sans antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

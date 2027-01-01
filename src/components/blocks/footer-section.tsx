@@ -196,7 +196,7 @@ export function FooterSection({ dict, lang, contactData }: FooterSectionProps) {
         <div className="mt-24 border-t border-border pt-12 xl:grid xl:grid-cols-3 xl:gap-8">
           <div>
             <Link href={`/${lang}`} className="flex items-center justify-start">
-              <Logo className="h-16 w-16" />
+              <Logo className="h-12" />
             </Link>
 
             {/*

@@ -8,14 +8,18 @@ import type { Locale } from '@/app/[lang]/dictionaries'
 interface GoogleButtonProps {
   lang: Locale
   mode: 'signin' | 'signup'
+  /** Page to go back to after signing in; the callback reads it from a cookie. */
+  returnTo?: string | null
 }
 
-export function GoogleButton({ lang, mode }: GoogleButtonProps) {
+export function GoogleButton({ lang, mode, returnTo }: GoogleButtonProps) {
   const [isLoading, setIsLoading] = useState(false)
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true)
     try {
+      // Without a destination it's cleared, so an abandoned attempt doesn't come back later.
+      document.cookie = `after_login=${encodeURIComponent(returnTo ?? '')}; path=/; max-age=${returnTo ? 600 : 0}; samesite=lax`
       const supabase = createClient()
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',

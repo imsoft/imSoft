@@ -36,7 +36,7 @@ const createFormSchema = (dict: Dictionary) => z.object({
   }),
 })
 
-export default function LoginForm({ dict, lang }: LoginFormProps) {
+export default function LoginForm({ dict, lang, returnTo }: LoginFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [captchaToken, setCaptchaToken] = useState<string>()
@@ -93,13 +93,9 @@ export default function LoginForm({ dict, lang }: LoginFormProps) {
         const userRole = roleOf(user)
         
         // Use window.location to force a full reload so the cookies are read
-        if (userRole === 'admin') {
-          window.location.href = `/${lang}/dashboard/admin`
-        } else {
-          window.location.href = `/${lang}/dashboard/client`
-        }
+        window.location.assign(returnTo ?? (userRole === 'admin' ? `/${lang}/dashboard/admin` : `/${lang}/dashboard/client`))
       } else {
-        window.location.href = `/${lang}`
+        window.location.assign(`/${lang}`)
       }
     } catch {
       captchaRef.current?.reset()
@@ -201,7 +197,7 @@ export default function LoginForm({ dict, lang }: LoginFormProps) {
         </div>
 
         <div className="mt-6">
-          <GoogleButton lang={lang} mode="signin" />
+          <GoogleButton lang={lang} mode="signin" returnTo={returnTo} />
         </div>
       </div>
 

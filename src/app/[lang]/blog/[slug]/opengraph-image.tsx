@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { OgCard, OgEyebrow, OgTitle, OgText, loadBrandFonts } from '@/lib/og-brand'
 
 export const runtime = 'edge'
 export const size = { width: 1200, height: 630 }
@@ -44,97 +45,18 @@ export default async function Image({
   }
 
   const shortExcerpt = excerpt.length > 110 ? excerpt.slice(0, 107) + '…' : excerpt
-  const titleSize = title.length > 50 ? '44px' : title.length > 30 ? '56px' : '68px'
+  const titleSize = title.length > 60 ? 44 : title.length > 36 ? 54 : 64
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%)',
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          padding: '64px 80px',
-          fontFamily: 'system-ui, -apple-system, sans-serif',
-        }}
+      <OgCard
+        footer={isEs ? 'Blog de imSoft' : 'imSoft blog'} footerRight="imsoft.io/blog"
       >
-        {/* Logo */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '12px',
-              background: '#1e9df1',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <span style={{ color: 'white', fontSize: '26px', fontWeight: 700 }}>i</span>
-          </div>
-          <span style={{ color: 'white', fontSize: '30px', fontWeight: 700, letterSpacing: '-0.5px' }}>
-            imSoft
-          </span>
-        </div>
-
-        {/* Content */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', maxWidth: '900px' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              background: 'rgba(99, 102, 241, 0.15)',
-              border: '1px solid rgba(99, 102, 241, 0.35)',
-              borderRadius: '100px',
-              padding: '8px 22px',
-              width: 'fit-content',
-            }}
-          >
-            <span style={{ color: '#a5b4fc', fontSize: '15px', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-              {category || (isEs ? 'Blog' : 'Blog')}
-            </span>
-          </div>
-
-          <div
-            style={{
-              color: 'white',
-              fontSize: titleSize,
-              fontWeight: 800,
-              lineHeight: 1.1,
-              letterSpacing: '-1px',
-            }}
-          >
-            {title}
-          </div>
-
-          {shortExcerpt && (
-            <div
-              style={{
-                color: '#94a3b8',
-                fontSize: '22px',
-                lineHeight: 1.55,
-                maxWidth: '820px',
-              }}
-            >
-              {shortExcerpt}
-            </div>
-          )}
-        </div>
-
-        {/* Footer */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '36px', height: '3px', borderRadius: '2px', background: '#1e9df1' }} />
-          <span style={{ color: '#475569', fontSize: '17px', letterSpacing: '0.02em' }}>
-            imsoft.io/blog
-          </span>
-        </div>
-      </div>
+        <OgEyebrow>{category || 'Blog'}</OgEyebrow>
+        <OgTitle size={titleSize}>{title}</OgTitle>
+        {shortExcerpt ? <OgText>{shortExcerpt}</OgText> : null}
+      </OgCard>
     ),
-    { ...size },
+    { ...size, fonts: await loadBrandFonts() },
   )
 }

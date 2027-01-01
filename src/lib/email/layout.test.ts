@@ -4,13 +4,13 @@ import { progressBar, button, dataTable, callout, emailLayout, esc, plainText, u
 describe('imSoft email template', () => {
   it('builds the email with logo, label, title, body and footer', () => {
     const html = emailLayout({ preheader: 'Vista previa', label: 'Cotización aceptada', title: 'Álvaro aceptó', body: '<p>hola</p>', footer: ['Motivo del correo'] })
-    expect(html).toContain('imsoft-isotipo-correo-v3.png')
+    expect(html).toContain('correo-horizontal-azul.png')
     expect(html).toContain('Cotización aceptada')
     expect(html).toContain('Álvaro aceptó')
     expect(html).toContain('<p>hola</p>')
     expect(html).toContain('Motivo del correo')
     expect(html).toContain('Vista previa')
-    expect(html).toContain('#1e88e5')
+    expect(html).toContain('#1D4ED8')
     // None of the purples from the old templates
     expect(html).not.toMatch(/#667eea|#764ba2|#6366f1/i)
   })

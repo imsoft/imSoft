@@ -16,6 +16,7 @@ interface CookieBannerProps {
  * more than half the screen, the hero CTA and the WhatsApp button, on every page. In
  * Mexico the privacy notice is enough; detailed preferences are still in the footer
  * ("Configuracion de cookies") and here under "Preferencias".
+ * The right padding keeps the floating WhatsApp button off the accept button.
  */
 export function CookieBanner({ lang, dict }: CookieBannerProps) {
   const { hasConsent, acceptAll, openPreferences } = useCookieStore();
@@ -30,7 +31,7 @@ export function CookieBanner({ lang, dict }: CookieBannerProps) {
     <div
       role="region"
       aria-label={b.title || (isEs ? 'Aviso de cookies' : 'Cookie notice')}
-      className="fixed bottom-0 left-0 right-0 z-40 border-t bg-background/95 backdrop-blur px-4 py-2 pr-24 md:pr-4"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t bg-background/95 backdrop-blur px-4 py-2 pr-24 min-[1400px]:pr-4"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground md:text-sm">
         <p className="grow">

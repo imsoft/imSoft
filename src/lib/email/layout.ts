@@ -7,23 +7,29 @@
  */
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imsoft.io'
-const LOGO = 'https://www.imsoft.io/logos/imsoft-isotipo-correo-v3.png'
+// Logo horizontal de la marca 2027 en PNG a 2x (los clientes de correo no muestran SVG).
+const LOGO = 'https://www.imsoft.io/brand/correo-horizontal-azul.png'
 
 export const COLOR = {
-  brand: '#1e88e5',
-  brandDark: '#1565c0',
-  soft: '#e8f2fd',
-  background: '#f4f6fa',
-  border: '#e3ecf5',
-  text: '#1f2937',
-  muted: '#6b7280',
+  // Marca 2027 (manual de marca): Azul, Marino, Pálido y Noche.
+  brand: '#1D4ED8',
+  brandDark: '#0B2A6B',
+  soft: '#EFF4FF',
+  background: '#F4F7FE',
+  border: '#E2E8F4',
+  heading: '#07142E',
+  text: '#1B2742',
+  muted: '#4A5878',
   success: '#047857',
   successBg: '#ecfdf5',
   warning: '#b45309',
   warningBg: '#fffbeb',
 } as const
 
-const FONT = "Arial,Helvetica,sans-serif"
+// Manrope y Plus Jakarta Sans donde el cliente de correo carga fuentes web (Apple Mail, iOS);
+// en Gmail y Outlook caen a Arial.
+const FONT = "Manrope,Arial,Helvetica,sans-serif"
+const HEADING_FONT = "'Plus Jakarta Sans',Manrope,Arial,Helvetica,sans-serif"
 
 export function esc(s: unknown): string {
   return String(s ?? '')
@@ -130,7 +136,7 @@ export function emailLayout(o: LayoutOpts): string {
     `© ${year} imSoft`,
   ]
   return `<!DOCTYPE html>
-<html lang="${o.lang ?? 'es'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(o.title)}</title></head>
+<html lang="${o.lang ?? 'es'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"><title>${esc(o.title)}</title></head>
 <body style="margin:0;padding:0;background:${COLOR.background}">
 <span style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;color:${COLOR.background}">${esc(o.preheader)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${COLOR.background}">
@@ -138,17 +144,17 @@ export function emailLayout(o: LayoutOpts): string {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;border:1px solid ${COLOR.border}">
   ${o.cover ? `<tr><td style="padding:0">${image(o.cover.src, o.cover.alt)}</td></tr>` : ''}
   <tr><td style="padding:36px 40px 0">
-    <a href="${SITE}" style="text-decoration:none"><img src="${LOGO}" width="48" height="63" alt="imSoft" style="display:block;width:48px;height:auto;border:0"></a>
+    <a href="${SITE}" style="text-decoration:none"><img src="${LOGO}" width="140" height="36" alt="imSoft" style="display:block;width:140px;height:auto;border:0"></a>
   </td></tr>
   <tr><td style="padding:28px 40px 8px">
     ${o.label ? `<p style="margin:0 0 8px;font-family:${FONT};font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:${COLOR.brand}">${esc(o.label)}</p>` : ''}
-    <h1 style="margin:0 0 20px;font-family:${FONT};font-size:24px;line-height:1.3;font-weight:bold;color:#111827">${esc(o.title)}</h1>
+    <h1 style="margin:0 0 20px;font-family:${HEADING_FONT};font-size:24px;line-height:1.3;font-weight:800;color:${COLOR.heading}">${esc(o.title)}</h1>
     ${o.body}
   </td></tr>
   <tr><td style="padding:8px 40px 32px"></td></tr>
 </table>
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%">
-  <tr><td align="center" style="padding:20px 12px 0;font-family:${FONT};font-size:12px;line-height:1.7;color:#9ca3af">${footer.join('<br>')}</td></tr>
+  <tr><td align="center" style="padding:20px 12px 0;font-family:${FONT};font-size:12px;line-height:1.7;color:#8A97B4">${footer.join('<br>')}</td></tr>
 </table>
 </td></tr>
 </table>

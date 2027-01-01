@@ -209,7 +209,7 @@ export default async function BlogPage({ params, searchParams }: {
       lang === 'en' ? 'en-US' : 'es-MX',
       { year: 'numeric', month: 'long', day: 'numeric' }
     ),
-    image: post.image_url || '/logos/logo-imsoft-blue.png',
+    image: post.image_url || '/brand/og-default.png',
     slug: canonicalBlogSlug(post, lang) || post.id,
     category: post.category as string | null,
   }));

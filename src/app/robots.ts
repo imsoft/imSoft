@@ -1,12 +1,13 @@
 import { MetadataRoute } from 'next';
 
-/** Crawlers that get nothing from the site: AI training and third-party SEO sweeps. */
+/**
+ * Crawlers that get nothing from the site: bulk scrapers and third-party SEO sweeps.
+ * GPTBot, ClaudeBot and Google-Extended are allowed since 2026-12-21: they are how ChatGPT,
+ * Claude and Gemini learn that imSoft exists. If Vercel usage climbs, look here first.
+ */
 export const BLOCKED_BOTS = [
-  'GPTBot',
-  'ClaudeBot',
   'anthropic-ai',
   'CCBot',
-  'Google-Extended',
   'Applebot-Extended',
   'Bytespider',
   'meta-externalagent',
@@ -53,11 +54,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow,
       },
-      // Bots that only spend Vercel quota (2026-11-11): AI training crawlers and SEO
-      // crawlers that sweep the whole site. AI *search* bots (OAI-SearchBot,
-      // ChatGPT-User, PerplexityBot, Claude-SearchBot) stay allowed so imSoft keeps
-      // showing up in AI answers. Abusive bots ignore robots.txt: the Vercel firewall
-      // covers those.
+      // Bots that only spend Vercel quota (2026-11-11): bulk scrapers and SEO crawlers that
+      // sweep the whole site. AI search bots (OAI-SearchBot, ChatGPT-User, PerplexityBot,
+      // Claude-SearchBot) and GPTBot, ClaudeBot and Google-Extended fall under '*', so
+      // private areas stay closed to them. Abusive bots ignore robots.txt: the Vercel
+      // firewall covers those.
       {
         userAgent: BLOCKED_BOTS,
         disallow: '/',

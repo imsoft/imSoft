@@ -111,7 +111,7 @@ export default async function CookiePolicyPage({ params }: {
                   <div className="border-l-4 border-orange-500 pl-4">
                     <h3 className="text-xl font-semibold mb-2">{c?.s3_4Title}</h3>
                     <p className="text-muted-foreground leading-relaxed mb-2">{c?.s3_4P}</p>
-                    <p className="text-sm font-semibold text-muted-foreground">⚠️ {c?.s3_4Note}</p>
+                    <p className="text-sm font-semibold text-muted-foreground">{c?.s3_4Note}</p>
                   </div>
                 </div>
               </section>

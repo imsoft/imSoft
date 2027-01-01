@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from '@/components/ui/image'
-import { ArrowRight, CalendarDays, Tag } from 'lucide-react'
+import { ArrowRight, CalendarDays, FileText, Tag } from 'lucide-react'
 import { ScrollReveal } from "@/components/animations/scroll-reveal"
 
 interface BlogPost {
@@ -72,8 +72,8 @@ export function BlogPreviewSection({ lang, posts }: BlogPreviewSectionProps) {
                       loading={index === 0 ? 'eager' : 'lazy'}
                     />
                   ) : (
-                    <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-                      <span className="text-4xl">📝</span>
+                    <div className="absolute inset-0 bg-secondary flex items-center justify-center">
+                      <FileText className="size-10 text-primary/50" aria-hidden />
                     </div>
                   )}
                   {post.category && (

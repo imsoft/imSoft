@@ -4,6 +4,7 @@ import { FooterSection } from "@/components/blocks/footer-section";
 import { HeroHeader } from "@/components/blocks/hero-section";
 import { getDictionary, hasLocale } from '../../dictionaries';
 import { notFound } from 'next/navigation';
+import { FileText } from 'lucide-react';
 import Image from "@/components/ui/image";
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { generateMetadata as generateSEOMetadata, generateStructuredData } from '@/lib/seo';
@@ -83,7 +84,7 @@ export async function generateMetadata({
 
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imsoft.io';
   const url = `${SITE_URL}/${lang}/blog/${canonicalSlug}`;
-  const image = post.image_url || `${SITE_URL}/logos/logo-imsoft-blue.png`;
+  const image = post.image_url || `${SITE_URL}/brand/og-default.png`;
   const publishedTime = post.created_at || new Date().toISOString();
   const modifiedTime = post.updated_at || publishedTime;
 
@@ -188,7 +189,7 @@ export default async function BlogPostPage({ params }: {
 
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imsoft.io';
   const articleUrl = `${SITE_URL}/${lang}/blog/${slug}`;
-  const articleImage = post.image_url || `${SITE_URL}/logos/logo-imsoft-blue.png`;
+  const articleImage = post.image_url || `${SITE_URL}/brand/og-default.png`;
   const publishedTime = post.created_at || new Date().toISOString();
   const modifiedTime = post.updated_at || publishedTime;
 
@@ -301,8 +302,8 @@ export default async function BlogPostPage({ params }: {
                   sizes="(max-width: 896px) 100vw, 896px"
                 />
               ) : (
-                <div className="w-full h-full bg-linear-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-                  <span className="text-6xl opacity-30">📄</span>
+                <div className="w-full h-full bg-secondary flex items-center justify-center">
+                  <FileText className="size-16 text-primary/40" aria-hidden />
                 </div>
               )}
             </div>
