@@ -158,10 +158,28 @@ const FIGURE_PATTERN = /\d+(?:[.,]\d+)?\s?%|\$\s?\d|\bmxn\b|\busd\b|\bseg[uú]n\
  * href="...", concluded the article linked no source at all.
  */
 export function normalizeHtml(html: string): string {
-  return (html ?? '')
+  return unescapeTags(html ?? '')
     .replace(/\\"/g, '"')
     .replace(/\\'/g, "'")
     .replace(/(\s(?:href|src|target|rel|class|title|alt)=)'([^'<>]*)'/gi, '$1"$2"');
+}
+
+/**
+ * Turns an article whose tags arrived escaped (&lt;p&gt; or \u003cp\u003e) back into HTML.
+ * Only when there isn't a single real block: then everything is escaped, not a code sample.
+ */
+function unescapeTags(html: string): string {
+  if (/<(?:p|li|h2)\b/i.test(html)) return html;
+  return html
+    .replace(/\\u003c/gi, '<')
+    .replace(/\\u003e/gi, '>')
+    .replace(/\\u0022/g, '"')
+    .replace(/\\u0026/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&amp;/g, '&');
 }
 
 /** Normalizes both languages of the article. */
@@ -187,6 +205,9 @@ export function validateArticle(
   if (words < MIN_WORDS || words > MAX_WORDS) {
     problems.push(`${lang}: ${words} palabras; se esperan entre ${MIN_WORDS} y ${MAX_WORDS}`);
   }
+
+  // Without paragraphs the figure rule below has nothing to check and would let anything pass.
+  if (!/<p\b/i.test(html)) problems.push(`${lang}: el contenido no trae párrafos <p>; empieza así: "${html.slice(0, 80)}"`);
 
   const sourceUrls = new Set(article.sources.map((f) => f.url));
   if (article.sources.length < MIN_SOURCES) problems.push(`solo ${article.sources.length} fuentes; mínimo ${MIN_SOURCES}`);

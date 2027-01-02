@@ -12,7 +12,8 @@ jobs:
   publish-blog-post:
     name: Generate & Publish Blog Post
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Two attempts already took over 7 minutes; there can be three.
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository

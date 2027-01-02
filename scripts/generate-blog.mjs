@@ -128,7 +128,7 @@ Dueños de negocio y directivos en México que teclearon en Google exactamente e
 ${topic.angle}
 
 ## Regla número uno: nada de cifras sin fuente
-Antes de escribir, investiga con la herramienta de búsqueda web. Toda cifra (precios, porcentajes, tarifas, plazos, "según…") tiene que venir de una página real que hayas encontrado, enlazada con <a href="URL exacta"> en el MISMO párrafo o item de lista donde aparece la cifra. Si no encuentras fuente para un dato, no lo pongas. Preferimos un artículo con cuatro cifras verificables a uno con veinte inventadas. Prioriza fuentes mexicanas y recientes, y anota junto a cada fuente su fecha si la tiene.
+Antes de escribir, investiga con la herramienta de búsqueda web. Toda cifra (precios, porcentajes, tarifas, plazos, "según…") tiene que venir de una página real que hayas encontrado, enlazada con <a href="URL exacta"> en el MISMO párrafo o item de lista donde aparece la cifra. Si no encuentras fuente para un dato, no lo pongas. Los ejemplos y casos hipotéticos también cuentan: nada de "usarías el 15% del sistema"; dilo con palabras ("usarías una parte pequeña"). Preferimos un artículo con cuatro cifras verificables a uno con veinte inventadas. Prioriza fuentes mexicanas y recientes, y anota junto a cada fuente su fecha si la tiene.
 
 Declara cada fuente que enlaces en el campo "sources", con la URL idéntica a la del href. Mínimo dos fuentes externas distintas. No enlaces a imsoft.io ni a wa.me dentro del cuerpo.
 
@@ -148,18 +148,18 @@ Cuando termines, llama a publish_blog_post una sola vez con el artículo complet
 }
 
 /**
- * `corrections`: problems the validator found in the previous attempt. With them the
- * article is requested again instead of giving up (the topic used to get stuck in the queue:
- * it failed on 2026-09-15 and 2026-10-01 with nothing changing between attempts).
+ * `rejected`: the previous article and the problems the validator found in it. The model gets
+ * its own text back and edits only what failed. Asking for a new article with the list of
+ * problems fixed those but brought new ones (2026-11-15, 2027-01-01 and 2027-01-02).
  */
-async function generateBlogPost(topic, existingTitles, corrections = []) {
+async function generateBlogPost(topic, existingTitles, rejected = null) {
   const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY });
   const tools = [
     { type: "web_search_20260209", name: "web_search", max_uses: 10, user_location: { type: "approximate", country: "MX" } },
     PUBLISH_TOOL,
   ];
-  const notice = corrections.length
-    ? `\n\nUn intento anterior de este mismo artículo fue RECHAZADO por el validador. Corrige exactamente esto y entrega el artículo completo otra vez:\n${corrections.map((c) => `- ${c}`).join("\n")}\n\nRecuerda: toda cifra (precio, porcentaje, comisión) lleva su fuente enlazada en ese mismo párrafo; si no tienes fuente para una cifra, quítala. El título debe ser claramente distinto de los ya publicados. Los enlaces van en HTML con comillas dobles: <a href=\"https://...\">texto</a>, y cada fuente declarada debe aparecer enlazada en el texto de los dos idiomas.`
+  const notice = rejected
+    ? `\n\n## Corrige este artículo, no escribas otro\nYa escribiste el artículo del final y el validador lo rechazó. Entrégalo completo otra vez, igual salvo lo necesario para corregir esto:\n${rejected.problems.map((c) => `- ${c}`).join("\n")}\n\nSi una cifra no tiene fuente, quítala o dilo con palabras en los dos idiomas; no la cambies por otra cifra. Si una fuente no responde, quita su enlace, su entrada en sources y los datos que dependían de ella. Busca en la web solo si te falta una fuente. Si el problema es el título, hazlo claramente distinto de los ya publicados. El cuerpo va en HTML real, sin escapar las etiquetas, con enlaces <a href="https://...">texto</a>, y cada fuente declarada debe aparecer enlazada en los dos idiomas.\n\n<articulo_rechazado>\n${JSON.stringify(rejected.article)}\n</articulo_rechazado>`
     : "";
   const messages = [{ role: "user", content: buildPrompt(topic, existingTitles) + notice }];
 
@@ -457,6 +457,9 @@ async function sendEmail(subject, html) {
   }
 }
 
+/** One article plus two rounds of corrections. */
+const MAX_ATTEMPTS = 3;
+
 async function main() {
   const queue = loadQueue();
   const existing = await fetchExistingPosts();
@@ -483,22 +486,22 @@ async function main() {
     return problems;
   };
 
-  // Two attempts: if the first fails validation, the second gets the list of problems
-  // to fix. If that one fails too, nothing is published and an email is sent.
+  // Each retry gets the rejected article and its problems. If the last one fails too,
+  // nothing is published and an email is sent.
   let generated = await generateBlogPost(topic, existingTitles);
   console.log(`Título: ${generated.title_es}`);
   let problems = await validate(generated);
-  if (problems.length > 0) {
-    console.log(`Primer intento rechazado (${problems.length} problemas). Reintentando con las correcciones...`);
-    for (const pr of problems) console.log(`  primer intento: ${pr}`);
-    generated = await generateBlogPost(topic, existingTitles, problems);
-    console.log(`Título (segundo intento): ${generated.title_es}`);
+  for (let attempt = 2; problems.length > 0 && attempt <= MAX_ATTEMPTS; attempt += 1) {
+    console.log(`Intento ${attempt - 1} rechazado (${problems.length} problemas). Corrigiendo...`);
+    for (const pr of problems) console.log(`  intento ${attempt - 1}: ${pr}`);
+    generated = await generateBlogPost(topic, existingTitles, { article: generated, problems });
+    console.log(`Título (intento ${attempt}): ${generated.title_es}`);
     problems = await validate(generated);
   }
 
   if (problems.length > 0) {
     const details = problems.map((p) => `- ${p}`).join("\n");
-    throw new Error(`El artículo no pasó la validación tras dos intentos y NO se publicó:\n${details}`);
+    throw new Error(`El artículo no pasó la validación tras ${MAX_ATTEMPTS} intentos y NO se publicó:\n${details}`);
   }
   console.log(`Validado: ${generated.sources.length} fuentes, todas responden.`);
 

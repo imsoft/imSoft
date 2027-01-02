@@ -68,6 +68,19 @@ describe('normalizeHtml', () => {
     // An apostrophe inside the text is left alone.
     expect(normalizeHtml("<p>It's fine</p>")).toBe("<p>It's fine</p>");
   });
+
+  it('recovers an article whose tags came escaped, as entities or as unicode', () => {
+    const html = '<h2>Precio</h2><p>Cuesta $500 (<a href="https://a.mx/x?a=1&amp;b=2">A</a>).</p>';
+    const entities = html.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const unicode = html.replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/"/g, '\\"').replace('&amp;', '&amp;amp;');
+    expect(normalizeHtml(entities)).toBe(html);
+    expect(normalizeHtml(unicode)).toBe(html);
+  });
+
+  it('leaves escaped text inside real HTML alone', () => {
+    const sample = '<p>La etiqueta &lt;p&gt; abre un párrafo &amp; listo.</p>';
+    expect(normalizeHtml(sample)).toBe(sample);
+  });
 });
 
 describe('the queue does not compete with the price guides', () => {
