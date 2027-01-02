@@ -35,6 +35,11 @@ const nextConfig: NextConfig = {
       ...blogSlugRedirects(),
     ];
   },
+  async rewrites() {
+    // Static guide sent to people who comment "SISTEMA". The proxy turns /manual into
+    // /es/manual or /en/manual; both serve the same Spanish page.
+    return { beforeFiles: [{ source: '/:lang(es|en)/manual', destination: '/manual/index.html' }], afterFiles: [], fallback: [] };
+  },
   images: {
     // Vercel Hobby agoto la cuota del optimizador (402 tambien para /logos). No hay
     // imagenes locales pesadas, asi que se sirven tal cual; las remotas ya iban
